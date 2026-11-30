@@ -57,7 +57,7 @@ export const copperMachinedComponents: CncProductDetail = {
   badge: 'C11000 · C10200 · C14500 · C18200',
   tagline: 'Custom precision CNC turned, milled, and drilled copper components manufactured strictly to customer drawings and CAD models.',
   image: '/assets/cnc_machined/page_92_img_9.webp',
-  brochurePage: 'Brochure Page 94',
+  brochurePage: '',
   pillars: {
     capabilities: 'CNC turning, milling, drilling, threading and knurling to customer requirements.',
     material:
@@ -126,7 +126,7 @@ export const stainlessSteelCncComponents: CncProductDetail = {
   badge: 'SS 303 · 304 · 316 · 316L · 410 · 416 · 420 · 17-4PH',
   tagline: 'High-precision corrosion-resistant stainless steel turned, milled, and threaded parts for marine, chemical, and industrial assemblies.',
   image: '/assets/cnc_machined/page_93_img_8.webp',
-  brochurePage: 'Brochure Page 95',
+  brochurePage: '',
   pillars: {
     capabilities: 'CNC turning, milling, drilling, threading and finishing to customer requirements.',
     material: 'Grades 303, 304, 316, 316L, 410, 416, 420 and 17-4PH; any other grade if required.',
@@ -192,7 +192,7 @@ export const aluminiumMachinedComponents: CncProductDetail = {
   badge: 'AL 1050 · 2011 · 2024 · 5052 · 6061 · 6063 · 6082 · 7075',
   tagline: 'Lightweight, high-strength CNC milled and turned aluminium components with aerospace-grade tolerances and anodized finishes.',
   image: '/assets/cnc_machined/page_94_img_0.webp',
-  brochurePage: 'Brochure Page 96',
+  brochurePage: '',
   pillars: {
     capabilities: 'CNC milling, turning, drilling, threading, tapping, boring, knurling and other precision machining to customer requirements.',
     material:
@@ -258,7 +258,7 @@ export const customAlloyCncParts: CncProductDetail = {
   badge: '52100 / 100Cr6 (EN31) · 41Cr4 · 42CrMo4 (EN19)',
   tagline: 'High-hardness wear-resistant chrome steel turned, ground, and heat-treated components engineered for heavy dynamic loads and severe abrasion.',
   image: '/assets/cnc_machined/page_91_img_0.webp',
-  brochurePage: 'Brochure Page 97',
+  brochurePage: '',
   pillars: {
     capabilities: 'CNC turning, milling, drilling, threading and grinding to customer requirements.',
     material: 'Chrome steel grades such as 52100 / 100Cr6 (EN31), 41Cr4 and 42CrMo4 (EN19); any other grade if required.',

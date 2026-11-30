@@ -223,11 +223,6 @@ const LinkBoxDetailPage: React.FC = () => {
                         <span className="text-[11px] text-slate-500 uppercase tracking-wider block font-semibold">
                           Available Colours &amp; Finishes
                         </span>
-                        {product.brochurePage && (
-                          <span className="text-[10.5px] font-bold text-emerald-800 bg-emerald-100/70 px-2 py-0.5 rounded">
-                            {product.brochurePage}
-                          </span>
-                        )}
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         {product.coloursList?.map((c, i) => (

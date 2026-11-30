@@ -265,7 +265,7 @@ const CncProductDetailPage: React.FC = () => {
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
           <div className="text-center max-w-[700px] mx-auto mb-10 sm:mb-12">
             <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-[#004428] mb-2 before:content-[''] before:inline-block before:w-5 before:h-[1.5px] before:bg-[#004428] after:content-[''] after:inline-block after:w-5 after:h-[1.5px] after:bg-[#004428]">
-              ENGINEERING PILLARS · BROCHURE STANDARDS ({product.brochurePage})
+              ENGINEERING PILLARS · QUALITY STANDARDS
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-3">
               Built on 4 Core Engineering Principles

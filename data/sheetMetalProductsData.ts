@@ -152,7 +152,7 @@ export const sheetMetalPressParts: SheetMetalProductDetail = {
   ],
   tables: [
     {
-      title: 'Core Production Pillars (Brochure Page 100)',
+      title: 'Core Production Pillars',
       subtitle: 'Technical capabilities and processing parameters for custom sheet metal press parts',
       headers: ['Pillar', 'Specifications & Technical Parameters'],
       rows: [
@@ -265,7 +265,7 @@ export const stainlessSteelBanding: SheetMetalProductDetail = {
   ],
   tables: [
     {
-      title: 'Stainless Steel Banding Products Classification (Brochure Page 102)',
+      title: 'Stainless Steel Banding Products Classification',
       subtitle: 'Complete range of uncoated, polymer-coated, and aluminium banding solutions',
       headers: ['Product Name', 'Finish / Class', 'Specifications & Applications'],
       rows: [
@@ -387,7 +387,7 @@ export const preCutStrapsBuckles: SheetMetalProductDetail = {
   ],
   tables: [
     {
-      title: 'Pre-Cut Straps & Buckles Classification (Brochure Page 103)',
+      title: 'Pre-Cut Straps & Buckles Classification',
       subtitle: 'Factory-assembled strapping bands and compatible heavy-duty buckle systems',
       headers: ['Component Name', 'Category', 'Description & Engineering Function'],
       rows: [
@@ -509,7 +509,7 @@ export const signMountingBrackets: SheetMetalProductDetail = {
   ],
   tables: [
     {
-      title: 'Sign Mounting Brackets Available Configurations (Brochure Page 104)',
+      title: 'Sign Mounting Brackets Available Configurations',
       subtitle: 'Available configurations and profiles for pole, post, and infrastructure mounting',
       headers: ['Configuration', 'Mounting Profile Type', 'Functional Description'],
       rows: [

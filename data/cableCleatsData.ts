@@ -126,7 +126,7 @@ export const cableCleatsProductsDetails: Record<string, CableCleatProductDetail>
     tables: [
       {
         title: 'Trefoil Cable Cleats',
-        subtitle: 'Brochure Page 42 · Sizing specifications for trefoil formation cable range (18 mm to 128 mm OD)',
+        subtitle: 'Sizing specifications for trefoil formation cable range (18 mm to 128 mm OD)',
         headers: ['Part Number', 'Min. Dia. (mm)', 'Mid Dia. (mm)', 'Max Dia. (mm)', 'H (mm)', 'W (mm)'],
         rows: [
           { partNo: 'NCC-T1823', minDia: '18', midDia: '20', maxDia: '23', height: '79', width: '82' },
@@ -202,7 +202,7 @@ export const cableCleatsProductsDetails: Record<string, CableCleatProductDetail>
     tables: [
       {
         title: 'Single Cable Cleats',
-        subtitle: 'Brochure Page 43 · Sizing specifications for single cable conductor range (32 mm to 150 mm OD)',
+        subtitle: 'Sizing specifications for single cable conductor range (32 mm to 150 mm OD)',
         headers: ['Part Number', 'Min. Dia. (mm)', 'Mid Dia. 1 (mm)', 'Mid Dia. 2 (mm)', 'Max Dia. (mm)', 'H (mm)', 'W (mm)'],
         rows: [
           { partNo: 'NCC-S3239', minDia: '32', midDia1: '35', midDia2: '/', maxDia: '39', height: '74', width: '81' },
@@ -221,7 +221,7 @@ export const cableCleatsProductsDetails: Record<string, CableCleatProductDetail>
     ],
     withstandTable: {
       title: 'Single Conductor Short-Circuit Withstand Capability',
-      subtitle: 'Peak current rating (IP Peak in kA) based on cleat spacing and conductor center-to-center distance (from brochure Page 41)',
+      subtitle: 'Peak current rating (IP Peak in kA) based on cleat spacing and conductor center-to-center distance',
       spacingHeaders: ['23', '25', '27', '29', '31', '33', '35', '37', '39', '41', '43', '45', '47', '49', '51', '53', '55', '57', '59', '61'],
       rows: [
         { maxSpacing: '225 mm', values: ['168', '175', '182', '189', '195', '201', '207', '213', '219', '224', '230', '235', '240', '245', '250', '255', '260', '265', '269', '274'] },

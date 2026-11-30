@@ -461,7 +461,7 @@ const HomePage: React.FC = () => {
         <div className="absolute top-0 left-0 right-0 h-1 bg-[#004428]" />
 
         {/* Subtle engineering background image */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.10]">
+        <div className="absolute inset-0 pointer-events-none opacity-[0.22]">
           <img
             src="/assets/cnc_machined/cnc_hero_banner_hd.webp"
             alt=""
