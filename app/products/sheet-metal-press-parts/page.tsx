@@ -82,7 +82,7 @@ const SheetMetalPressPartsPage: React.FC = () => {
           {/* Left Side: Single Product Image Showcase */}
           <div className="bg-[#f8fafc] border-2 border-slate-200/90 rounded-2xl p-6 sm:p-10 md:p-12 flex items-center justify-center shadow-sm">
             <img 
-              src="/assets/sheet_metal/page_97_img_0.webp" 
+              src="/assets/sheet_metal/sheet_metal_press_parts_banding_showcase.jpg" 
               alt="NAEPL Sheet Metal Press Parts & Banding Solutions" 
               className="w-full h-auto max-h-[360px] object-contain rounded-lg transition-transform duration-300 hover:scale-105"
             />

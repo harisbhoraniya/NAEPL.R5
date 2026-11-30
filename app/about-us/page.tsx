@@ -58,6 +58,7 @@ const strengths = [
   'Cost-Effective Manufacturing Solutions',
   'Export-Oriented Quality Standards',
   'Quality Assurance & Inspection',
+  'Tailored Manufacturing Solutions to Meet Customer Requirements',
 ];
 
 interface BrandItem {
@@ -248,51 +249,57 @@ const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 4. Our Strength Section (Image Replaced with Real Quality Inspection Asset) ── */}
+      {/* ── 4. Our Strength Section ── */}
       <section className="py-16 sm:py-24 bg-[#f8f8f7]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            {/* Left: Manufacturing & Inspection Photo Card */}
-            <div className="relative h-[340px] sm:h-[460px] rounded-2xl overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.12)] border border-[#e8e8e8] bg-slate-100">
-              <img
-                src="/assets/about_naepl.webp"
-                alt="NAEPL Advanced Quality Inspection, Precision Engineering & Manufacturing Facility"
-                className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
+          <div className="max-w-[680px] mx-auto text-center mb-10 sm:mb-12">
+            <p className="text-[11px] font-semibold text-[#004428] tracking-[0.16em] uppercase mb-3 flex items-center justify-center gap-2.5">
+              <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
+              Why NAEPL
+              <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium text-[#1a1a1a] leading-[1.18] tracking-tight mb-4">
+              Our <span className="text-[#004428]">Strength</span>
+            </h2>
+            <p className="text-[14.5px] sm:text-base font-light text-[#6b6b6b] leading-relaxed m-0">
+              Key advantages and proven capabilities that set our precision manufacturing apart.
+            </p>
+          </div>
 
-              {/* Badge */}
-              <div className="absolute top-5 left-5 sm:top-6 sm:left-6 bg-[#004428]/95 backdrop-blur-sm px-5 py-3 rounded-lg shadow-lg">
-                <p className="text-[13px] font-semibold text-white tracking-wide m-0">
-                  Built to Deliver
-                </p>
-              </div>
+          {/* 4 Points Left & 4 Points Right */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 max-w-[1100px] mx-auto">
+            {/* Left 4 Points */}
+            <div className="flex flex-col gap-3.5">
+              {strengths.slice(0, 4).map((s, idx) => (
+                <div
+                  key={s}
+                  className="group flex items-center gap-3.5 p-4 sm:p-4.5 rounded-xl border border-slate-200/80 bg-white transition-all duration-200 hover:border-[#004428]/40 hover:shadow-sm hover:translate-x-1.5 cursor-default"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-[#004428]/10 text-[#004428] font-bold text-xs flex items-center justify-center transition-all duration-300 group-hover:bg-[#004428] group-hover:text-white shrink-0">
+                    {idx + 1}
+                  </span>
+                  <span className="text-[14px] sm:text-[15px] font-medium text-[#1a1a1a]">
+                    {s}
+                  </span>
+                </div>
+              ))}
             </div>
 
-            {/* Right: Strengths Checklist */}
-            <div>
-              <p className="text-[11px] font-semibold text-[#004428] tracking-[0.16em] uppercase mb-3 sm:mb-4 flex items-center gap-2.5">
-                <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
-                Why NAEPL
-              </p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium text-[#1a1a1a] leading-[1.18] tracking-tight mb-7 sm:mb-9">
-                Our <span className="text-[#004428]">Strength</span>
-              </h2>
-
-              <div className="flex flex-col gap-3">
-                {strengths.map((s) => (
-                  <div
-                    key={s}
-                    className="group flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border border-slate-200/70 bg-white transition-all duration-200 hover:border-[#004428]/30 hover:shadow-sm hover:translate-x-1.5 cursor-default"
-                  >
-                    <span className="w-2 h-2 rounded-full bg-[#004428] transition-all duration-300 group-hover:bg-[#8c2442] group-hover:scale-125 shrink-0" />
-                    <span className="text-[14px] sm:text-[15px] font-medium text-[#1a1a1a]">
-                      {s}
-                    </span>
-                  </div>
-                ))}
-              </div>
+            {/* Right 4 Points */}
+            <div className="flex flex-col gap-3.5">
+              {strengths.slice(4, 8).map((s, idx) => (
+                <div
+                  key={s}
+                  className="group flex items-center gap-3.5 p-4 sm:p-4.5 rounded-xl border border-slate-200/80 bg-white transition-all duration-200 hover:border-[#004428]/40 hover:shadow-sm hover:translate-x-1.5 cursor-default"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-[#004428]/10 text-[#004428] font-bold text-xs flex items-center justify-center transition-all duration-300 group-hover:bg-[#004428] group-hover:text-white shrink-0">
+                    {idx + 5}
+                  </span>
+                  <span className="text-[14px] sm:text-[15px] font-medium text-[#1a1a1a]">
+                    {s}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>

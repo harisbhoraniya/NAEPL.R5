@@ -36,8 +36,8 @@ const heroSlides: HeroSlide[] = [
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_1_precision_cutting.webp',
-    alt: 'High-precision metal cutting with sparks and CNC lathe machining',
+    image: '/assets/hero_slides/slide_1_cnc_milling.jpg',
+    alt: 'High-precision CNC milling and machining with coolant cutting fluid',
   },
   {
     eyebrow: 'Advanced Machinery',
@@ -48,8 +48,8 @@ const heroSlides: HeroSlide[] = [
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_2_advanced_machinery.webp',
-    alt: 'State-of-the-art 5-axis CNC and VMC industrial machinery',
+    image: '/assets/hero_slides/slide_2_precision_components.jpg',
+    alt: 'Automated rotary feeder and precision engineered components',
   },
   {
     eyebrow: 'Skilled Craftsmanship',
@@ -60,20 +60,32 @@ const heroSlides: HeroSlide[] = [
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_3_skilled_craftsmanship.webp',
-    alt: 'Experienced precision engineer inspecting CNC machined components with micrometer',
+    image: '/assets/hero_slides/slide_3_cnc_lathe_turning.jpg',
+    alt: 'High precision CNC lathe turret turning steel component',
   },
   {
-    eyebrow: 'End-to-End Production',
-    title: 'One Roof.\nEnd-to-End Production.',
+    eyebrow: 'Quality Assurance',
+    title: 'Stringent Quality.\nMicron-Level Accuracy.',
     description:
-      'From raw material to finished component — every stage handled in-house with full accountability.',
+      'Comprehensive quality control using calibrated precision instruments to guarantee zero-defect standards.',
     primaryBtnText: 'View Products',
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_5_end_to_end.webp',
-    alt: 'Comprehensive in-house manufacturing, sheet metal stamping, and fabrication under one roof',
+    image: '/assets/hero_slides/slide_4_quality_inspection.jpg',
+    alt: 'Quality assurance engineer inspecting precision machined component with vernier caliper',
+  },
+  {
+    eyebrow: 'Sheet Metal & Fabrication',
+    title: 'Precision Bending &\nSheet Metal Fabrication',
+    description:
+      'Advanced press brake forming and fabrication for robust, tight-tolerance sheet metal components.',
+    primaryBtnText: 'View Products',
+    primaryBtnLink: '/products',
+    secondaryBtnText: 'Contact Us',
+    secondaryBtnLink: '#contact',
+    image: '/assets/hero_slides/slide_5_sheet_metal_bending.jpg',
+    alt: 'Industrial CNC hydraulic press brake bending sheet metal with high precision',
   },
   {
     eyebrow: 'Scaled Manufacturing',
@@ -84,8 +96,8 @@ const heroSlides: HeroSlide[] = [
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_6_global_demand.webp',
-    alt: 'Large-scale global manufacturing logistics and dispatch warehouse ready for export',
+    image: '/assets/hero_slides/slide_6_warehouse_logistics.jpg',
+    alt: 'Modern warehouse inventory and logistics storage ready for global export',
   },
 ];
 
@@ -127,7 +139,7 @@ const featuredProducts = [
   {
     slug: 'stainless-steel-cable-ties',
     name: 'Stainless Steel Cable Ties',
-    img: '/assets/featured_products/featured_nloc.webp',
+    img: '/assets/featured_products/featured_ss_cable_ties.jpg',
     link: '/products/n-loc',
   },
   {
@@ -139,7 +151,7 @@ const featuredProducts = [
   {
     slug: 'electrical-lugs',
     name: 'Lugs & Terminals',
-    img: '/assets/featured_products/featured_lugx.webp',
+    img: '/assets/featured_products/featured_lugs_terminals.jpg',
     link: '/products/lugx',
   },
   {
@@ -151,13 +163,13 @@ const featuredProducts = [
   {
     slug: 'cnc-machined-components',
     name: 'CNC Machined Components',
-    img: '/assets/featured_products/featured_cnc.webp',
+    img: '/assets/featured_products/featured_cnc_machined_components.jpg',
     link: '/products/cnc-machine-component',
   },
   {
     slug: 'press-parts',
     name: 'Sheet Metal Press Parts & Banding Solutions',
-    img: '/assets/sheet_metal/page_98_img_0.webp',
+    img: '/assets/sheet_metal/sheet_metal_press_parts_banding_showcase.jpg',
     link: '/products/sheet-metal-press-parts',
   },
 ];
@@ -257,7 +269,7 @@ const HomePage: React.FC = () => {
   return (
     <main className="w-full bg-white text-[#1a1a1a] overflow-x-hidden">
       {/* ── 1. Hero Slider Section ── */}
-      <section className="relative min-h-[400px] sm:min-h-[450px] md:min-h-[58vh] lg:min-h-[62vh] flex items-center bg-[#0a0c10] overflow-hidden group">
+      <section className="relative min-h-[480px] sm:min-h-[540px] md:min-h-[70vh] lg:min-h-[75vh] flex items-center bg-[#0a0c10] overflow-hidden group">
         <style>{`
           @keyframes heroKenBurns {
             from { transform: scale(1) translateZ(0); }
@@ -397,58 +409,47 @@ const HomePage: React.FC = () => {
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#8c2442] to-[#004428]" />
 
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            {/* Left Column: About Narrative */}
-            <div>
-              <p className="text-[11px] font-semibold text-[#004428] tracking-[0.16em] uppercase mb-4 flex items-center gap-2.5">
-                <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
-                About NAEPL
-              </p>
+          <div className="max-w-[860px] mx-auto text-center flex flex-col items-center">
+            <p className="text-[11px] font-semibold text-[#004428] tracking-[0.16em] uppercase mb-4 flex items-center justify-center gap-2.5">
+              <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
+              About NAEPL
+              <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
+            </p>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-medium text-[#1a1a1a] leading-[1.18] tracking-tight mb-6">
-                One-Stop <span className="text-[#004428]">Engineering</span> Solutions
-              </h2>
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-medium text-[#1a1a1a] leading-[1.18] tracking-tight mb-6">
+              One-Stop <span className="text-[#004428]">Engineering</span> Solutions
+            </h2>
 
-              <p className="text-[14.5px] sm:text-[15px] font-light text-[#6b6b6b] leading-[1.85] mb-5">
-                NAEPL is the core engineering strength of{' '}
-                <strong className="text-[#8c2442] font-semibold">N Gandhi Group</strong> — combining advanced manufacturing, in-house capabilities, and engineering expertise to deliver cost-effective and scalable solutions.
-              </p>
+            <p className="text-[15px] sm:text-[16px] font-light text-[#6b6b6b] leading-[1.85] mb-5 max-w-[780px]">
+              NAEPL is the core engineering strength of{' '}
+              <strong className="text-[#8c2442] font-semibold">N Gandhi Group</strong> — combining advanced manufacturing, in-house capabilities, and engineering expertise to deliver cost-effective and scalable solutions.
+            </p>
 
-              <p className="text-[14.5px] sm:text-[15px] font-light text-[#6b6b6b] leading-[1.85] mb-8 sm:mb-10">
-                A large share of our operations caters to international markets, and we maintain global quality standards with consistent reliability.
-              </p>
+            <p className="text-[15px] sm:text-[16px] font-light text-[#6b6b6b] leading-[1.85] mb-8 sm:mb-10 max-w-[740px]">
+              A large share of our operations caters to international markets, and we maintain global quality standards with consistent reliability.
+            </p>
 
-              {/* Stat Blocks */}
-              <div className="flex items-center gap-8 sm:gap-12 flex-wrap pt-4 border-t border-[#e8e8e8]">
-                <div className="group cursor-default">
-                  <div className="text-3xl sm:text-[34px] font-bold text-[#1a1a1a] tracking-tight group-hover:text-[#004428] transition-colors whitespace-nowrap">
-                    ISO
-                  </div>
-                  <div className="text-xs text-[#4a4a4a] font-medium mt-1">
-                    9001:2015 Certified
-                  </div>
+            {/* Stat Blocks */}
+            <div className="flex items-center justify-center gap-10 sm:gap-16 flex-wrap pt-6 border-t border-[#e8e8e8] w-full max-w-[500px]">
+              <div className="group cursor-default text-center">
+                <div className="text-3xl sm:text-[34px] font-bold text-[#1a1a1a] tracking-tight group-hover:text-[#004428] transition-colors whitespace-nowrap">
+                  ISO
                 </div>
-
-                <div className="group cursor-default">
-                  <div className="text-3xl sm:text-[34px] font-bold text-[#1a1a1a] tracking-tight group-hover:text-[#004428] transition-colors whitespace-nowrap">
-                    One-Stop
-                  </div>
-                  <div className="text-xs text-[#4a4a4a] font-medium mt-1">
-                    Solution Provider
-                  </div>
+                <div className="text-xs text-[#4a4a4a] font-medium mt-1">
+                  9001:2015 Certified
                 </div>
               </div>
-            </div>
 
-            {/* Right Column: Facility Showcase Card */}
-            <div className="relative h-[340px] sm:h-[440px] rounded-lg overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.12)] border border-slate-200">
-              <img
-                src="/assets/about_naepl.webp"
-                alt="NAEPL Advanced Engineering and Manufacturing Facility"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-br from-[#004428]/15 to-[#8c2442]/10" />
+              <div className="h-10 w-[1px] bg-[#e8e8e8] hidden sm:block" />
+
+              <div className="group cursor-default text-center">
+                <div className="text-3xl sm:text-[34px] font-bold text-[#1a1a1a] tracking-tight group-hover:text-[#004428] transition-colors whitespace-nowrap">
+                  One-Stop
+                </div>
+                <div className="text-xs text-[#4a4a4a] font-medium mt-1">
+                  Solution Provider
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -456,6 +457,9 @@ const HomePage: React.FC = () => {
 
       {/* ── 3. Capabilities Section ("What We Do") ── */}
       <section id="capabilities" className="relative py-16 sm:py-24 bg-white overflow-hidden">
+        {/* Top Accent Line (Theme Green) */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-[#004428]" />
+
         {/* Subtle engineering background image */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.06]">
           <img

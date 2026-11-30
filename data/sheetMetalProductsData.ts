@@ -310,7 +310,7 @@ export const preCutStrapsBuckles: SheetMetalProductDetail = {
   badge: 'JAW · WING · SCREW BUCKLES',
   tagline:
     'Heavy-duty stainless steel pre-cut strapping, wing seals, jaw clips, and screw buckles engineered for maximum tension retention on strapped bundles.',
-  image: '/assets/sheet_metal/page_100_img_0.webp',
+  image: '/assets/sheet_metal/banding_fasteners_buckles.jpg',
   pillars: {
     processing: 'Heavy-gauge stamping, ear-forming, tooth punch locking, and deburring.',
     material: 'Stainless Steel (AISI 201, AISI 304, AISI 316 heavy-gauge).',
@@ -432,7 +432,7 @@ export const signMountingBrackets: SheetMetalProductDetail = {
   badge: 'STRAIGHT & FLARED-LEG · SS201',
   tagline:
     'Heavy-duty stainless steel brackets engineered for secure, vibration-resistant mounting of traffic signs, junction boxes, and cameras to poles.',
-  image: '/assets/sheet_metal/page_100_img_2.webp',
+  image: '/assets/sheet_metal/sign_mounting_brackets.jpg',
   pillars: {
     processing: 'High-tonnage die stamping, ribbed stiffening, slot punching, and tapping.',
     material: 'SS201 high-yield stainless steel; SS304/SS316 available on request.',
@@ -578,7 +578,7 @@ export const sheetMetalCatalogItems: SheetMetalCatalogItem[] = [
     title: 'Pre-Cut Straps & Buckles',
     category: 'BANDING FASTENERS & ACCESSORIES',
     badge: 'JAW · WING · SCREW BUCKLES',
-    image: '/assets/sheet_metal/page_100_img_0.webp',
+    image: '/assets/sheet_metal/banding_fasteners_buckles.jpg',
     desc: 'Heavy-duty stainless steel pre-cut strapping, wing seals, jaw clips, and screw buckles engineered for maximum tension retention on strapped bundles.',
     link: '/products/sheet-metal-press-parts/pre-cut-straps-buckles',
   },
@@ -587,7 +587,7 @@ export const sheetMetalCatalogItems: SheetMetalCatalogItem[] = [
     title: 'Sign Mounting Brackets',
     category: 'POLE & INFRASTRUCTURE MOUNTING',
     badge: 'STRAIGHT & FLARED-LEG · SS201',
-    image: '/assets/sheet_metal/page_100_img_2.webp',
+    image: '/assets/sheet_metal/sign_mounting_brackets.jpg',
     desc: 'Heavy-duty stainless steel brackets engineered for secure, vibration-resistant mounting of traffic signs, junction boxes, and cameras to poles.',
     link: '/products/sheet-metal-press-parts/sign-mounting-brackets',
   },

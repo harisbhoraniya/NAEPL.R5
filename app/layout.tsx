@@ -50,8 +50,8 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/assets/hero_slides/slide_1_precision_cutting.webp"
-          type="image/webp"
+          href="/assets/hero_slides/slide_1_cnc_milling.jpg"
+          type="image/jpeg"
         />
       </head>
       <body

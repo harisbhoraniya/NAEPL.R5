@@ -24,7 +24,7 @@ const productCatalog: ProductItem[] = [
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'BALL LOCK & LADDER TIES',
     desc: 'High-strength self-locking, ladder, spring type and releasable stainless steel cable ties in SS 304 & 316, engineered for secure fastening and reliable performance in demanding environments.',
-    image: '/assets/featured_products/featured_nloc.webp',
+    image: '/assets/featured_products/featured_ss_cable_ties.jpg',
     link: '/products/n-loc',
   },
   {
@@ -54,7 +54,7 @@ const productCatalog: ProductItem[] = [
     category: 'ELECTRICAL LUGS & TERMINALS',
     badge: 'HIGH CONDUCTIVITY COPPER / AL',
     desc: 'Precision-manufactured copper, aluminium and bi-metallic cable lugs, ring terminals and electrical connectors engineered for secure connections and efficient power transmission.',
-    image: '/assets/featured_products/featured_lugx.webp',
+    image: '/assets/featured_products/featured_lugs_terminals.jpg',
     link: '/products/lugx',
   },
   {
@@ -74,7 +74,7 @@ const productCatalog: ProductItem[] = [
     category: 'PRECISION ENGINEERING',
     badge: 'MICRON TOLERANCE MACHINING',
     desc: 'Precision CNC-turned, milled and drilled components manufactured in copper, stainless steel, aluminium and chrome steel, tailored to customer drawings and specifications.',
-    image: '/assets/featured_products/featured_cnc.webp',
+    image: '/assets/featured_products/featured_cnc_machined_components.jpg',
     link: '/products/cnc-machine-component',
   },
   {
@@ -84,7 +84,7 @@ const productCatalog: ProductItem[] = [
     category: 'SHEET METAL COMPONENTS',
     badge: 'PROGRESSIVE DIE STAMPING',
     desc: 'Precision-stamped, progressive-tool and sheet metal components, including pressed parts, stainless steel banding straps and buckles, manufactured for demanding industrial applications.',
-    image: '/assets/sheet_metal/page_98_img_0.webp',
+    image: '/assets/sheet_metal/sheet_metal_press_parts_banding_showcase.jpg',
     link: '/products/sheet-metal-press-parts',
   },
 ];
@@ -162,7 +162,11 @@ const ProductsPage: React.FC = () => {
                 key={product.id}
                 id={product.id}
                 href={product.link}
-                className="group scroll-mt-24 bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-12px_rgba(15,23,42,0.12)] hover:border-[#004428]/40 cursor-pointer block no-underline"
+                className={`group scroll-mt-24 bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-12px_rgba(15,23,42,0.12)] hover:border-[#004428]/40 cursor-pointer block no-underline ${
+                  product.id === 'press-parts'
+                    ? 'md:col-span-2 md:justify-self-center md:w-full md:max-w-[420px] lg:col-span-1 lg:col-start-2 lg:max-w-none'
+                    : ''
+                }`}
               >
                 {/* Image Container */}
                 <div className="relative h-[190px] sm:h-[220px] bg-slate-50/60 overflow-hidden rounded-t-2xl border-b border-slate-100 flex items-center justify-center p-4">

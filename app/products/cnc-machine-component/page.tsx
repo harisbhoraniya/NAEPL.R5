@@ -82,7 +82,7 @@ const CncMachineComponentPage: React.FC = () => {
           {/* Left Side: Single Product Image Showcase */}
           <div className="bg-[#f8fafc] border-2 border-slate-200/90 rounded-2xl p-6 sm:p-10 md:p-12 flex items-center justify-center shadow-sm">
             <img
-              src="/assets/cnc_machined/page_91_img_0.webp"
+              src="/assets/featured_products/featured_cnc_machined_components.jpg"
               alt="NAEPL CNC Machined Components"
               className="w-full h-auto max-h-[360px] object-contain rounded-lg transition-transform duration-300 hover:scale-105"
             />
