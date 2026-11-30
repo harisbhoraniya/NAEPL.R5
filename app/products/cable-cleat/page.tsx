@@ -177,7 +177,7 @@ const CableCleatPage: React.FC = () => {
                 </h3>
                 <div className="w-7 h-[2px] bg-slate-200 mb-4 sm:mb-5 transition-all duration-300 group-hover:w-11 group-hover:bg-[#8c2442]" />
                 <p className="text-[13px] text-slate-500 font-normal leading-relaxed m-0 mb-4">
-                  Engineered to secure trefoil-arranged power cables, providing dependable mechanical restraint and cable retention under demanding short-circuit conditions.
+                  Designed to secure three single-core cables in a trefoil formation while providing mechanical support during short-circuit conditions.
                 </p>
 
                 <Link 
@@ -213,7 +213,7 @@ const CableCleatPage: React.FC = () => {
                 </h3>
                 <div className="w-7 h-[2px] bg-slate-200 mb-4 sm:mb-5 transition-all duration-300 group-hover:w-11 group-hover:bg-[#8c2442]" />
                 <p className="text-[13px] text-slate-500 font-normal leading-relaxed m-0 mb-4">
-                  Designed for secure single-cable installations, delivering reliable cable retention, mechanical stability, and organized cable support across power distribution systems.
+                  Provides secure support and positioning for individual cables in electrical and industrial installations.
                 </p>
 
                 <Link 

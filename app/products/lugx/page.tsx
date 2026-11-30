@@ -221,12 +221,12 @@ const LugxPage: React.FC = () => {
           </div>
 
           {/* 19 Product Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex flex-wrap justify-center gap-6 sm:gap-8">
             {filteredItems.map((product) => (
               <div
                 key={product.id}
                 id={product.id}
-                className="group scroll-mt-24 bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-12px_rgba(15,23,42,0.12)] hover:border-slate-300"
+                className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] max-w-[380px] group scroll-mt-24 bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-12px_rgba(15,23,42,0.12)] hover:border-slate-300"
               >
                 {/* Image Showcase */}
                 <div className="relative h-[220px] sm:h-[240px] bg-slate-50 flex items-center justify-center overflow-hidden p-6">

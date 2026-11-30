@@ -1,1 +1,0 @@
-{"command":"Remove-Item -Path \".gravitas\" -Recurse -Force; Test-Path \".gravitas\"","event_hash":"b1737acbe489a80e985c4f91ff086d8f8862e06667b480050d10b08157d3dab6","file":null,"previous_event_hash":null,"source":"write","success":true,"timestamp":"2026-11-30T07:44:48.068657+00:00"}

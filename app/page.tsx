@@ -36,8 +36,8 @@ const heroSlides: HeroSlide[] = [
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_1_cnc_milling.jpg',
-    alt: 'High-precision CNC milling and machining with coolant cutting fluid',
+    image: '/assets/hero_slides/slide_3_cnc_lathe_turning.jpg',
+    alt: 'High precision CNC lathe turret turning steel component with micron accuracy',
   },
   {
     eyebrow: 'Advanced Machinery',
@@ -48,20 +48,8 @@ const heroSlides: HeroSlide[] = [
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_2_precision_components.jpg',
-    alt: 'Automated rotary feeder and precision engineered components',
-  },
-  {
-    eyebrow: 'Skilled Craftsmanship',
-    title: 'Skilled Hands. Flawless Craftsmanship.',
-    description:
-      'A team of experienced engineers and technicians committed to consistent, dependable quality.',
-    primaryBtnText: 'View Products',
-    primaryBtnLink: '/products',
-    secondaryBtnText: 'Contact Us',
-    secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_3_cnc_lathe_turning.jpg',
-    alt: 'High precision CNC lathe turret turning steel component',
+    image: '/assets/hero_slides/slide_1_cnc_milling.jpg',
+    alt: 'High-precision CNC milling and machining with coolant cutting fluid',
   },
   {
     eyebrow: 'Quality Assurance',
@@ -74,6 +62,18 @@ const heroSlides: HeroSlide[] = [
     secondaryBtnLink: '#contact',
     image: '/assets/hero_slides/slide_4_quality_inspection.jpg',
     alt: 'Quality assurance engineer inspecting precision machined component with vernier caliper',
+  },
+  {
+    eyebrow: 'Precision Engineering',
+    title: 'Precision Components.\nEngineered for Scale.',
+    description:
+      'Automated feeder systems and high-volume component manufacturing enabling consistent, dependable quality.',
+    primaryBtnText: 'View Products',
+    primaryBtnLink: '/products',
+    secondaryBtnText: 'Contact Us',
+    secondaryBtnLink: '#contact',
+    image: '/assets/hero_slides/slide_2_precision_components.jpg',
+    alt: 'Automated rotary feeder and precision engineered components',
   },
   {
     eyebrow: 'Sheet Metal & Fabrication',
@@ -461,7 +461,7 @@ const HomePage: React.FC = () => {
         <div className="absolute top-0 left-0 right-0 h-1 bg-[#004428]" />
 
         {/* Subtle engineering background image */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.06]">
+        <div className="absolute inset-0 pointer-events-none opacity-[0.10]">
           <img
             src="/assets/cnc_machined/cnc_hero_banner_hd.webp"
             alt=""

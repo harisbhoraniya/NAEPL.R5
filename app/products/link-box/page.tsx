@@ -176,7 +176,13 @@ const LinkBoxPage: React.FC = () => {
                   <h3 className="text-[19px] sm:text-[21px] font-bold text-slate-900 tracking-tight m-0 mb-3 group-hover:text-[#004428] transition-colors">
                     {item.title}
                   </h3>
-                  <div className="w-7 h-[2px] bg-slate-200 mb-6 transition-all duration-300 group-hover:w-11 group-hover:bg-[#8c2442]" />
+                  <div className="w-7 h-[2px] bg-slate-200 mb-4 transition-all duration-300 group-hover:w-11 group-hover:bg-[#8c2442]" />
+
+                  {item.desc && (
+                    <p className="text-[13px] text-slate-500 font-normal leading-relaxed m-0 mb-6">
+                      {item.desc}
+                    </p>
+                  )}
 
                   <div className="mt-auto inline-flex items-center gap-2 text-[12px] sm:text-[12.5px] font-bold tracking-wider text-[#8c2442] uppercase transition-all duration-200 group-hover:gap-3">
                     <span>VIEW DETAILS</span>

@@ -135,8 +135,8 @@ const AboutPage: React.FC = () => {
           </h1>
 
           {/* Subtitle */}
-          <p className="max-w-[640px] text-sm sm:text-base md:text-[16.5px] font-light text-white/90 leading-relaxed mb-8 drop-shadow-[0_1px_12px_rgba(0,0,0,0.3)]">
-            <strong className="text-white font-semibold">N Gandhi Advance Engineering Pvt. Ltd. (NAEPL)</strong> is an ISO 9001:2015 certified engineering company focused on delivering quality-driven, cost-effective manufacturing solutions to global markets.
+          <p className="max-w-[780px] text-sm sm:text-base md:text-[16.5px] font-light text-white/90 leading-relaxed mb-8 drop-shadow-[0_1px_12px_rgba(0,0,0,0.3)]">
+            The engineering division of N. Gandhi Group, N Gandhi Advance Engineering Private Limited (NAEPL), specialises in precision manufacturing and engineered industrial solutions. Its product portfolio includes cable management systems, electrical connectivity solutions, junction boxes and enclosures, CNC-machined components, and sheet metal press parts, serving diverse industrial sectors and customers across global markets.
           </p>
         </div>
       </section>

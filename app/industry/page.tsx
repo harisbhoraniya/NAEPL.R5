@@ -125,9 +125,7 @@ const IndustryPage: React.FC = () => {
                 Sectors Powered by <span className="text-[#8c2442]">NAEPL</span>
               </h2>
             </div>
-            <p className="text-sm sm:text-[15px] font-light text-slate-500 leading-relaxed max-w-[420px] m-0">
-              Our precision components and metallic fastening systems are engineered to meet the demanding standards required by each key industrial sector.
-            </p>
+
           </div>
         </div>
 
@@ -161,39 +159,6 @@ const IndustryPage: React.FC = () => {
                 <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#004428] via-[#34d399] to-[#8c2442] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 3. Sectors We Serve Quick Navigation Section ── */}
-      <section className="py-16 sm:py-24 bg-[#1a1a1a] relative overflow-hidden text-white">
-        {/* Ambient Gradient Glows */}
-        <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(0,68,40,0.3)_0%,transparent_70%)] pointer-events-none" />
-        <div className="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(140,36,66,0.25)_0%,transparent_70%)] pointer-events-none" />
-
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-20 items-center">
-            <div>
-              <p className="text-[11px] font-semibold text-[#8b96a5] tracking-[0.16em] uppercase mb-3 flex items-center gap-2.5">
-                <span className="inline-block w-5 h-[1.5px] bg-gradient-to-r from-[#004428] to-[#8c2442]" />
-                Industry Coverage
-              </p>
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium text-white leading-[1.18] tracking-tight">
-                Sectors We <span className="text-[#8c2442]">Serve</span>
-              </h2>
-            </div>
-
-            {/* Interactive Industry Chips */}
-            <div className="flex flex-wrap gap-3">
-              {sectorChips.map((ind) => (
-                <div
-                  key={ind}
-                  className="text-[14px] sm:text-[15px] font-medium text-[#cccccc] border border-[#333333] rounded py-2.5 px-4 sm:px-5 transition-all duration-300 hover:bg-gradient-to-r hover:from-[#004428] hover:to-[#8c2442] hover:text-white hover:border-transparent hover:-translate-y-0.5 cursor-default"
-                >
-                  {ind}
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>

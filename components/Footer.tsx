@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
             </div>
             
             <p className="text-[13.5px] leading-relaxed text-slate-500 max-w-[440px] mb-4 sm:mb-5">
-              The engineering division of N. Gandhi Group, N Gandhi Advance Engineering Private Limited (NAEPL), specialises in precision manufacturing and engineered industrial solutions. Its product portfolio includes cable management systems, electrical connectivity solutions, junction boxes and enclosures, CNC-machined components, and sheet metal press parts, serving diverse industrial sectors and customers across global markets.
+              N Gandhi Advance Engineering Pvt. Ltd. (NAEPL) is an ISO 9001:2015 certified engineering company focused on delivering quality-driven, cost-effective manufacturing solutions to global markets.
             </p>
 
             <div className="flex flex-wrap items-center gap-2">

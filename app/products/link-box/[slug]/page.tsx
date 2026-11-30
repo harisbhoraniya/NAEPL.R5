@@ -599,36 +599,15 @@ const LinkBoxDetailPage: React.FC = () => {
             </div>
           </div>
 
-          {/* ── Redirecting Navigation Bar Below Table ── */}
-          <div className="mt-8 p-6 sm:p-7 bg-[#0b1310] rounded-2xl border border-white/10 shadow-lg text-white flex flex-col md:flex-row items-center justify-between gap-5">
-            <div>
-              <span className="text-[11px] font-bold tracking-widest uppercase text-emerald-400 block mb-1">
-                FAST DIRECT INQUIRY &middot; NAEPL LINKBOX
-              </span>
-              <h3 className="text-lg sm:text-xl font-bold tracking-tight">
-                Need Custom Machining, Holes, or Pre-Assembled Enclosures?
-              </h3>
-              <p className="text-[13px] text-white/70 mt-1 max-w-[560px]">
-                We supply pre-drilled enclosures, terminal blocks, DIN rails, and IP68 cable glands as ready-to-mount kits.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0 w-full md:w-auto">
-              <Link
-                href="/products/link-box"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1b231f] hover:bg-[#25322c] text-white/90 hover:text-white font-medium text-[13px] transition-all border border-white/15 cursor-pointer"
-              >
-                <ArrowLeft size={15} />
-                <span>All Enclosures Range</span>
-              </Link>
-              <Link
-                href={`/contact?subject=RFQ%20for%20${encodeURIComponent(product.title)}`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#004d2e] hover:bg-[#005f38] text-white font-bold text-[13px] uppercase tracking-wider transition-all shadow-md border border-emerald-500/40"
-              >
-                <span>REQUEST RFQ</span>
-                <ArrowRight size={15} />
-              </Link>
-            </div>
+          {/* ── All Enclosures Navigation ── */}
+          <div className="mt-8 flex items-center justify-start">
+            <Link
+              href="/products/link-box"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-[#004428] font-bold text-[13px] uppercase tracking-wide transition-all border border-[#004428]/30 shadow-xs hover:border-[#004428]"
+            >
+              <ArrowLeft size={15} />
+              <span>All Enclosures Range</span>
+            </Link>
           </div>
 
         </div>

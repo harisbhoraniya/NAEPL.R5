@@ -258,7 +258,7 @@ const CatalogueContent: React.FC = () => {
               {/* Eyebrow */}
               <p className="text-[12px] sm:text-[13px] font-semibold text-[#004428] tracking-[0.14em] uppercase mb-4 sm:mb-5 flex items-center gap-2.5">
                 <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
-                Official Technical Catalogues
+                Official Product &amp; Technical Documentation
               </p>
 
               {/* Headline */}
@@ -269,19 +269,17 @@ const CatalogueContent: React.FC = () => {
               </h1>
 
               {/* Subtitle */}
-              <p className="text-sm sm:text-base md:text-[16.5px] font-light text-[#6b6b6b] leading-relaxed mb-7 max-w-[520px]">
-                Explore verified technical specifications, dimensional drawings,
-                tensile ratings, and international certifications for our complete
-                range of industrial engineering and electrical solutions.
+              <p className="text-sm sm:text-base md:text-[16.5px] font-light text-[#6b6b6b] leading-relaxed mb-7 max-w-[560px]">
+                Explore our product catalogues, technical specifications, dimensional drawings, material details and manufacturing capabilities across our range of industrial engineering and electrical solutions.
               </p>
 
               {/* Engineering Scope Highlights */}
-              <div className="space-y-3 mb-9 max-w-[480px]">
+              <div className="space-y-3 mb-9 max-w-[560px]">
                 {[
-                  'IEC 61914 Certified Short-Circuit Withstand Data',
-                  'Tensile Strength, Loop Load & Material Grade Sheets (SS304 / SS316)',
-                  'IP66 / IP68 Ingress Protection & Enclosure Sizing Charts',
-                  'Micron-Tolerance CNC Machining & Progressive Press Dimensions',
+                  'Cable Management Specifications.',
+                  'Tensile Strength, Mechanical Properties & Material Grades',
+                  'Enclosure Dimensions, IP Protection Ratings & Construction Details',
+                  'CNC Machining Capabilities, Component Tolerances & Sheet Metal Specifications',
                 ].map((spec, i) => (
                   <div key={i} className="flex items-start gap-3 text-slate-700 text-sm">
                     <span className="w-5 h-5 rounded-full bg-emerald-50 text-[#004428] flex items-center justify-center shrink-0 mt-0.5 border border-emerald-100">

@@ -50,7 +50,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/assets/hero_slides/slide_1_cnc_milling.jpg"
+          href="/assets/hero_slides/slide_3_cnc_lathe_turning.jpg"
           type="image/jpeg"
         />
       </head>

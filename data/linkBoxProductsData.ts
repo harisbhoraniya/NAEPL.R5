@@ -114,6 +114,7 @@ export interface LinkBoxCatalogItem {
   title: string;
   category: string;
   badge: string;
+  desc?: string;
   image: string;
   link: string;
 }
@@ -125,6 +126,7 @@ export const linkBoxCatalogItems: LinkBoxCatalogItem[] = [
     title: 'Aluminium Die Cast Enclosures',
     category: 'ALUMINIUM DIE-CAST ENCLOSURES',
     badge: 'IP66 / IP67 · DIE-CAST LM6',
+    desc: 'Provides robust protection for electrical and electronic components with durable die-cast aluminium construction.',
     image: '/assets/link_box/aluminium_die_cast_enclosure.jpg',
     link: '/products/link-box/aluminium-die-cast',
   },
@@ -134,6 +136,7 @@ export const linkBoxCatalogItems: LinkBoxCatalogItem[] = [
     title: 'Stainless Steel Enclosures',
     category: 'STAINLESS STEEL ENCLOSURES',
     badge: 'IP66 / IP68 · AISI 304 / 316',
+    desc: 'Offers durable and corrosion-resistant protection for electrical equipment in demanding environments.',
     image: '/assets/link_box/stainless_steel_junction_box.webp',
     link: '/products/link-box/stainless-steel',
   },
@@ -143,6 +146,7 @@ export const linkBoxCatalogItems: LinkBoxCatalogItem[] = [
     title: 'Mild Steel Junction Boxes',
     category: 'MILD STEEL JUNCTION BOXES',
     badge: 'HEAVY-DUTY CRCA · POWDER COATED',
+    desc: 'Designed to house and protect electrical connections, wiring and control components.',
     image: '/assets/link_box/mild_steel_junction_box.webp',
     link: '/products/link-box/mild-steel',
   },
@@ -152,6 +156,7 @@ export const linkBoxCatalogItems: LinkBoxCatalogItem[] = [
     title: 'SS Push Button Panels',
     category: 'STAINLESS STEEL CONTROL ENCLOSURES',
     badge: '22.5MM CUT-OUTS · SS 304 / 316',
+    desc: 'Designed to accommodate industrial push buttons and switches with durable stainless steel construction.',
     image: '/assets/link_box/ss_push_button_panel.png',
     link: '/products/link-box/push-button',
   },
@@ -194,7 +199,7 @@ const aluminiumDetail: LinkBoxProductDetail = {
   title: 'Aluminium Die Cast Enclosures',
   category: 'ALUMINIUM DIE-CAST ENCLOSURES',
   badge: 'IP66 / IP67 · DIE-CAST LM6',
-  tagline: 'Heavy-duty precision die-cast LM6 aluminium enclosures engineered for superior corrosion protection, high impact strength, and certified IP66/IP67 ingress sealing.',
+  tagline: 'Provides robust protection for electrical and electronic components with durable die-cast aluminium construction.',
   description: '',
   image: '/assets/link_box/aluminium_die_cast_enclosure.jpg',
   brochurePage: 'Brochure Pages 82–83',
@@ -232,7 +237,7 @@ const stainlessDetail: LinkBoxProductDetail = {
   title: 'Stainless Steel Enclosures',
   category: 'STAINLESS STEEL ENCLOSURES',
   badge: 'IP66 / IP68 · AISI 304 / 316',
-  tagline: 'Sanitary and marine-grade AISI 304 / 316 stainless steel junction boxes delivering robust mechanical strength and IP66/IP68 ingress protection.',
+  tagline: 'Offers durable and corrosion-resistant protection for electrical equipment in demanding environments.',
   description: '',
   image: '/assets/link_box/stainless_steel_junction_box.webp',
   brochurePage: 'Brochure Pages 86–87',
@@ -268,7 +273,7 @@ const mildSteelDetail: LinkBoxProductDetail = {
   title: 'Mild Steel Junction Boxes',
   category: 'MILD STEEL JUNCTION BOXES',
   badge: 'HEAVY-DUTY CRCA · POWDER COATED',
-  tagline: 'Industrial CRCA sheet steel junction boxes with electrostatic powder coating, polyurethane door seals, and internal mounting panels.',
+  tagline: 'Designed to house and protect electrical connections, wiring and control components.',
   description: '',
   image: '/assets/link_box/mild_steel_junction_box.webp',
   brochurePage: 'Brochure Pages 84–85',
@@ -305,7 +310,7 @@ const pushButtonDetail: LinkBoxProductDetail = {
   title: 'SS Push Button Panels',
   category: 'STAINLESS STEEL CONTROL ENCLOSURES',
   badge: '22.5MM CUT-OUTS · SS 304 / 316',
-  tagline: 'Precision laser-cut stainless steel push button and selector switch enclosures with standard 22.5 mm actuator holes and IP66 sealing.',
+  tagline: 'Designed to accommodate industrial push buttons and switches with durable stainless steel construction.',
   description: '',
   image: '/assets/link_box/ss_push_button_panel.png',
   brochurePage: 'Brochure Pages 88–89',

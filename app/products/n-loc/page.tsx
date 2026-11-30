@@ -17,6 +17,7 @@ interface ProductItem {
   category: string;
   badge: string;
   image: string;
+  desc?: string;
   link: string;
 }
 
@@ -25,51 +26,57 @@ interface ProductItem {
 const nlocProducts: ProductItem[] = [
   {
     id: 'roller-ball',
-    title: 'Roller Ball Cable Tie',
+    title: 'Roller Ball Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'SELF-LOCKING · BALL LOCK',
     image: '/assets/nloc/roller_ball_standard_transparent.webp',
+    desc: 'Provides secure cable bundling with a roller ball locking mechanism and durable stainless steel construction.',
     link: '/products/n-loc/roller-ball',
   },
   {
+    id: 'zig-zag',
+    title: 'Roller Ball Spring Type Cable Ties',
+    category: 'STAINLESS STEEL CABLE TIES',
+    badge: 'CONTOURED · HIGH VIBRATION',
+    image: '/assets/nloc/zig_zag_cable_tie_uncoated.jpg',
+    desc: 'Features a spring-assisted locking mechanism for easy installation and secure fastening.',
+    link: '/products/n-loc/zig-zag',
+  },
+  {
     id: 'roller-ball-hd',
-    title: 'Roller Ball Heavy Duty Cable Tie',
+    title: 'Roller Ball Heavy Duty Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'HEAVY DUTY · HIGH TENSILE',
     image: '/assets/nloc/roller_ball_hd_transparent.webp',
+    desc: 'Designed for high-strength fastening in demanding industrial applications.',
     link: '/products/n-loc/roller-ball-hd',
   },
   {
+    id: 'zig-zag-hd',
+    title: 'Roller Ball Spring Type Heavy Duty',
+    category: 'STAINLESS STEEL CABLE TIES',
+    badge: 'HEAVY DUTY · HIGH VIBRATION',
+    image: '/assets/nloc/zig_zag_hd_cable_tie_uncoated.jpg',
+    desc: 'Combines heavy-duty construction with spring-assisted locking for reliable cable bundling.',
+    link: '/products/n-loc/zig-zag-hd',
+  },
+  {
     id: 'releasable',
-    title: 'Releasable Cable Tie',
+    title: 'Releasable Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'REUSABLE · PPA571 COATED',
     image: '/assets/nloc/releasable_cable_tie.webp',
+    desc: 'Features a reusable locking mechanism for easy release, adjustment and repeated fastening.',
     link: '/products/n-loc/releasable',
   },
   {
     id: 'ladder',
-    title: 'Ladder Cable Tie',
+    title: 'Ladder Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'LADDER TYPE · SELF-LOCKING',
     image: '/assets/nloc/ladder_cable_tie.webp',
+    desc: 'Designed with a ladder-style locking mechanism for secure and adjustable cable fastening.',
     link: '/products/n-loc/ladder',
-  },
-  {
-    id: 'zig-zag',
-    title: 'Ball Lock Spring Type',
-    category: 'STAINLESS STEEL CABLE TIES',
-    badge: 'CONTOURED · HIGH VIBRATION',
-    image: '/assets/nloc/zig_zag_cable_tie_uncoated.jpg',
-    link: '/products/n-loc/zig-zag',
-  },
-  {
-    id: 'zig-zag-hd',
-    title: 'Ball Lock Spring Type Heavy Duty',
-    category: 'STAINLESS STEEL CABLE TIES',
-    badge: 'HEAVY DUTY · HIGH VIBRATION',
-    image: '/assets/nloc/zig_zag_hd_cable_tie_uncoated.jpg',
-    link: '/products/n-loc/zig-zag-hd',
   },
 ];
 
@@ -275,7 +282,7 @@ const NLocPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-8 bg-slate-50 p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
             <div className="flex items-center gap-2 px-1">
               <span className="text-[13px] sm:text-[14px] font-bold text-slate-800 uppercase tracking-wider">
-                Cable Ties Series ({nlocProducts.length})
+                N Loc Series ({nlocProducts.length})
               </span>
             </div>
 
@@ -354,7 +361,13 @@ const NLocPage: React.FC = () => {
                   <h3 className="text-[19px] sm:text-[21px] font-bold text-slate-900 tracking-tight m-0 mb-3 group-hover:text-[#004428] transition-colors">
                     {item.title}
                   </h3>
-                  <div className="w-7 h-[2px] bg-slate-200 mb-6 transition-all duration-300 group-hover:w-11 group-hover:bg-[#8c2442]" />
+                  <div className="w-7 h-[2px] bg-slate-200 mb-4 transition-all duration-300 group-hover:w-11 group-hover:bg-[#8c2442]" />
+
+                  {item.desc && (
+                    <p className="text-[13px] text-slate-500 font-normal leading-relaxed m-0 mb-6">
+                      {item.desc}
+                    </p>
+                  )}
 
                   <div className="mt-auto inline-flex items-center gap-2 text-[12px] sm:text-[12.5px] font-bold tracking-wider text-[#8c2442] uppercase transition-all duration-200 group-hover:gap-3">
                     <span>VIEW DETAILS</span>

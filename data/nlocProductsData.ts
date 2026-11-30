@@ -23,6 +23,7 @@ export interface ProductDetail {
   badge: string;
   tagline: string;
   description: string;
+  featuresHeading?: string;
   images: {
     uncoated: string;
     coated?: string;
@@ -48,7 +49,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     title: 'Roller Ball Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'SELF-LOCKING · ROLLER BALL',
-    tagline: 'Precision self-locking roller ball mechanism engineered for fast, permanent, and secure fastening in demanding environments.',
+    tagline: 'Provides secure cable bundling with a roller ball locking mechanism and durable stainless steel construction.',
     description: '',
     images: {
       uncoated: '/assets/nloc/roller_ball_standard_transparent.webp',
@@ -61,7 +62,6 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
       'Suitable for all types of cable insulation.',
       'Ideal for applications where corrosion, vibration, radiation or extremes of temperature are a concern.',
       'Fire proof for enhanced protection in demanding applications.',
-      'Packaged quantity in 100 Nos. per Bag.',
     ],
     specs: {
       materialGrades: 'AISI 316 / 316L & AISI 304 / 304L Stainless Steel',
@@ -94,7 +94,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NBU46-260', width: '4.6', length: '260', thickness: '0.25', maxBundleDia: '69', tensileStrength: '445 N' },
           { partNo: 'NBU46-300', width: '4.6', length: '300', thickness: '0.25', maxBundleDia: '82', tensileStrength: '445 N' },
           { partNo: 'NBU46-360', width: '4.6', length: '360', thickness: '0.25', maxBundleDia: '100', tensileStrength: '445 N' },
-          { partNo: 'NBU46-400', width: '4.6', length: '400', thickness: '0.25', maxBundleDia: '115', tensileStrength: '445 N' },
+          { partNo: 'NBU46-400', width: '4.6', length: '400', thickness: '0.25', maxBundleDia: '114', tensileStrength: '445 N' },
           { partNo: 'NBU46-450', width: '4.6', length: '450', thickness: '0.25', maxBundleDia: '130', tensileStrength: '445 N' },
           { partNo: 'NBU46-520', width: '4.6', length: '520', thickness: '0.25', maxBundleDia: '151', tensileStrength: '445 N' },
           { partNo: 'NBU46-620', width: '4.6', length: '620', thickness: '0.25', maxBundleDia: '183', tensileStrength: '445 N' },
@@ -116,7 +116,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NBU79-260', width: '7.9', length: '260', thickness: '0.25', maxBundleDia: '69', tensileStrength: '1112 N' },
           { partNo: 'NBU79-300', width: '7.9', length: '300', thickness: '0.25', maxBundleDia: '82', tensileStrength: '1112 N' },
           { partNo: 'NBU79-360', width: '7.9', length: '360', thickness: '0.25', maxBundleDia: '100', tensileStrength: '1112 N' },
-          { partNo: 'NBU79-400', width: '7.9', length: '400', thickness: '0.25', maxBundleDia: '115', tensileStrength: '1112 N' },
+          { partNo: 'NBU79-400', width: '7.9', length: '400', thickness: '0.25', maxBundleDia: '114', tensileStrength: '1112 N' },
           { partNo: 'NBU79-450', width: '7.9', length: '450', thickness: '0.25', maxBundleDia: '130', tensileStrength: '1112 N' },
           { partNo: 'NBU79-520', width: '7.9', length: '520', thickness: '0.25', maxBundleDia: '151', tensileStrength: '1112 N' },
           { partNo: 'NBU79-620', width: '7.9', length: '620', thickness: '0.25', maxBundleDia: '183', tensileStrength: '1112 N' },
@@ -138,7 +138,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NBC46-260', width: '4.6', length: '260', thickness: '0.25', maxBundleDia: '69', tensileStrength: '445 N' },
           { partNo: 'NBC46-300', width: '4.6', length: '300', thickness: '0.25', maxBundleDia: '82', tensileStrength: '445 N' },
           { partNo: 'NBC46-360', width: '4.6', length: '360', thickness: '0.25', maxBundleDia: '100', tensileStrength: '445 N' },
-          { partNo: 'NBC46-400', width: '4.6', length: '400', thickness: '0.25', maxBundleDia: '115', tensileStrength: '445 N' },
+          { partNo: 'NBC46-400', width: '4.6', length: '400', thickness: '0.25', maxBundleDia: '114', tensileStrength: '445 N' },
           { partNo: 'NBC46-450', width: '4.6', length: '450', thickness: '0.25', maxBundleDia: '130', tensileStrength: '445 N' },
           { partNo: 'NBC46-520', width: '4.6', length: '520', thickness: '0.25', maxBundleDia: '151', tensileStrength: '445 N' },
           { partNo: 'NBC46-620', width: '4.6', length: '620', thickness: '0.25', maxBundleDia: '183', tensileStrength: '445 N' },
@@ -160,7 +160,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NBC79-260', width: '7.9', length: '260', thickness: '0.25', maxBundleDia: '69', tensileStrength: '1112 N' },
           { partNo: 'NBC79-300', width: '7.9', length: '300', thickness: '0.25', maxBundleDia: '82', tensileStrength: '1112 N' },
           { partNo: 'NBC79-360', width: '7.9', length: '360', thickness: '0.25', maxBundleDia: '100', tensileStrength: '1112 N' },
-          { partNo: 'NBC79-400', width: '7.9', length: '400', thickness: '0.25', maxBundleDia: '115', tensileStrength: '1112 N' },
+          { partNo: 'NBC79-400', width: '7.9', length: '400', thickness: '0.25', maxBundleDia: '114', tensileStrength: '1112 N' },
           { partNo: 'NBC79-450', width: '7.9', length: '450', thickness: '0.25', maxBundleDia: '130', tensileStrength: '1112 N' },
           { partNo: 'NBC79-520', width: '7.9', length: '520', thickness: '0.25', maxBundleDia: '151', tensileStrength: '1112 N' },
           { partNo: 'NBC79-620', width: '7.9', length: '620', thickness: '0.25', maxBundleDia: '183', tensileStrength: '1112 N' },
@@ -177,7 +177,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     title: 'Roller Ball Heavy Duty Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'HEAVY DUTY · 12.7MM & 16MM',
-    tagline: 'Extra heavy-gauge stainless steel cable ties engineered for extreme tensile restraint up to 3560 N (360 kg+).',
+    tagline: 'Designed for high-strength fastening in demanding industrial applications.',
     description: '',
     images: {
       uncoated: '/assets/nloc/roller_ball_hd_transparent.webp',
@@ -190,7 +190,6 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
       'Suitable for all types of cable insulation.',
       'Ideal for applications where corrosion, vibration, radiation or extremes of temperature are a concern.',
       'Fire proof for enhanced protection in demanding applications.',
-      'Packaged quantity in 100 Nos. per Bag.',
     ],
     specs: {
       materialGrades: 'AISI 316 / 316L & AISI 304 / 304L Stainless Steel',
@@ -281,7 +280,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     title: 'Releasable Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'REUSABLE · WING LOCK MECHANISM',
-    tagline: 'Reusable stainless steel ties featuring wing-lock heads for temporary fastening, maintenance re-routing, and testing.',
+    tagline: 'Features a reusable locking mechanism for easy release, adjustment and repeated fastening.',
     description: '',
     images: {
       uncoated: '/assets/nloc/releasable_cable_tie.webp',
@@ -296,7 +295,6 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
       'Excellent resistance to salt, sands, acids, temperature variations and chemicals.',
       'Flame retardant and nontoxic.',
       'Water absorption free.',
-      'Packaged quantity in 100 Nos. per Bag.',
     ],
     specs: {
       materialGrades: 'AISI 316 / 316L & AISI 304 / 304L Stainless Steel',
@@ -378,7 +376,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     title: 'Ladder Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'LADDER TYPE · MULTI-RUNG LOCK',
-    tagline: 'Perforated ladder-slot profile providing flexible articulation and positive mechanical latching around bundles.',
+    tagline: 'Designed with a ladder-style locking mechanism for secure and adjustable cable fastening.',
     description: '',
     images: {
       uncoated: '/assets/nloc/ladder_cable_tie.webp',
@@ -390,7 +388,6 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
       'Suitable for all types of cable insulation.',
       'Ideal for applications where corrosion, vibration, radiation or extremes of temperature are a concern.',
       'Fire proof for enhanced protection in demanding applications.',
-      'Packaged quantity in 100 Nos. per Bag.',
     ],
     specs: {
       materialGrades: 'AISI 316 / 316L & AISI 304 / 304L Stainless Steel',
@@ -421,8 +418,8 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NLU7-360', width: '7.0', length: '360', thickness: '0.30', maxBundleDia: '99', tensileStrength: '445 N' },
           { partNo: 'NLU7-450', width: '7.0', length: '450', thickness: '0.30', maxBundleDia: '128', tensileStrength: '445 N' },
           { partNo: 'NLU7-600', width: '7.0', length: '600', thickness: '0.30', maxBundleDia: '176', tensileStrength: '445 N' },
-          { partNo: 'NLU7-610', width: '7.0', length: '610', thickness: '0.30', maxBundleDia: '180', tensileStrength: '445 N' },
-          { partNo: 'NLU7-750', width: '7.0', length: '750', thickness: '0.30', maxBundleDia: '225', tensileStrength: '445 N' },
+          { partNo: 'NLU7-610', width: '7.0', length: '610', thickness: '0.30', maxBundleDia: '179', tensileStrength: '445 N' },
+          { partNo: 'NLU7-750', width: '7.0', length: '750', thickness: '0.30', maxBundleDia: '224', tensileStrength: '445 N' },
           { partNo: 'NLU7-1000', width: '7.0', length: '1000', thickness: '0.30', maxBundleDia: '303', tensileStrength: '445 N' },
         ],
       },
@@ -439,8 +436,8 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NLU12-360', width: '12.0', length: '360', thickness: '0.30', maxBundleDia: '99', tensileStrength: '1112 N' },
           { partNo: 'NLU12-450', width: '12.0', length: '450', thickness: '0.30', maxBundleDia: '128', tensileStrength: '1112 N' },
           { partNo: 'NLU12-600', width: '12.0', length: '600', thickness: '0.30', maxBundleDia: '176', tensileStrength: '1112 N' },
-          { partNo: 'NLU12-610', width: '12.0', length: '610', thickness: '0.30', maxBundleDia: '180', tensileStrength: '1112 N' },
-          { partNo: 'NLU12-750', width: '12.0', length: '750', thickness: '0.30', maxBundleDia: '225', tensileStrength: '1112 N' },
+          { partNo: 'NLU12-610', width: '12.0', length: '610', thickness: '0.30', maxBundleDia: '179', tensileStrength: '1112 N' },
+          { partNo: 'NLU12-750', width: '12.0', length: '750', thickness: '0.30', maxBundleDia: '224', tensileStrength: '1112 N' },
           { partNo: 'NLU12-1000', width: '12.0', length: '1000', thickness: '0.30', maxBundleDia: '303', tensileStrength: '1112 N' },
         ],
       },
@@ -457,8 +454,8 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NLC7-360', width: '7.0', length: '360', thickness: '0.30', maxBundleDia: '99', tensileStrength: '445 N' },
           { partNo: 'NLC7-450', width: '7.0', length: '450', thickness: '0.30', maxBundleDia: '128', tensileStrength: '445 N' },
           { partNo: 'NLC7-600', width: '7.0', length: '600', thickness: '0.30', maxBundleDia: '176', tensileStrength: '445 N' },
-          { partNo: 'NLC7-610', width: '7.0', length: '610', thickness: '0.30', maxBundleDia: '180', tensileStrength: '445 N' },
-          { partNo: 'NLC7-750', width: '7.0', length: '750', thickness: '0.30', maxBundleDia: '225', tensileStrength: '445 N' },
+          { partNo: 'NLC7-610', width: '7.0', length: '610', thickness: '0.30', maxBundleDia: '179', tensileStrength: '445 N' },
+          { partNo: 'NLC7-750', width: '7.0', length: '750', thickness: '0.30', maxBundleDia: '224', tensileStrength: '445 N' },
           { partNo: 'NLC7-1000', width: '7.0', length: '1000', thickness: '0.30', maxBundleDia: '303', tensileStrength: '445 N' },
         ],
       },
@@ -475,8 +472,8 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NLC12-360', width: '12.0', length: '360', thickness: '0.30', maxBundleDia: '99', tensileStrength: '1112 N' },
           { partNo: 'NLC12-450', width: '12.0', length: '450', thickness: '0.30', maxBundleDia: '128', tensileStrength: '1112 N' },
           { partNo: 'NLC12-600', width: '12.0', length: '600', thickness: '0.30', maxBundleDia: '176', tensileStrength: '1112 N' },
-          { partNo: 'NLC12-610', width: '12.0', length: '610', thickness: '0.30', maxBundleDia: '180', tensileStrength: '1112 N' },
-          { partNo: 'NLC12-750', width: '12.0', length: '750', thickness: '0.30', maxBundleDia: '225', tensileStrength: '1112 N' },
+          { partNo: 'NLC12-610', width: '12.0', length: '610', thickness: '0.30', maxBundleDia: '179', tensileStrength: '1112 N' },
+          { partNo: 'NLC12-750', width: '12.0', length: '750', thickness: '0.30', maxBundleDia: '224', tensileStrength: '1112 N' },
           { partNo: 'NLC12-1000', width: '12.0', length: '1000', thickness: '0.30', maxBundleDia: '303', tensileStrength: '1112 N' },
         ],
       },
@@ -485,10 +482,10 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
 
   'zig-zag': {
     id: 'zig-zag',
-    title: 'Ball Lock Spring Type Cable Ties',
+    title: 'Roller Ball Spring Type Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'CONTOURED · HIGH VIBRATION',
-    tagline: 'Contoured wave geometry engineered to absorb continuous industrial vibration and cyclic thermal bundle expansion.',
+    tagline: 'Features a spring-assisted locking mechanism for easy installation and secure fastening.',
     description: '',
     images: {
       uncoated: '/assets/nloc/zig_zag_cable_tie_uncoated.jpg',
@@ -502,7 +499,6 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
       'Suitable for all types of cable insulation where tension on solid objects must be maintained.',
       'Ideal for applications where corrosion, vibration, radiation or extremes of temperature are a concern.',
       'Fire proof for enhanced protection in demanding applications.',
-      'Packaged quantity in 100 Nos. per Bag.',
     ],
     specs: {
       materialGrades: 'AISI 316 / 316L & AISI 304 / 304L Stainless Steel',
@@ -530,7 +526,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NBUZ46-260', width: '4.6', length: '260', thickness: '0.25', maxBundleDia: '69', tensileStrength: '445 N' },
           { partNo: 'NBUZ46-360', width: '4.6', length: '360', thickness: '0.25', maxBundleDia: '100', tensileStrength: '445 N' },
           { partNo: 'NBUZ46-520', width: '4.6', length: '520', thickness: '0.25', maxBundleDia: '151', tensileStrength: '445 N' },
-          { partNo: 'NBUZ46-620', width: '4.6', length: '620', thickness: '0.25', maxBundleDia: '183', tensileStrength: '445 N' },
+          { partNo: 'NBUZ46-680', width: '4.6', length: '680', thickness: '0.25', maxBundleDia: '183', tensileStrength: '445 N' },
           { partNo: 'NBUZ46-840', width: '4.6', length: '840', thickness: '0.25', maxBundleDia: '253', tensileStrength: '445 N' },
           { partNo: 'NBUZ46-1000', width: '4.6', length: '1000', thickness: '0.25', maxBundleDia: '304', tensileStrength: '445 N' },
         ],
@@ -544,7 +540,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NBUZ79-260', width: '7.9', length: '260', thickness: '0.25', maxBundleDia: '69', tensileStrength: '1112 N' },
           { partNo: 'NBUZ79-360', width: '7.9', length: '360', thickness: '0.25', maxBundleDia: '100', tensileStrength: '1112 N' },
           { partNo: 'NBUZ79-520', width: '7.9', length: '520', thickness: '0.25', maxBundleDia: '151', tensileStrength: '1112 N' },
-          { partNo: 'NBUZ79-620', width: '7.9', length: '620', thickness: '0.25', maxBundleDia: '183', tensileStrength: '1112 N' },
+          { partNo: 'NBUZ79-680', width: '7.9', length: '680', thickness: '0.25', maxBundleDia: '183', tensileStrength: '1112 N' },
           { partNo: 'NBUZ79-840', width: '7.9', length: '840', thickness: '0.25', maxBundleDia: '253', tensileStrength: '1112 N' },
           { partNo: 'NBUZ79-1000', width: '7.9', length: '1000', thickness: '0.25', maxBundleDia: '304', tensileStrength: '1112 N' },
         ],
@@ -558,7 +554,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NBCZ46-260', width: '4.6', length: '260', thickness: '0.25', maxBundleDia: '69', tensileStrength: '445 N' },
           { partNo: 'NBCZ46-360', width: '4.6', length: '360', thickness: '0.25', maxBundleDia: '100', tensileStrength: '445 N' },
           { partNo: 'NBCZ46-520', width: '4.6', length: '520', thickness: '0.25', maxBundleDia: '151', tensileStrength: '445 N' },
-          { partNo: 'NBCZ46-620', width: '4.6', length: '620', thickness: '0.25', maxBundleDia: '183', tensileStrength: '445 N' },
+          { partNo: 'NBCZ46-680', width: '4.6', length: '680', thickness: '0.25', maxBundleDia: '183', tensileStrength: '445 N' },
           { partNo: 'NBCZ46-840', width: '4.6', length: '840', thickness: '0.25', maxBundleDia: '253', tensileStrength: '445 N' },
           { partNo: 'NBCZ46-1000', width: '4.6', length: '1000', thickness: '0.25', maxBundleDia: '304', tensileStrength: '445 N' },
         ],
@@ -572,7 +568,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
           { partNo: 'NBCZ79-260', width: '7.9', length: '260', thickness: '0.25', maxBundleDia: '69', tensileStrength: '1112 N' },
           { partNo: 'NBCZ79-360', width: '7.9', length: '360', thickness: '0.25', maxBundleDia: '100', tensileStrength: '1112 N' },
           { partNo: 'NBCZ79-520', width: '7.9', length: '520', thickness: '0.25', maxBundleDia: '151', tensileStrength: '1112 N' },
-          { partNo: 'NBCZ79-620', width: '7.9', length: '620', thickness: '0.25', maxBundleDia: '183', tensileStrength: '1112 N' },
+          { partNo: 'NBCZ79-680', width: '7.9', length: '680', thickness: '0.25', maxBundleDia: '183', tensileStrength: '1112 N' },
           { partNo: 'NBCZ79-840', width: '7.9', length: '840', thickness: '0.25', maxBundleDia: '253', tensileStrength: '1112 N' },
           { partNo: 'NBCZ79-1000', width: '7.9', length: '1000', thickness: '0.25', maxBundleDia: '304', tensileStrength: '1112 N' },
         ],
@@ -582,10 +578,10 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
 
   'zig-zag-hd': {
     id: 'zig-zag-hd',
-    title: 'Ball Lock Spring Type Heavy Duty',
+    title: 'Roller Ball Spring Type Heavy Duty',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'HEAVY DUTY · HIGH VIBRATION',
-    tagline: 'Heavy-duty spring-wave ties engineered for extreme vibration loads and high-capacity industrial power runs.',
+    tagline: 'Combines heavy-duty construction with spring-assisted locking for reliable cable bundling.',
     description: '',
     images: {
       uncoated: '/assets/nloc/zig_zag_hd_cable_tie_uncoated.jpg',
@@ -599,7 +595,6 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
       'Suitable for all types of heavy cable insulation.',
       'Ideal for applications where corrosion, vibration, radiation or extremes of temperature are a concern.',
       'Fire proof for enhanced protection in demanding applications.',
-      'Packaged quantity in 100 Nos. per Bag.',
     ],
     specs: {
       materialGrades: 'AISI 316 / 316L & AISI 304 / 304L Stainless Steel',
@@ -691,17 +686,19 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     badge: 'PERMANENT IDENTIFICATION · N-LOC',
     tagline: 'Corrosion-resistant stainless steel carrier strips, multi-line marker plates, and raised embossed alphanumeric characters engineered for permanent asset and cable identification in harsh industrial environments.',
     description: '',
+    featuresHeading: 'PRECISION IDENTIFICATION SOLUTIONS FOR INDUSTRIAL APPLICATIONS',
     images: {
       uncoated: '/assets/nloc/cable_marker_tag.webp',
       coated: '/assets/nloc/cable_marker_tag.webp',
     },
     features: [
-      'Available in premium AISI 316 / 316L and AISI 304 / 304L stainless steel.',
-      'Comprehensive range covering modular Carrier Strips (Uncoated & Coated), Custom Multi-line Marker Plates, and Alphanumeric Characters.',
-      'High legibility in low light, harsh offshore spray, chemical washdowns, and high dirt environments.',
-      'Direct integration with 4.6mm and 7.9mm stainless steel cable ties.',
-      'Tested temperature resilience from -80°C up to +538°C (fireproof and completely non-flammable).',
-      'Packaged in standard cartons / boxes of 100 Nos. for efficient field distribution.',
+      'Manufactured in stainless steel grades AISI 304, 304L, 316 and 316L, subject to product availability.',
+      'Identification options include laser marking and mechanical embossing.',
+      'Available in single-line, three-line and five-line marking configurations.',
+      'Character heights available in 3 mm and 4 mm, subject to tag design.',
+      'Designed for industrial cable, pipe, valve and equipment identification.',
+      'Available in specialised profiles including Round Tags (R-25, R-38), Oval Tags (OV-46), Square Tags (SQ-30), Wrap-Around Tags, Pipe/Conduit Tags, Valve Tags (V-50) and Large Equipment Tags (EQ-100).',
+      'Suitable for industrial identification applications requiring durable marking and corrosion-resistant materials.',
     ],
     specs: {
       materialGrades: 'AISI 316 / 316L & AISI 304 / 304L Stainless Steel',
@@ -721,10 +718,10 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     ],
     tables: [
       {
-        title: 'Carrier Strips – Uncoated (NLU Series · Page 34)',
+        title: 'Carrier Strips – Uncoated',
         subtitle: 'Metallic stainless steel modular carrier strips with bendable lock ends (100/Box)',
         finishType: 'uncoated',
-        shortTitle: 'Uncoated Strips (Pg 34)',
+        shortTitle: 'Uncoated Strips',
         columnHeaders: ['Part No.', 'Width (mm)', 'Length (mm)', 'Thickness (mm)', 'Capacity (Chars)', 'Packaging'],
         rows: [
           { partNo: 'NLU06', width: '8.0', length: '92.5', thickness: '0.50', maxBundleDia: '7 Characters', tensileStrength: '100 / Box' },
@@ -735,10 +732,10 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
         ],
       },
       {
-        title: 'Carrier Strips – Coated (NLC Series · Page 34)',
+        title: 'Carrier Strips – Coated',
         subtitle: 'Pure polyester coated modular carrier strips with galvanic isolation (100/Box)',
         finishType: 'coated',
-        shortTitle: 'Coated Strips (Pg 34)',
+        shortTitle: 'Coated Strips',
         columnHeaders: ['Part No.', 'Width (mm)', 'Length (mm)', 'Thickness (mm)', 'Capacity (Chars)', 'Packaging'],
         rows: [
           { partNo: 'NLC06', width: '8.0', length: '92.5', thickness: '0.50', maxBundleDia: '7 Characters', tensileStrength: '100 / Box' },
@@ -749,10 +746,10 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
         ],
       },
       {
-        title: 'Standard Stainless Steel Marker Plates (Page 35)',
+        title: 'Standard Stainless Steel Marker Plates',
         subtitle: 'Direct cable tie mounting marker plates with single & multi-line marking',
         finishType: 'all',
-        shortTitle: 'Marker Plates (Pg 35)',
+        shortTitle: 'Marker Plates',
         columnHeaders: ['Part No.', 'Width (mm)', 'Length (mm)', 'Thickness (mm)', 'Lines & Tie Fit', 'Method & Packaging'],
         rows: [
           { partNo: 'NL7407', width: '7.0', length: '74.0', thickness: '0.40', maxBundleDia: 'Single Line · with 4.6mm Ties', tensileStrength: 'Laser Etching · 100/Box' },
@@ -763,10 +760,10 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
         ],
       },
       {
-        title: 'Specialized Tag Profiles & Custom Shapes (Page 37)',
+        title: 'Specialized Tag Profiles & Custom Shapes',
         subtitle: 'Round, Oval, Square, Valve, Equipment and Conduit Identification Profiles',
         finishType: 'all',
-        shortTitle: 'Specialized Tags (Pg 37)',
+        shortTitle: 'Specialized Tags',
         columnHeaders: ['Part / Profile', 'Dimensions (mm)', 'Length (mm)', 'Thickness (mm)', 'Mounting Type & Application', 'Method & Packaging'],
         rows: [
           { partNo: 'R-25 (Round Tag)', width: 'Ø 25.0', length: '25.0', thickness: '0.50', maxBundleDia: 'Center Hole · Valve & Flange ID', tensileStrength: 'Laser / Embossed · 100/Box' },
@@ -786,8 +783,8 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     id: 'carrier-strips',
     title: 'Carrier Strips (Coated & Uncoated)',
     category: 'IDENTIFICATION SYSTEMS',
-    badge: 'MODULAR CARRIER STRIPS · PAGE 34',
-    tagline: 'Modular stainless steel carrier strips for alphanumeric slide-in characters with bendable lock ends, available in metallic uncoated and pure polyester coated finishes.',
+    badge: 'MODULAR CARRIER STRIPS',
+    tagline: 'Designed to hold and organize identification characters for clear industrial marking applications.',
     description: '',
     images: {
       uncoated: '/assets/nloc/cable_marker_tag.webp',
@@ -800,8 +797,6 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
       'Holds standard 8.0mm slide-in alphanumeric characters and symbol tiles firmly in place.',
       'End tabs bend easily with standard hand tools to lock characters securely and prevent accidental fallout.',
       'Slotted ends allow quick installation with 4.6mm and 7.9mm stainless steel cable ties.',
-      'Outstanding resistance to UV radiation, salt spray, extreme marine weathering, and industrial chemicals.',
-      'Packaged quantity in standard 100 Nos. per Box.',
     ],
     specs: {
       materialGrades: 'AISI 316 / 316L & AISI 304 / 304L Stainless Steel',
@@ -821,7 +816,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     ],
     tables: [
       {
-        title: 'Carrier Strips – Uncoated (NLU Series · Page 34)',
+        title: 'Carrier Strips – Uncoated',
         subtitle: 'Metallic finish modular carrier strips for slide-in alphanumeric characters (Material: 316/316L, 304/304L · Pack: 100/Box)',
         finishType: 'uncoated',
         shortTitle: 'Uncoated (NLU)',
@@ -835,7 +830,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
         ],
       },
       {
-        title: 'Carrier Strips – Coated (NLC Series · Page 34)',
+        title: 'Carrier Strips – Coated',
         subtitle: 'Pure polyester coated modular carrier strips with galvanic isolation (Material: 316/316L, 304/304L · Pack: 100/Box)',
         finishType: 'coated',
         shortTitle: 'Coated (NLC)',
@@ -853,23 +848,23 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
 
   'marker-plates': {
     id: 'marker-plates',
-    title: 'Stainless Steel Marker Plates & Specialized Tags',
+    title: 'Marker Plates & Custom Tags',
     category: 'IDENTIFICATION SYSTEMS',
-    badge: 'LASER & EMBOSSED PLATES · PAGES 35 & 37',
-    tagline: 'Multi-line custom laser-etched and mechanically embossed marker plates and specialized tag profiles engineered for lifetime readability in extreme environments.',
+    badge: 'LASER & EMBOSSED PLATES',
+    tagline: 'Offers customized identification solutions for cables, machinery, equipment and industrial components.',
     description: '',
+    featuresHeading: 'PRECISION IDENTIFICATION SOLUTIONS FOR INDUSTRIAL APPLICATIONS',
     images: {
       uncoated: '/assets/nloc/marker_plates.webp',
     },
     features: [
-      'Available in AISI 316 / 316L & 304 / 304L high-grade stainless steel.',
-      'Precision laser etching and deep mechanical embossing for permanent legibility.',
-      'Single-line and multi-line formats (1, 3, and 5 text lines) with 3mm and 4mm character heights.',
-      'Designed to slide directly onto 4.6mm and 7.9mm N-LOC stainless steel cable ties.',
-      'Clear, indelible readability in dim light, offshore salt spray, and extreme dirt environments.',
-      'Full selection of specialized tag shapes (Page 37): Round Tags (R-25, R-38), Oval Tags (OV-46), Square Tags (SQ-30), Wrap Around Tags, Pipe/Conduit Tags, Valve Tags (V-50), and Large Equipment Tags (EQ-100).',
-      'Ideal for severe environments where corrosion, vibration, radiation, or thermal extremes are a critical concern.',
-      'Packaged in standard quantity of 100 Nos. per Box / Bag (50 Nos. for large equipment tags).',
+      'Manufactured in stainless steel grades AISI 304, 304L, 316 and 316L, subject to product availability.',
+      'Identification options include laser marking and mechanical embossing.',
+      'Available in single-line, three-line and five-line marking configurations.',
+      'Character heights available in 3 mm and 4 mm, subject to tag design.',
+      'Designed for industrial cable, pipe, valve and equipment identification.',
+      'Available in specialised profiles including Round Tags (R-25, R-38), Oval Tags (OV-46), Square Tags (SQ-30), Wrap-Around Tags, Pipe/Conduit Tags, Valve Tags (V-50) and Large Equipment Tags (EQ-100).',
+      'Suitable for industrial identification applications requiring durable marking and corrosion-resistant materials.',
     ],
     specs: {
       materialGrades: 'AISI 316 / 316L & AISI 304 / 304L Stainless Steel',
@@ -888,10 +883,10 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     ],
     tables: [
       {
-        title: 'Standard Stainless Steel Marker Plates (Page 35)',
+        title: 'Standard Stainless Steel Marker Plates',
         subtitle: 'Dimensional range and marking options compatible with 4.6mm & 7.9mm cable ties (Pack: 100/Box)',
         finishType: 'all',
-        shortTitle: 'Standard Plates (Pg 35)',
+        shortTitle: 'Standard Plates',
         columnHeaders: ['Part No.', 'Width (mm)', 'Length (mm)', 'Thickness (mm)', 'Marking Lines & Tie Fit', 'Method & Packaging'],
         rows: [
           { partNo: 'NL7407', width: '7.0', length: '74.0', thickness: '0.40', maxBundleDia: 'Single Line · with 4.6mm Ties', tensileStrength: 'Laser Etching · 100/Box' },
@@ -902,10 +897,10 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
         ],
       },
       {
-        title: 'Specialized Tag Profiles & Custom Shapes (Page 37)',
+        title: 'Specialized Tag Profiles & Custom Shapes',
         subtitle: 'Round, Oval, Square, Wrap Around, Valve, and Large Equipment Identification Profiles',
         finishType: 'all',
-        shortTitle: 'Specialized Tags (Pg 37)',
+        shortTitle: 'Specialized Tags',
         columnHeaders: ['Part / Profile', 'Dimensions (mm)', 'Length (mm)', 'Thickness (mm)', 'Mounting Type & Application', 'Method & Packaging'],
         rows: [
           { partNo: 'R-25 (Round Tag)', width: 'Ø 25.0', length: '25.0', thickness: '0.50', maxBundleDia: 'Center Hole · Valve & Instrument Tagging', tensileStrength: 'Embossed & Laser · 100/Box' },
@@ -923,10 +918,10 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
 
   'alphanumeric-characters': {
     id: 'alphanumeric-characters',
-    title: 'Stainless Steel Alphanumeric Characters & Marking Systems',
+    title: 'Alphanumeric Characters',
     category: 'IDENTIFICATION SYSTEMS',
-    badge: 'EMBOSSED CHARACTERS & SYSTEMS · PAGES 34 & 36',
-    tagline: 'Individual embossed stainless steel characters, numerals, and symbols for flexible on-site carrier assembly, plus industrial embossing and laser marking system specifications.',
+    badge: 'EMBOSSED CHARACTERS',
+    tagline: 'Provides letters and numbers for clear identification, coding and product traceability.',
     description: '',
     images: {
       uncoated: '/assets/nloc/alphanumeric_characters.jpg',
@@ -939,8 +934,7 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
       'Blank spacer tag (NL-BLANK) available for spacing between words or identification codes (100/bag).',
       'Raised embossed characters ensure effortless legibility even in dim light or when coated in oil, grease, paint, or dirt.',
       'Slides directly and smoothly into N-LOC 8.0mm modular carrier strips; locks permanently when end tabs are bent.',
-      'Embossing and Laser Marking systems details (Page 36): mechanical embossing systems in 3mm and 4mm character heights, and high-precision fiber laser annealing systems for crisp alphanumeric text, serial numbers, barcodes, and QR codes.',
-      'Packaged in standard quantity of 100 Nos. per Bag per character.',
+      'Embossing and Laser Marking systems details: mechanical embossing systems in 3mm and 4mm character heights, and high-precision fiber laser annealing systems for crisp alphanumeric text, serial numbers, barcodes, and QR codes.',
     ],
     specs: {
       materialGrades: 'AISI 316 / 316L & AISI 304 / 304L Stainless Steel',
@@ -958,10 +952,10 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     ],
     tables: [
       {
-        title: 'Alphanumeric Characters & Symbols Range (Page 34)',
+        title: 'Alphanumeric Characters & Symbols Range',
         subtitle: 'Full range of embossed letters, numerals, punctuation symbols, and blank spacers (100/Bag)',
         finishType: 'all',
-        shortTitle: 'Characters & Symbols (Pg 34)',
+        shortTitle: 'Characters & Symbols',
         columnHeaders: ['Part No. Series', 'Width (mm)', 'Length (mm)', 'Thickness (mm)', 'Character Details & Range', 'Packaging'],
         rows: [
           { partNo: 'NLA to NLZ', width: '8.0', length: '12.0', thickness: '0.50', maxBundleDia: 'All 26 Alphabets (A through Z)', tensileStrength: '100 Nos. / Bag' },
@@ -971,15 +965,15 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
         ],
       },
       {
-        title: 'Embossing & Laser Marking Systems Specifications (Page 36)',
+        title: 'Embossing & Laser Marking Systems Specifications',
         subtitle: 'Factory and on-site marking methods, character heights, and marking systems specifications',
         finishType: 'all',
-        shortTitle: 'Marking Systems (Pg 36)',
+        shortTitle: 'Marking Systems',
         columnHeaders: ['System Code', 'Marking Method', 'Character Height', 'Format / Media', 'Legibility & Process', 'Packaging / Tool'],
         rows: [
-          { partNo: 'SYS-EMB3', width: 'Embossing', length: '3.0 mm', thickness: '0.40 - 0.50 mm Plates', maxBundleDia: 'Deep Raised Relief (Legible under paint & dirt)', tensileStrength: 'Mechanical Embossing (Page 36)' },
-          { partNo: 'SYS-EMB4', width: 'Embossing', length: '4.0 mm', thickness: '0.40 - 0.50 mm Plates', maxBundleDia: 'Extra Bold Relief (Maximum distance visibility)', tensileStrength: 'Mechanical Embossing (Page 36)' },
-          { partNo: 'SYS-LSR-FIBER', width: 'Fiber Laser', length: '1.5 - 10 mm', thickness: 'All Stainless Steel Tags', maxBundleDia: 'Dark Surface Annealed (100% Corrosion Safe)', tensileStrength: 'Laser Etching (Page 36)' },
+          { partNo: 'SYS-EMB3', width: 'Embossing', length: '3.0 mm', thickness: '0.40 - 0.50 mm Plates', maxBundleDia: 'Deep Raised Relief (Legible under paint & dirt)', tensileStrength: 'Mechanical Embossing' },
+          { partNo: 'SYS-EMB4', width: 'Embossing', length: '4.0 mm', thickness: '0.40 - 0.50 mm Plates', maxBundleDia: 'Extra Bold Relief (Maximum distance visibility)', tensileStrength: 'Mechanical Embossing' },
+          { partNo: 'SYS-LSR-FIBER', width: 'Fiber Laser', length: '1.5 - 10 mm', thickness: 'All Stainless Steel Tags', maxBundleDia: 'Dark Surface Annealed (100% Corrosion Safe)', tensileStrength: 'Laser Etching' },
           { partNo: 'SYS-LSR-2D', width: 'Laser 2D Code', length: 'Custom Scale', thickness: 'Marker Plates & Tags', maxBundleDia: 'QR Code & DataMatrix (ISO/IEC Compliant)', tensileStrength: 'Asset Tracking & Verification' },
         ],
       },
