@@ -76,7 +76,7 @@ const IndustryPage: React.FC = () => {
         {/* Background Image with Dark Vignette Overlay */}
         <div className="absolute inset-0 pointer-events-none">
           <img
-            src="/assets/industries_hero_banner.webp"
+            src="/assets/industries_hero_banner.jpg"
             alt="Sectors and Industries Overview - NAEPL Engineering Solutions"
             className="w-full h-full object-cover object-[center_35%]"
             loading="eager"

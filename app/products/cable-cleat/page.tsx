@@ -14,11 +14,36 @@ import {
 const CableCleatPage: React.FC = () => {
   return (
     <main className="w-full bg-[#fcfcfd] text-[#111827]">
-      {/* ── 1. Hero Banner (Interactive Hover Spotlight + MagicUI GridPattern) ── */}
-      <InteractiveHeroBanner>
+      {/* ── 1. Hero Banner (Pink color removed, corporate emerald & maroon applied) ── */}
+      <section className="relative w-full min-h-[365px] sm:min-h-[405px] md:min-h-[450px] flex items-start bg-[#0a110e] overflow-hidden">
+        {/* Background Hero Image */}
+        <div className="absolute inset-0 pointer-events-none">
+          <img
+            src="/assets/cable_cleats/cable_cleats_hero_hd.webp"
+            alt="NAEPL Cable Cleats Short-Circuit Withstand Systems"
+            className="w-full h-full object-cover object-center"
+            loading="eager"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to right, rgba(10,17,14,0.85) 0%, rgba(10,17,14,0.52) 50%, rgba(10,17,14,0.18) 100%)',
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to top, rgba(10,17,14,0.85) 0%, rgba(10,17,14,0.25) 40%, transparent 100%)',
+            }}
+          />
+        </div>
+
         {/* Hero Content */}
-        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-8 sm:py-10 md:py-12 w-full">
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 pt-6 sm:pt-8 md:pt-9 pb-12 sm:pb-16 w-full">
           <Breadcrumb
+            variant="dark"
             items={[
               { label: 'Home', href: '/' },
               { label: 'Products', href: '/products' },
@@ -26,17 +51,17 @@ const CableCleatPage: React.FC = () => {
             ]}
           />
           {/* Eyebrow */}
-          <p className="text-[12px] sm:text-[13px] font-bold text-[#004428] tracking-[0.14em] uppercase mb-3 sm:mb-4 flex items-center gap-2.5">
-            <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
+          <p className="text-[12px] sm:text-[13px] font-semibold text-[#8fd6ae] tracking-[0.14em] uppercase mb-4 sm:mb-5 drop-shadow-sm flex items-center gap-2.5">
+            <span className="inline-block w-5 h-[1.5px] bg-[#8fd6ae]" />
             Cable Cleats · Power Cable Accessories
           </p>
 
-          <h1 className="text-3xl sm:text-5xl md:text-[52px] lg:text-[56px] font-bold text-slate-900 tracking-tight leading-[1.1] mb-4 sm:mb-5">
+          <h1 className="text-3xl sm:text-5xl md:text-[54px] lg:text-[58px] font-bold text-white tracking-tight leading-[1.1] mb-5 sm:mb-6 drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
             Hold Strong. <br className="hidden sm:inline" />
-            <span className="text-[#004428]">Short-Circuit Protection.</span>
+            <span className="text-[#8fd6ae]">Short-Circuit Protection.</span>
           </h1>
 
-          <p className="text-sm sm:text-base md:text-[16px] text-slate-600 font-normal leading-relaxed max-w-[640px] mb-6">
+          <p className="text-sm sm:text-base md:text-[16.5px] text-white/90 font-light leading-relaxed max-w-[640px] mb-8 drop-shadow-[0_1px_12px_rgba(0,0,0,0.3)]">
             Engineered to securely hold and support cables under all operating conditions and protect electrical installations from destructive electromagnetic short-circuit forces up to 180 kA peak.
           </p>
 
@@ -44,14 +69,17 @@ const CableCleatPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <a
               href="#products"
-              className="font-montserrat inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white px-5 sm:px-6 py-3 rounded-xl text-[13px] sm:text-[14px] font-bold tracking-wide uppercase transition-all shadow-md hover:shadow-lg"
+              className="font-montserrat inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white px-5 sm:px-6 py-3 rounded-xl text-[13px] sm:text-[14px] font-bold tracking-wide uppercase transition-all shadow-lg hover:shadow-emerald-950/40"
             >
               <span>Explore Cleats Range</span>
               <ArrowRight size={15} />
             </a>
           </div>
         </div>
-      </InteractiveHeroBanner>
+
+        {/* Bottom Accent Line */}
+        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#004428] via-[#0d8a68] to-[#8c2442] z-20 pointer-events-none" />
+      </section>
 
       {/* ── 2. Back To Products Bar with Sticky Anchors ── */}
       <BackToProducts />
