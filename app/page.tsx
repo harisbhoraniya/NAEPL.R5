@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import { GearWatermark } from '@/components/gear-watermark';
 
 interface HeroSlide {
   eyebrow: string;
@@ -134,41 +135,54 @@ const reasons = [
   },
 ];
 
-// Featured Products: Structured according to Master Catalogue
+// Featured Products: Structured according to Master Catalogue (7 items matching /products)
 const featuredProducts = [
   {
     slug: 'stainless-steel-cable-ties',
     name: 'Stainless Steel Cable Ties',
-    img: '/assets/featured_products/featured_ss_cable_ties.jpg',
+    desc: 'High-strength self-locking, ladder, spring type and releasable stainless steel cable ties in SS 304 & 316, engineered for secure fastening and reliable performance in demanding environments.',
+    img: '/assets/nloc/nloc_overview_lineup.jpg',
     link: '/products/n-loc',
+  },
+  {
+    slug: 'cable-marker-tags',
+    name: 'Cable Marker Tags & Identification Systems',
+    desc: 'Stainless steel cable marker tags, modular carrier strips, and raised alphanumeric characters engineered for permanent asset identification in harsh industrial environments.',
+    img: '/assets/nloc/cable_marker_tags_overview.jpg',
+    link: '/products/cable-marker-tags',
   },
   {
     slug: 'cable-cleats',
     name: 'Cable Cleats & Accessories',
+    desc: 'Precision-engineered cable cleats designed to provide secure cable retention and withstand short-circuit forces up to 180 kA, ensuring dependable support for single and trefoil power cable installations.',
     img: '/assets/featured_products/featured_cable_cleats.webp',
     link: '/products/cable-cleat',
   },
   {
     slug: 'electrical-lugs',
-    name: 'Lugs & Terminals',
-    img: '/assets/featured_products/featured_lugs_terminals.jpg',
+    name: 'Electrical Lugs & Terminals',
+    desc: 'Precision-manufactured copper, aluminium and bi-metallic cable lugs, ring terminals and electrical connectors engineered for secure connections and efficient power transmission.',
+    img: '/assets/lugx/lugx_overview_lineup.jpg',
     link: '/products/lugx',
   },
   {
     slug: 'junction-boxes',
-    name: 'Junction Boxes & Enclosures',
+    name: 'Electrical Enclosures & Junction Boxes',
+    desc: 'Robust electrical enclosures manufactured in die-cast aluminium, stainless steel and mild steel, designed to safeguard electrical connections against harsh industrial and environmental conditions.',
     img: '/assets/featured_products/featured_link_box.webp',
     link: '/products/link-box',
   },
   {
     slug: 'cnc-machined-components',
     name: 'CNC Machined Components',
+    desc: 'Precision CNC-turned, milled and drilled components manufactured in copper, stainless steel, aluminium and chrome steel, tailored to customer drawings and specifications.',
     img: '/assets/featured_products/featured_cnc_machined_components.jpg',
     link: '/products/cnc-machine-component',
   },
   {
     slug: 'press-parts',
     name: 'Sheet Metal Press Parts & Banding Solutions',
+    desc: 'Precision-stamped, progressive-tool and sheet metal components, including pressed parts, stainless steel banding straps and buckles, manufactured for demanding industrial applications.',
     img: '/assets/sheet_metal/sheet_metal_press_parts_banding_showcase.jpg',
     link: '/products/sheet-metal-press-parts',
   },
@@ -403,12 +417,46 @@ const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
-
       {/* ── 2. About Snapshot Section ── */}
-      <section className="py-16 sm:py-24 bg-[#f8f8f7] relative">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#8c2442] to-[#004428]" />
+      <section className="relative py-16 sm:py-24 bg-gradient-to-b from-[#f2f6f3] via-[#f7faf8] to-[#f1f5f2] overflow-hidden">
+        {/* Top Accent Line */}
+        <div className="absolute top-0 left-0 right-0 z-20 h-1 bg-gradient-to-r from-[#8c2442] to-[#004428]" />
 
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        {/* Architectural CAD Grid + Fine Dot Matrix */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(0,68,40,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,68,40,0.055) 1px, transparent 1px), radial-gradient(rgba(0,68,40,0.16) 1px, transparent 1px)',
+            backgroundSize: '48px 48px, 48px 48px, 24px 24px',
+            maskImage: 'radial-gradient(ellipse 85% 75% at 50% 50%, #000 45%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 50% 50%, #000 45%, transparent 100%)',
+          }}
+        />
+
+        {/* Brand Ambient Radial Glows */}
+        <div className="absolute -top-28 -left-28 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,68,40,0.10)_0%,transparent_70%)] pointer-events-none" />
+        <div className="absolute -bottom-28 -right-28 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(140,36,66,0.09)_0%,transparent_70%)] pointer-events-none" />
+
+        {/* Full-Section Subtle Product Showcase Mosaic Background */}
+        <div
+          className="absolute inset-0 pointer-events-none grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 opacity-[0.12]"
+          style={{
+            maskImage: 'radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0,0,0,0.25) 0%, #000 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0,0,0,0.25) 0%, #000 100%)',
+          }}
+        >
+          <img src="/assets/nloc/nloc_overview_lineup.jpg" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
+          <img src="/assets/lugx/lugx_overview_lineup.jpg" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
+          <img src="/assets/featured_products/featured_cnc_machined_components.jpg" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
+          <img src="/assets/featured_products/featured_link_box.webp" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
+          <img src="/assets/featured_products/featured_cable_cleats.webp" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
+          <img src="/assets/nloc/cable_marker_tags_overview.jpg" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
+          <img src="/assets/sheet_metal/sheet_metal_press_parts_banding_showcase.jpg" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
+          <img src="/assets/cnc_machined/cnc_hero_banner_hd.webp" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
+        </div>
+
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="max-w-[860px] mx-auto text-center flex flex-col items-center">
             <p className="text-[11px] font-semibold text-[#004428] tracking-[0.16em] uppercase mb-4 flex items-center justify-center gap-2.5">
               <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
@@ -532,14 +580,14 @@ const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Card Grid with Renamed Products and Clean Layout (Grey category tags removed) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {/* Card Grid with Renamed Products and Clean Layout (7 items, 7th centered) */}
+          <div className="flex flex-wrap justify-center gap-6 sm:gap-8">
             {featuredProducts.map((product) => (
               <Link
                 key={product.slug}
                 id={product.slug}
                 href={product.link}
-                className="group bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-12px_rgba(15,23,42,0.12)] hover:border-slate-300 cursor-pointer block no-underline"
+                className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] max-w-[380px] group bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-12px_rgba(15,23,42,0.12)] hover:border-slate-300 cursor-pointer block no-underline"
               >
                 {/* Image Container */}
                 <div className="relative h-[200px] sm:h-[230px] bg-white overflow-hidden rounded-t-2xl border-b border-slate-100 flex items-center justify-center p-4">
@@ -556,7 +604,10 @@ const HomePage: React.FC = () => {
                   <h3 className="text-[19px] sm:text-[21px] font-bold text-slate-900 tracking-tight m-0 mb-3">
                     {product.name}
                   </h3>
-                  <div className="w-7 h-[2px] bg-slate-200 mb-6 transition-all duration-300 group-hover:w-11 group-hover:bg-[#8c2442]" />
+                  <div className="w-7 h-[2px] bg-slate-200 mb-4 transition-all duration-300 group-hover:w-11 group-hover:bg-[#8c2442]" />
+                  <p className="text-[13px] text-slate-500 font-normal leading-relaxed m-0 mb-6">
+                    {product.desc}
+                  </p>
 
                   <div className="mt-auto inline-flex items-center gap-2 text-[12px] sm:text-[12.5px] font-bold tracking-wider text-[#8c2442] uppercase transition-all duration-200 group-hover:gap-3">
                     <span>EXPLORE PRODUCTS</span>

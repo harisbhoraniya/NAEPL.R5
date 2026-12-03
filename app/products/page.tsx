@@ -2,6 +2,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { GridPattern } from '@/components/ui/grid-pattern';
 
 interface ProductItem {
   id: string;
@@ -24,7 +26,7 @@ const productCatalog: ProductItem[] = [
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'BALL LOCK & LADDER TIES',
     desc: 'High-strength self-locking, ladder, spring type and releasable stainless steel cable ties in SS 304 & 316, engineered for secure fastening and reliable performance in demanding environments.',
-    image: '/assets/featured_products/featured_ss_cable_ties.jpg',
+    image: '/assets/nloc/nloc_overview_lineup.jpg',
     link: '/products/n-loc',
   },
   {
@@ -34,7 +36,7 @@ const productCatalog: ProductItem[] = [
     category: 'IDENTIFICATION SYSTEMS',
     badge: 'CARRIER STRIPS & MARKER PLATES',
     desc: 'Stainless steel cable marker tags, modular carrier strips, and raised alphanumeric characters engineered for permanent asset identification in harsh industrial environments.',
-    image: '/assets/nloc/cable_marker_tag.webp',
+    image: '/assets/nloc/cable_marker_tags_overview.jpg',
     link: '/products/cable-marker-tags',
   },  
   {
@@ -54,7 +56,7 @@ const productCatalog: ProductItem[] = [
     category: 'ELECTRICAL LUGS & TERMINALS',
     badge: 'HIGH CONDUCTIVITY COPPER / AL',
     desc: 'Precision-manufactured copper, aluminium and bi-metallic cable lugs, ring terminals and electrical connectors engineered for secure connections and efficient power transmission.',
-    image: '/assets/featured_products/featured_lugs_terminals.jpg',
+    image: '/assets/lugx/lugx_overview_lineup.jpg',
     link: '/products/lugx',
   },
   {
@@ -92,21 +94,37 @@ const productCatalog: ProductItem[] = [
 const ProductsPage: React.FC = () => {
   return (
     <main className="bg-[#fbfbfa] min-h-screen text-[#1a1a1a]">
-      {/* ── 1. Hero Banner Section ── */}
-      <section className="relative w-full min-h-[390px] sm:min-h-[450px] md:min-h-[56vh] lg:min-h-[62vh] flex items-end bg-[#0c0f14] overflow-hidden">
-        {/* Background Image with Dark Vignette Overlay */}
-        <div className="absolute inset-0 pointer-events-none">
-          <img
-            src="/assets/products_hero_banner.webp"
-            alt="NAEPL Engineered Hardware and Industrial Component Range"
-            className="w-full h-full object-cover object-[center_35%]"
-            loading="eager"
+      {/* ── 1. Hero Banner Section (MagicUI GridPattern + NAEPL Theme) ── */}
+      <section className="relative w-full min-h-[390px] sm:min-h-[450px] md:min-h-[56vh] lg:min-h-[62vh] flex items-end bg-[#07110c] overflow-hidden">
+        {/* Background GridPattern + Brand Ambient Glows */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute -top-28 -right-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(13,138,104,0.28)_0%,rgba(0,68,40,0.15)_45%,transparent_72%)]" />
+          <div className="absolute -bottom-28 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(140,36,66,0.22)_0%,transparent_70%)]" />
+          <GridPattern
+            squares={[
+              [4, 4],
+              [5, 1],
+              [8, 2],
+              [5, 3],
+              [5, 5],
+              [10, 10],
+              [12, 15],
+              [15, 10],
+              [10, 15],
+              [14, 5],
+              [18, 8],
+              [21, 12],
+            ]}
+            className={cn(
+              '[mask-image:radial-gradient(650px_circle_at_70%_40%,white,transparent)]',
+              'inset-x-0 inset-y-[-30%] h-[200%] skew-y-12 fill-[#8fd6ae]/15 stroke-[#8fd6ae]/20'
+            )}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.52) 55%, rgba(0,0,0,0.88) 100%)',
+                'linear-gradient(to top, rgba(7,17,12,0.88) 0%, rgba(7,17,12,0.35) 55%, transparent 100%)',
             }}
           />
         </div>

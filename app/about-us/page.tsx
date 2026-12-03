@@ -10,6 +10,8 @@ import {
   TrendingUp,
   Award,
 } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { GridPattern } from '@/components/ui/grid-pattern';
 
 interface ValueItem {
   icon: React.ReactNode;
@@ -81,14 +83,6 @@ const brands: BrandItem[] = [
     link: '/products/n-loc',
   },
   {
-    id: 'link-box',
-    name: 'LINKBOX',
-    tag: 'ELECTRICAL ENCLOSURES & JUNCTION BOXES',
-    desc: 'Robust electrical enclosures manufactured in die-cast aluminium, stainless steel and mild steel, designed to safeguard electrical connections against harsh industrial and environmental conditions.',
-    img: '/assets/logo_linkbox.webp',
-    link: '/products/link-box',
-  },
-  {
     id: 'lugx',
     name: 'LUGX',
     tag: 'ELECTRICAL LUGS & TERMINALS',
@@ -96,29 +90,53 @@ const brands: BrandItem[] = [
     img: '/assets/logo_lugx.webp',
     link: '/products/lugx',
   },
+  {
+    id: 'link-box',
+    name: 'LINKBOX',
+    tag: 'ELECTRICAL ENCLOSURES & JUNCTION BOXES',
+    desc: 'Robust electrical enclosures manufactured in die-cast aluminium, stainless steel and mild steel, designed to safeguard electrical connections against harsh industrial and environmental conditions.',
+    img: '/assets/logo_linkbox.webp',
+    link: '/products/link-box',
+  },
 ];
 
 const AboutPage: React.FC = () => {
   return (
     <main className="w-full bg-white text-[#1a1a1a] overflow-x-hidden">
       {/* ── 1. Hero Banner Section (Kept unchanged per client instruction) ── */}
-      <section className="relative w-full min-h-[390px] sm:min-h-[450px] md:min-h-[55vh] lg:min-h-[59vh] flex items-end bg-[#0a0f0d] overflow-hidden">
-        {/* Background Image with Dark Cinematic Gradient Overlay */}
-        <div className="absolute inset-0 pointer-events-none">
-          <img
-            src="/assets/about_hero_banner.webp"
-            alt="NAEPL Engineering Excellence and Advanced Manufacturing Plant"
-            className="w-full h-full object-cover object-center"
-            loading="eager"
+      {/* ── 1. Hero Banner Section (MagicUI GridPattern + NAEPL Theme) ── */}
+      <section className="relative w-full min-h-[390px] sm:min-h-[450px] md:min-h-[55vh] lg:min-h-[59vh] flex items-end bg-[#07110c] overflow-hidden">
+        {/* Background GridPattern + Brand Ambient Glows */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute -top-28 -right-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(13,138,104,0.28)_0%,rgba(0,68,40,0.15)_45%,transparent_72%)]" />
+          <div className="absolute -bottom-28 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(140,36,66,0.22)_0%,transparent_70%)]" />
+          <GridPattern
+            squares={[
+              [4, 4],
+              [5, 1],
+              [8, 2],
+              [5, 3],
+              [5, 5],
+              [10, 10],
+              [12, 15],
+              [15, 10],
+              [10, 15],
+              [14, 5],
+              [18, 8],
+              [21, 12],
+            ]}
+            className={cn(
+              '[mask-image:radial-gradient(650px_circle_at_70%_40%,white,transparent)]',
+              'inset-x-0 inset-y-[-30%] h-[200%] skew-y-12 fill-[#8fd6ae]/15 stroke-[#8fd6ae]/20'
+            )}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(to bottom, rgba(5,15,10,0.30) 0%, rgba(5,15,10,0.65) 55%, rgba(5,15,10,0.92) 100%)',
+                'linear-gradient(to top, rgba(7,17,12,0.88) 0%, rgba(7,17,12,0.35) 55%, transparent 100%)',
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
         </div>
 
         {/* Banner Content Over Image */}

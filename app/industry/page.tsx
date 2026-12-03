@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import TiltedCard, { TiltedCardLayer } from '@/components/TiltedCard';
 
 interface IndustryItem {
   id: string;
@@ -129,35 +130,33 @@ const IndustryPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Professional 8-Card Clean Image Grid (Consistent dimensions, clean styling) */}
+        {/* Professional 8-Card 2-Per-Row TiltedCard Grid */}
         <div className="max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-9">
             {industries.map((ind) => (
-              <div
+              <TiltedCard
                 key={ind.id}
-                className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 bg-slate-950 border border-slate-200/80 aspect-[4/3] flex flex-col justify-end cursor-default"
+                imageSrc={ind.img}
+                altText={ind.name}
+                captionText={ind.name}
+                containerHeight="340px"
+                containerWidth="100%"
+                imageHeight="340px"
+                imageWidth="100%"
+                rotateAmplitude={14}
+                scaleOnHover={1.04}
+                glare={0.35}
+                shadow={0.45}
+                radius={16}
+                showTooltip={false}
               >
-                {/* Background Image with Hover Scale */}
-                <img
-                  src={ind.img}
-                  alt={ind.name}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  loading="lazy"
-                />
-
-                {/* Dark Vignette & Gradient Overlays for Crystal Clear Text Contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10 transition-opacity duration-300 group-hover:opacity-90" />
-
-                {/* Bottom Content Container: Displaying ONLY the Industry Title */}
-                <div className="relative z-10 p-5 sm:p-6">
-                  <h3 className="text-lg sm:text-[19px] font-bold text-white tracking-tight leading-snug m-0 group-hover:text-[#8fd6ae] transition-colors duration-200">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none" />
+                <TiltedCardLayer depth={30}>
+                  <h3 className="absolute left-6 bottom-5 right-6 text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug m-0 drop-shadow-md">
                     {ind.name}
                   </h3>
-                </div>
-
-                {/* Bottom Expanding Accent Line on Hover */}
-                <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#004428] via-[#34d399] to-[#8c2442] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-              </div>
+                </TiltedCardLayer>
+              </TiltedCard>
             ))}
           </div>
         </div>

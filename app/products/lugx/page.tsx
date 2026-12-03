@@ -103,7 +103,7 @@ const LugxPage: React.FC = () => {
           {/* Left Side: Product Image Showcase */}
           <div className="bg-[#f8fafc] border-2 border-slate-200/90 rounded-2xl p-6 sm:p-10 md:p-12 flex items-center justify-center shadow-sm">
             <img 
-              src="/assets/lugx/copper_one_hole_standard.png" 
+              src="/assets/lugx/lugx_overview_lineup.jpg" 
               alt="NAEPL Electrical Cable Lugs and Crimping Terminals" 
               className="w-full h-auto max-h-[360px] object-contain rounded-lg transition-transform duration-300 hover:scale-105"
             />
