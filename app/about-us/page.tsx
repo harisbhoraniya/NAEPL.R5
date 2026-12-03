@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   CheckCircle2,
@@ -101,15 +101,39 @@ const brands: BrandItem[] = [
 ];
 
 const AboutPage: React.FC = () => {
+  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setMousePos({ x, y });
+  };
+
   return (
     <main className="w-full bg-white text-[#1a1a1a] overflow-x-hidden">
-      {/* ── 1. Hero Banner Section (Kept unchanged per client instruction) ── */}
-      {/* ── 1. Hero Banner Section (MagicUI GridPattern + NAEPL Theme) ── */}
-      <section className="relative w-full min-h-[390px] sm:min-h-[450px] md:min-h-[55vh] lg:min-h-[59vh] flex items-end bg-[#07110c] overflow-hidden">
-        {/* Background GridPattern + Brand Ambient Glows */}
+      {/* ── 1. Hero Banner Section (Interactive Hover Spotlight + MagicUI GridPattern) ── */}
+      <section
+        onMouseMove={handleHeroMouseMove}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        className="group relative w-full flex items-center bg-gradient-to-br from-[#eef5f0] via-[#f9fbfa] to-[#f7eff2] overflow-hidden border-b border-slate-200/80"
+      >
+        {/* Background GridPattern + Interactive Hover Spotlight */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-28 -right-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(13,138,104,0.28)_0%,rgba(0,68,40,0.15)_45%,transparent_72%)]" />
-          <div className="absolute -bottom-28 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(140,36,66,0.22)_0%,transparent_70%)]" />
+          <div className="absolute -top-28 -right-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(0,68,40,0.10)_0%,transparent_70%)] transition-transform duration-700 group-hover:scale-110" />
+          <div className="absolute -bottom-28 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(140,36,66,0.09)_0%,transparent_70%)] transition-transform duration-700 group-hover:scale-110" />
+
+          {/* Interactive Cursor Spotlight Glow on Hover */}
+          <div
+            className="absolute inset-0 transition-opacity duration-300"
+            style={{
+              opacity: isHovered ? 1 : 0,
+              background: `radial-gradient(480px circle at ${mousePos.x}% ${mousePos.y}%, rgba(0, 102, 61, 0.14), rgba(140, 36, 66, 0.06) 45%, transparent 75%)`,
+            }}
+          />
+
           <GridPattern
             squares={[
               [4, 4],
@@ -127,33 +151,28 @@ const AboutPage: React.FC = () => {
             ]}
             className={cn(
               '[mask-image:radial-gradient(650px_circle_at_70%_40%,white,transparent)]',
-              'inset-x-0 inset-y-[-30%] h-[200%] skew-y-12 fill-[#8fd6ae]/15 stroke-[#8fd6ae]/20'
+              'inset-x-0 inset-y-[-30%] h-[200%] skew-y-12 fill-[#004428]/10 stroke-[#004428]/15 transition-all duration-500 group-hover:fill-[#004428]/15 group-hover:stroke-[#004428]/25'
             )}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(to top, rgba(7,17,12,0.88) 0%, rgba(7,17,12,0.35) 55%, transparent 100%)',
-            }}
           />
         </div>
 
-        {/* Banner Content Over Image */}
-        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-10 sm:py-12 md:py-16 w-full">
+        {/* Banner Content */}
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-6 sm:py-8 md:py-9 w-full">
           {/* Eyebrow */}
-          <p className="text-[12px] sm:text-[13px] font-semibold text-[#8fd6ae] tracking-[0.14em] uppercase mb-4 sm:mb-5 drop-shadow-sm flex items-center gap-2.5">
-            <span className="inline-block w-5 h-[1.5px] bg-[#8fd6ae]" />
+          <p className="text-[12px] sm:text-[13px] font-bold text-[#004428] tracking-[0.14em] uppercase mb-4 sm:mb-5 flex items-center gap-2.5">
+            <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
             About Us · N Gandhi Advance Engineering Pvt. Ltd.
           </p>
 
           {/* Headline */}
-          <h1 className="text-3xl sm:text-5xl md:text-[54px] lg:text-[58px] font-bold text-white tracking-tight leading-[1.1] mb-5 sm:mb-6 whitespace-pre-line drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
-            Engineering Excellence.{'\n'}Trusted Quality. Global Reach.
+          <h1 className="text-3xl sm:text-5xl md:text-[54px] lg:text-[58px] font-bold text-slate-900 tracking-tight leading-[1.1] mb-5 sm:mb-6 whitespace-pre-line">
+            Engineering Excellence.{'\n'}
+            <span className="text-[#004428]">Trusted Quality.</span>{' '}
+            <span className="text-[#8c2442]">Global Reach.</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="max-w-[780px] text-sm sm:text-base md:text-[16.5px] font-light text-white/90 leading-relaxed mb-8 drop-shadow-[0_1px_12px_rgba(0,0,0,0.3)]">
+          <p className="max-w-[800px] text-sm sm:text-base md:text-[16.5px] font-normal text-slate-600 leading-relaxed mb-2">
             The engineering division of N. Gandhi Group, N Gandhi Advance Engineering Private Limited (NAEPL), specialises in precision manufacturing and engineered industrial solutions. Its product portfolio includes cable management systems, electrical connectivity solutions, junction boxes and enclosures, CNC-machined components, and sheet metal press parts, serving diverse industrial sectors and customers across global markets.
           </p>
         </div>

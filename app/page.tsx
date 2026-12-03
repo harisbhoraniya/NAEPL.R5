@@ -53,16 +53,16 @@ const heroSlides: HeroSlide[] = [
     alt: 'Industrial CNC hydraulic press brake bending sheet metal with high precision',
   },
   {
-    eyebrow: 'Quality Assurance',
-    title: 'Stringent Quality.\nMicron-Level Accuracy.',
+    eyebrow: 'Advanced Machinery',
+    title: 'Powered by\nAdvanced Machinery',
     description:
-      'Comprehensive quality control using calibrated precision instruments to guarantee zero-defect standards.',
+      'State-of-the-art CNC and VMC machines enabling tight tolerances and complex geometries at scale.',
     primaryBtnText: 'View Products',
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_4_quality_inspection.jpg',
-    alt: 'Quality assurance engineer inspecting precision machined component with vernier caliper',
+    image: '/assets/hero_slides/slide_1_cnc_milling.jpg',
+    alt: 'High-precision CNC milling and machining with coolant cutting fluid',
   },
   {
     eyebrow: 'Precision Engineering',
@@ -77,16 +77,16 @@ const heroSlides: HeroSlide[] = [
     alt: 'Automated rotary feeder and precision engineered components',
   },
   {
-    eyebrow: 'Advanced Machinery',
-    title: 'Powered by\nAdvanced Machinery',
+    eyebrow: 'Quality Assurance',
+    title: 'Stringent Quality.\nMicron-Level Accuracy.',
     description:
-      'State-of-the-art CNC and VMC machines enabling tight tolerances and complex geometries at scale.',
+      'Comprehensive quality control using calibrated precision instruments to guarantee zero-defect standards.',
     primaryBtnText: 'View Products',
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_1_cnc_milling.jpg',
-    alt: 'High-precision CNC milling and machining with coolant cutting fluid',
+    image: '/assets/hero_slides/slide_4_quality_inspection.jpg',
+    alt: 'Quality assurance engineer inspecting precision machined component with vernier caliper',
   },
   {
     eyebrow: 'Scaled Manufacturing',
@@ -438,23 +438,9 @@ const HomePage: React.FC = () => {
         <div className="absolute -top-28 -left-28 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,68,40,0.10)_0%,transparent_70%)] pointer-events-none" />
         <div className="absolute -bottom-28 -right-28 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(140,36,66,0.09)_0%,transparent_70%)] pointer-events-none" />
 
-        {/* Full-Section Subtle Product Showcase Mosaic Background */}
-        <div
-          className="absolute inset-0 pointer-events-none grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 opacity-[0.12]"
-          style={{
-            maskImage: 'radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0,0,0,0.25) 0%, #000 100%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0,0,0,0.25) 0%, #000 100%)',
-          }}
-        >
-          <img src="/assets/nloc/nloc_overview_lineup.jpg" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
-          <img src="/assets/lugx/lugx_overview_lineup.jpg" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
-          <img src="/assets/featured_products/featured_cnc_machined_components.jpg" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
-          <img src="/assets/featured_products/featured_link_box.webp" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
-          <img src="/assets/featured_products/featured_cable_cleats.webp" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
-          <img src="/assets/nloc/cable_marker_tags_overview.jpg" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
-          <img src="/assets/sheet_metal/sheet_metal_press_parts_banding_showcase.jpg" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
-          <img src="/assets/cnc_machined/cnc_hero_banner_hd.webp" alt="" className="w-full h-full object-cover rounded-xl" loading="lazy" />
-        </div>
+        {/* Subtle Gear Watermarks */}
+        <GearWatermark className="absolute -left-32 top-10 z-0 h-[420px] w-[420px] text-[#004428] opacity-[0.07]" />
+        <GearWatermark className="absolute -right-24 bottom-0 z-0 h-[320px] w-[320px] text-[#8c2442] opacity-[0.06]" />
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="max-w-[860px] mx-auto text-center flex flex-col items-center">
