@@ -468,12 +468,12 @@ const HomePage: React.FC = () => {
               One-Stop <span className="text-[#004428]">Engineering</span> Solutions
             </h2>
 
-            <p className="text-[15px] sm:text-[16px] font-light text-[#6b6b6b] leading-[1.85] mb-5 max-w-[780px]">
-              NAEPL is the core engineering strength of{' '}
+            <p className="text-[15px] sm:text-[16px] font-medium text-[#6b6b6b] leading-[1.85] mb-5 max-w-[780px]">
+              NAEPL is the core engineering strength of {' '}
               <strong className="text-[#8c2442] font-semibold">N Gandhi Group</strong> — combining advanced manufacturing, in-house capabilities, and engineering expertise to deliver cost-effective and scalable solutions.
             </p>
 
-            <p className="text-[15px] sm:text-[16px] font-light text-[#6b6b6b] leading-[1.85] mb-8 sm:mb-10 max-w-[740px]">
+            <p className="text-[15px] sm:text-[16px] font-medium text-[#6b6b6b] leading-[1.85] mb-8 sm:mb-10 max-w-[740px]">
               A large share of our operations caters to international markets, and we maintain global quality standards with consistent reliability.
             </p>
 
@@ -483,7 +483,7 @@ const HomePage: React.FC = () => {
                 <div className="text-3xl sm:text-[34px] font-bold text-[#1a1a1a] tracking-tight group-hover:text-[#004428] transition-colors whitespace-nowrap">
                   ISO
                 </div>
-                <div className="text-xs text-[#4a4a4a] font-medium mt-1">
+                <div className="text-s text-[#4a4a4a] font-medium mt-1">
                   9001:2015 Certified
                 </div>
               </div>
@@ -494,7 +494,7 @@ const HomePage: React.FC = () => {
                 <div className="text-3xl sm:text-[34px] font-bold text-[#1a1a1a] tracking-tight group-hover:text-[#004428] transition-colors whitespace-nowrap">
                   One-Stop
                 </div>
-                <div className="text-xs text-[#4a4a4a] font-medium mt-1">
+                <div className="text-s text-[#4a4a4a] font-medium mt-1">
                   Solution Provider
                 </div>
               </div>
@@ -529,7 +529,7 @@ const HomePage: React.FC = () => {
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium text-[#1a1a1a] leading-[1.18] tracking-tight">
                 What We <span className="text-[#8c2442]">Do</span>
               </h2>
-              <p className="text-sm font-light text-[#6b6b6b] leading-relaxed mt-4 max-w-[340px]">
+              <p className="text-s font-medium text-[#6b6b6b] leading-relaxed mt-4 max-w-[340px]">
                 Comprehensive in-house manufacturing, precision tooling, and scalable engineering solutions under one roof.
               </p>
             </div>
