@@ -3,6 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import TiltedCard, { TiltedCardLayer } from '@/components/TiltedCard';
+import { Breadcrumb } from '@/components/Breadcrumb';
 
 interface IndustryItem {
   id: string;
@@ -91,6 +92,7 @@ const IndustryPage: React.FC = () => {
 
         {/* Banner Content */}
         <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-10 sm:py-12 md:py-16 w-full">
+          <Breadcrumb variant="dark" items={[{ label: 'Home', href: '/' }, { label: 'Industry' }]} />
           {/* Eyebrow */}
           <p className="text-[12px] sm:text-[13px] font-semibold text-[#8fd6ae] tracking-[0.14em] uppercase mb-4 sm:mb-5 drop-shadow-sm flex items-center gap-2.5">
             <span className="inline-block w-5 h-[1.5px] bg-[#8fd6ae]" />

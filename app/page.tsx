@@ -241,6 +241,15 @@ const industries: IndustryItem[] = [
 const HomePage: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const timerRef = useRef<number | null>(null);
+  const [aboutMousePos, setAboutMousePos] = useState({ x: 50, y: 50 });
+  const [aboutHovered, setAboutHovered] = useState(false);
+
+  const handleAboutMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setAboutMousePos({ x, y });
+  };
 
   // Preload all slide images on mount so transitions are instantaneous
   useEffect(() => {
@@ -418,9 +427,23 @@ const HomePage: React.FC = () => {
         </div>
       </section>
       {/* ── 2. About Snapshot Section ── */}
-      <section className="relative py-16 sm:py-24 bg-gradient-to-b from-[#f2f6f3] via-[#f7faf8] to-[#f1f5f2] overflow-hidden">
+      <section
+        onMouseMove={handleAboutMouseMove}
+        onMouseEnter={() => setAboutHovered(true)}
+        onMouseLeave={() => setAboutHovered(false)}
+        className="relative py-16 sm:py-24 bg-gradient-to-b from-[#f2f6f3] via-[#f7faf8] to-[#f1f5f2] overflow-hidden"
+      >
         {/* Top Accent Line */}
         <div className="absolute top-0 left-0 right-0 z-20 h-1 bg-gradient-to-r from-[#8c2442] to-[#004428]" />
+
+        {/* Interactive Cursor Spotlight Glow on Hover */}
+        <div
+          className="absolute inset-0 pointer-events-none transition-opacity duration-300 z-[1]"
+          style={{
+            opacity: aboutHovered ? 1 : 0,
+            background: `radial-gradient(480px circle at ${aboutMousePos.x}% ${aboutMousePos.y}%, rgba(0, 102, 61, 0.14), rgba(140, 36, 66, 0.06) 45%, transparent 75%)`,
+          }}
+        />
 
         {/* Architectural CAD Grid + Fine Dot Matrix */}
         <div

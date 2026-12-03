@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { GridPattern } from '@/components/ui/grid-pattern';
+import { Breadcrumb } from '@/components/Breadcrumb';
 
 interface ProductItem {
   id: string;
@@ -148,7 +149,8 @@ const ProductsPage: React.FC = () => {
         </div>
 
         {/* Banner Content */}
-        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-10 sm:py-12 md:py-16 w-full">
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-8 sm:py-10 md:py-12 w-full">
+          <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Products' }]} />
           {/* Eyebrow */}
           <p className="text-[12px] sm:text-[13px] font-bold text-[#004428] tracking-[0.14em] uppercase mb-4 sm:mb-5 flex items-center gap-2.5">
             <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, notFound } from 'next/navigation';
 import { 
   ArrowLeft, 
   CheckCircle2, 
@@ -27,11 +27,17 @@ import {
   TableCaption 
 } from '@/components/ui/table';
 import { TrustRow } from '@/components/TrustRow';
+import { InteractiveHeroBanner } from '@/components/InteractiveHeroBanner';
 import { nlocProductsDetails } from '@/data/nlocProductsData';
+
+const MARKER_TAG_SLUGS = ['carrier-strips', 'alphanumeric-characters', 'marker-plates'];
 
 const ProductDetailPage: React.FC = () => {
   const params = useParams();
   const slug = (params?.slug as string) || 'roller-ball';
+  if (MARKER_TAG_SLUGS.includes(slug)) {
+    notFound();
+  }
   const product = nlocProductsDetails[slug] || nlocProductsDetails['roller-ball'];
 
   const [activeFinish, setActiveFinish] = useState<'uncoated' | 'coated'>('uncoated');
@@ -76,34 +82,32 @@ const ProductDetailPage: React.FC = () => {
   return (
     <main className="w-full bg-[#fcfcfd] text-[#111827] min-h-screen">
       {/* ── 1. Top Breadcrumb & Hero Header ── */}
-      <section className="relative w-full bg-[#0a110e] text-white pt-8 pb-12 sm:pb-16 overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#8fd6ae_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
-
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
+      <InteractiveHeroBanner className="pt-8 pb-10 sm:pb-12">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10 w-full">
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-[12px] sm:text-[13px] text-white/60 mb-6 flex-wrap">
-            <Link href="/" className="hover:text-emerald-400 transition-colors">Home</Link>
-            <ChevronRight size={14} className="text-white/40" />
-            <Link href="/products" className="hover:text-emerald-400 transition-colors">Products</Link>
-            <ChevronRight size={14} className="text-white/40" />
-            <Link href={product.category === 'IDENTIFICATION SYSTEMS' ? '/products/cable-marker-tags' : '/products/n-loc'} className="hover:text-emerald-400 transition-colors">
+          <nav className="flex items-center gap-2 text-[12px] sm:text-[13px] text-slate-500 mb-5 flex-wrap">
+            <Link href="/" className="hover:text-[#004428] transition-colors">Home</Link>
+            <ChevronRight size={14} className="text-slate-400" />
+            <Link href="/products" className="hover:text-[#004428] transition-colors">Products</Link>
+            <ChevronRight size={14} className="text-slate-400" />
+            <Link href={product.category === 'IDENTIFICATION SYSTEMS' ? '/products/cable-marker-tags' : '/products/n-loc'} className="hover:text-[#004428] transition-colors">
               {product.category === 'IDENTIFICATION SYSTEMS' ? 'Cable Marker Tag & Identification' : 'Stainless Steel Cable Ties'}
             </Link>
-            <ChevronRight size={14} className="text-white/40" />
-            <span className="text-emerald-300 font-semibold truncate">{product.title}</span>
+            <ChevronRight size={14} className="text-slate-400" />
+            <span className="text-[#004428] font-semibold truncate">{product.title}</span>
           </nav>
 
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-[780px]">
-              <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] sm:text-[12px] font-bold tracking-wider uppercase mb-3.5">
+              <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#004428]/10 border border-[#004428]/20 text-[#004428] text-[11px] sm:text-[12px] font-bold tracking-wider uppercase mb-3.5">
                 <span>{product.badge}</span>
               </div>
               
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4 leading-[1.15]">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-3.5 leading-[1.15]">
                 {product.title}
               </h1>
               
-              <p className="text-base sm:text-lg text-white/85 leading-relaxed font-light">
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
                 {product.tagline}
               </p>
             </div>
@@ -111,7 +115,7 @@ const ProductDetailPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={product.category === 'IDENTIFICATION SYSTEMS' ? '/products/cable-marker-tags' : '/products/n-loc'}
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-medium px-4 py-2.5 rounded-xl text-[13px] transition-all border border-white/10"
+                className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-medium px-4 py-2.5 rounded-xl text-[13px] transition-all border border-slate-200 shadow-sm"
               >
                 <ArrowLeft size={16} />
                 <span>{product.category === 'IDENTIFICATION SYSTEMS' ? 'All Marker Tags Range' : 'All Cable Ties Range'}</span>
@@ -119,7 +123,7 @@ const ProductDetailPage: React.FC = () => {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white font-bold px-5 py-2.5 rounded-xl text-[13px] uppercase tracking-wide transition-all shadow-md hover:shadow-lg border border-emerald-500/30"
+                className="inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white font-bold px-5 py-2.5 rounded-xl text-[13px] uppercase tracking-wide transition-all shadow-md hover:shadow-lg"
               >
                 <span>Request RFQ</span>
                 <ArrowRight size={14} />
@@ -127,10 +131,7 @@ const ProductDetailPage: React.FC = () => {
             </div>
           </div>
         </div>
-
-        {/* Bottom Accent Line */}
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#004428] via-[#0d8a68] to-[#8c2442] pointer-events-none" />
-      </section>
+      </InteractiveHeroBanner>
 
       {/* ── 2. Product Overview & Key Engineering Highlights ── */}
       <section className="py-12 sm:py-16 md:py-20 bg-white">
@@ -589,7 +590,7 @@ const ProductDetailPage: React.FC = () => {
           {/* ── All Cable Ties Navigation ── */}
           <div className="mt-8 flex items-center justify-start">
             <Link
-              href={product.category === 'IDENTIFICATION SYSTEMS' ? '/products/n-loc/carrier-strips' : '/products/n-loc'}
+              href={product.category === 'IDENTIFICATION SYSTEMS' ? '/products/cable-marker-tags' : '/products/n-loc'}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-[#004428] font-bold text-[13px] uppercase tracking-wide transition-all border border-[#004428]/30 shadow-xs hover:border-[#004428]"
             >
               <ArrowLeft size={15} />

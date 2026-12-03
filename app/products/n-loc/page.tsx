@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { BackToProducts } from '@/components/BackToProducts';
 import { TrustRow } from '@/components/TrustRow';
+import { InteractiveHeroBanner } from '@/components/InteractiveHeroBanner';
+import { Breadcrumb } from '@/components/Breadcrumb';
 import { 
   CheckCircle2, 
   ArrowRight,
@@ -38,7 +40,7 @@ const nlocProducts: ProductItem[] = [
     title: 'Roller Ball Spring Type Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'CONTOURED · HIGH VIBRATION',
-    image: '/assets/nloc/zig_zag_cable_tie_uncoated.jpg',
+    image: '/assets/nloc/zig_zag_cable_tie_uncoated.webp',
     desc: 'Features a spring-assisted locking mechanism for easy installation and secure fastening.',
     link: '/products/n-loc/zig-zag',
   },
@@ -56,7 +58,7 @@ const nlocProducts: ProductItem[] = [
     title: 'Roller Ball Spring Type Heavy Duty',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'HEAVY DUTY · HIGH VIBRATION',
-    image: '/assets/nloc/zig_zag_hd_cable_tie_uncoated.jpg',
+    image: '/assets/nloc/zig_zag_hd_cable_tie_uncoated.webp',
     desc: 'Combines heavy-duty construction with spring-assisted locking for reliable cable bundling.',
     link: '/products/n-loc/zig-zag-hd',
   },
@@ -92,83 +94,71 @@ const NLocPage: React.FC = () => {
     'zig-zag-hd': 'uncoated',
   });
 
-  const getItemImage = (item: ProductItem) => {
-    const type = productTypes[item.id] || 'uncoated';
+  const getProductImages = (item: ProductItem): { uncoated: string; coated: string } => {
     if (item.id === 'roller-ball') {
-      return type === 'coated'
-        ? '/assets/nloc/roller_ball_coated_black.webp'
-        : '/assets/nloc/roller_ball_standard_transparent.webp';
+      return {
+        uncoated: '/assets/nloc/roller_ball_standard_transparent.webp',
+        coated: '/assets/nloc/roller_ball_coated_black.webp',
+      };
     }
     if (item.id === 'roller-ball-hd') {
-      return type === 'coated'
-        ? '/assets/nloc/roller_ball_hd_coated.webp'
-        : '/assets/nloc/roller_ball_hd_transparent.webp';
+      return {
+        uncoated: '/assets/nloc/roller_ball_hd_transparent.webp',
+        coated: '/assets/nloc/roller_ball_hd_coated.webp',
+      };
     }
     if (item.id === 'releasable') {
-      return type === 'coated'
-        ? '/assets/nloc/releasable_cable_tie_coated.webp'
-        : '/assets/nloc/releasable_cable_tie.webp';
+      return {
+        uncoated: '/assets/nloc/releasable_cable_tie.webp',
+        coated: '/assets/nloc/releasable_cable_tie_coated.webp',
+      };
     }
     if (item.id === 'ladder') {
-      return type === 'coated'
-        ? '/assets/nloc/ladder_cable_tie_coated.webp'
-        : '/assets/nloc/ladder_cable_tie.webp';
+      return {
+        uncoated: '/assets/nloc/ladder_cable_tie.webp',
+        coated: '/assets/nloc/ladder_cable_tie_coated.webp',
+      };
     }
     if (item.id === 'zig-zag') {
-      return type === 'coated'
-        ? '/assets/nloc/zig_zag_cable_tie_coated.jpg'
-        : '/assets/nloc/zig_zag_cable_tie_uncoated.jpg';
+      return {
+        uncoated: '/assets/nloc/zig_zag_cable_tie_uncoated.webp',
+        coated: '/assets/nloc/zig_zag_cable_tie_coated.webp',
+      };
     }
     if (item.id === 'zig-zag-hd') {
-      return type === 'coated'
-        ? '/assets/nloc/zig_zag_hd_cable_tie_coated.jpg'
-        : '/assets/nloc/zig_zag_hd_cable_tie_uncoated.jpg';
+      return {
+        uncoated: '/assets/nloc/zig_zag_hd_cable_tie_uncoated.webp',
+        coated: '/assets/nloc/zig_zag_hd_cable_tie_coated.webp',
+      };
     }
-    return item.image;
+    return { uncoated: item.image, coated: item.image };
   };
 
   return (
     <main className="w-full bg-[#fcfcfd] text-[#111827]">
-      {/* ── 1. Hero Banner (Descriptive Naming: "Stainless Steel Cable Ties", Pink colour removed) ── */}
-      <section className="relative w-full min-h-[365px] sm:min-h-[405px] md:min-h-[450px] flex items-end bg-[#0a110e] overflow-hidden">
-        {/* Background Hero Image */}
-        <div className="absolute inset-0 pointer-events-none">
-          <img
-            src="/assets/nloc/nloc_hero_banner_hd.jpg"
-            alt="NAEPL Stainless Steel Cable Ties & Ball Lock Systems"
-            className="w-full h-full object-cover object-[center_center]"
-            loading="eager"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(to right, rgba(10,17,14,0.78) 0%, rgba(10,17,14,0.42) 45%, rgba(10,17,14,0.0) 80%)',
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(to top, rgba(10,17,14,0.75) 0%, rgba(10,17,14,0.18) 40%, transparent 100%)',
-            }}
-          />
-        </div>
-
+      {/* ── 1. Hero Banner (Interactive Hover Spotlight + MagicUI GridPattern) ── */}
+      <InteractiveHeroBanner>
         {/* Hero Content */}
-        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-10 sm:py-12 md:py-16 w-full">
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-8 sm:py-10 md:py-12 w-full">
+          <Breadcrumb
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Products', href: '/products' },
+              { label: 'Stainless Steel Cable Ties' },
+            ]}
+          />
           {/* Eyebrow */}
-          <p className="text-[12px] sm:text-[13px] font-semibold text-[#8fd6ae] tracking-[0.14em] uppercase mb-4 sm:mb-5 drop-shadow-sm flex items-center gap-2.5">
-            <span className="inline-block w-5 h-[1.5px] bg-[#8fd6ae]" />
+          <p className="text-[12px] sm:text-[13px] font-bold text-[#004428] tracking-[0.14em] uppercase mb-3 sm:mb-4 flex items-center gap-2.5">
+            <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
             Stainless Steel Cable Ties · N-LOC Series
           </p>
 
-          <h1 className="text-3xl sm:text-5xl md:text-[54px] lg:text-[58px] font-bold text-white tracking-tight leading-[1.1] mb-5 sm:mb-6 drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
+          <h1 className="text-3xl sm:text-5xl md:text-[52px] lg:text-[56px] font-bold text-slate-900 tracking-tight leading-[1.1] mb-4 sm:mb-5">
             Stainless Steel Cable Ties <br className="hidden sm:inline" />
-            <span className="text-[#8fd6ae]">High-Tensile Fastening.</span>
+            <span className="text-[#004428]">High-Tensile Fastening.</span>
           </h1>
 
-          <p className="text-sm sm:text-base md:text-[16.5px] text-white/90 font-light leading-relaxed max-w-[640px] mb-8 drop-shadow-[0_1px_12px_rgba(0,0,0,0.3)]">
+          <p className="text-sm sm:text-base md:text-[16px] text-slate-600 font-normal leading-relaxed max-w-[640px] mb-6">
             High-grade AISI 304 and AISI 316 stainless steel cable ties, ball lock systems, and identification tags engineered for extreme temperatures, fire safety, and harsh marine and industrial environments.
           </p>
 
@@ -176,17 +166,14 @@ const NLocPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <a
               href="#products"
-              className="font-montserrat inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white px-5 sm:px-6 py-3 rounded-xl text-[13px] sm:text-[14px] font-bold tracking-wide uppercase transition-all shadow-lg hover:shadow-emerald-950/40"
+              className="font-montserrat inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white px-5 sm:px-6 py-3 rounded-xl text-[13px] sm:text-[14px] font-bold tracking-wide uppercase transition-all shadow-md hover:shadow-lg"
             >
               <span>Explore Cable Ties Range</span>
               <ArrowRight size={15} />
             </a>
           </div>
         </div>
-
-        {/* Bottom Accent Line (Corporate Emerald to Maroon) */}
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#004428] via-[#0d8a68] to-[#8c2442] z-20 pointer-events-none" />
-      </section>
+      </InteractiveHeroBanner>
 
       {/* ── 2. Back To Products Bar ── */}
       <BackToProducts />
@@ -338,7 +325,9 @@ const NLocPage: React.FC = () => {
                 );
               }
 
-              return filteredProducts.map((item) => (
+              return filteredProducts.map((item) => {
+              const { uncoated, coated } = getProductImages(item);
+              return (
               <Link 
                 key={item.id} 
                 id={item.id} 
@@ -347,11 +336,23 @@ const NLocPage: React.FC = () => {
               >
                 <div className="relative h-[190px] sm:h-[220px] flex items-center justify-center overflow-hidden bg-slate-50 p-4">
                   <img
-                    src={getItemImage(item)}
-                    alt={item.title}
-                    className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    src={uncoated}
+                    alt={`${item.title} - Uncoated`}
+                    className="w-full h-full object-contain transition-all duration-300 opacity-100 group-hover:opacity-0 group-hover:scale-105"
                     loading="lazy"
                   />
+                  <img
+                    src={coated}
+                    alt={`${item.title} - Coated`}
+                    className="absolute inset-0 w-full h-full object-contain p-4 transition-all duration-300 opacity-0 group-hover:opacity-100 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/90 text-slate-600 border border-slate-200 shadow-2xs transition-opacity duration-200 group-hover:opacity-0">
+                    Uncoated
+                  </span>
+                  <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#004428] text-white border border-[#004428] shadow-2xs opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    Coated
+                  </span>
                 </div>
 
                 <div className="p-5 sm:p-6 flex flex-col flex-1">
@@ -375,7 +376,8 @@ const NLocPage: React.FC = () => {
                   </div>
                 </div>
               </Link>
-            ));
+              );
+            });
           })()}
           </div>
         </div>

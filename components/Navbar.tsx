@@ -41,9 +41,9 @@ const cableTieProducts: ProductSubItem[] = [
 
 // 02. Cable Marker Tags & Identification
 const cableMarkerTagProducts: ProductSubItem[] = [
-  { id: 'carrier-strips', title: 'Carrier Strips (Coated & Uncoated)', path: '/products/n-loc/carrier-strips' },
-  { id: 'marker-plates', title: 'Marker Plates & Custom Tags', path: '/products/n-loc/marker-plates' },
-  { id: 'alphanumeric-characters', title: 'Alphanumeric Characters', path: '/products/n-loc/alphanumeric-characters' },
+  { id: 'carrier-strips', title: 'Carrier Strips (Coated & Uncoated)', path: '/products/cable-marker-tags/carrier-strips' },
+  { id: 'marker-plates', title: 'Marker Plates & Custom Tags', path: '/products/cable-marker-tags/marker-plates' },
+  { id: 'alphanumeric-characters', title: 'Alphanumeric Characters', path: '/products/cable-marker-tags/alphanumeric-characters' },
 ];
 
 // 03. Cable Cleats

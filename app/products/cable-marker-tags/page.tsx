@@ -4,6 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 import { BackToProducts } from '@/components/BackToProducts';
 import { TrustRow } from '@/components/TrustRow';
+import { InteractiveHeroBanner } from '@/components/InteractiveHeroBanner';
+import { Breadcrumb } from '@/components/Breadcrumb';
 import { 
   CheckCircle2, 
   ArrowRight,
@@ -28,7 +30,7 @@ const identificationProductsList: IdentificationProductItem[] = [
     badge: 'MODULAR CARRIER STRIPS',
     image: '/assets/nloc/cable_marker_tag.webp',
     desc: 'Designed to hold and organize identification characters for clear industrial marking applications.',
-    link: '/products/n-loc/carrier-strips',
+    link: '/products/cable-marker-tags/carrier-strips',
   },
   {
     id: 'alphanumeric-characters',
@@ -37,7 +39,7 @@ const identificationProductsList: IdentificationProductItem[] = [
     badge: 'EMBOSSED CHARACTERS',
     image: '/assets/nloc/alphanumeric_characters.jpg',
     desc: 'Provides letters and numbers for clear identification, coding and product traceability.',
-    link: '/products/n-loc/alphanumeric-characters',
+    link: '/products/cable-marker-tags/alphanumeric-characters',
   },
   {
     id: 'marker-plates',
@@ -46,53 +48,36 @@ const identificationProductsList: IdentificationProductItem[] = [
     badge: 'LASER & EMBOSSED PLATES',
     image: '/assets/nloc/marker_plates.webp',
     desc: 'Offers customized identification solutions for cables, machinery, equipment and industrial components.',
-    link: '/products/n-loc/marker-plates',
+    link: '/products/cable-marker-tags/marker-plates',
   },
 ];
 
 const CableMarkerTagsPage: React.FC = () => {
   return (
     <main className="w-full bg-[#fcfcfd] text-[#111827]">
-      {/* ── 1. Hero Banner ── */}
-      <section className="relative w-full min-h-[365px] sm:min-h-[405px] md:min-h-[450px] flex items-end bg-[#0a110e] overflow-hidden">
-        {/* Background Hero Image */}
-        <div className="absolute inset-0 pointer-events-none">
-          <img
-            src="/assets/nloc/nloc_hero_banner.webp"
-            alt="NAEPL Cable Marker Tags & Permanent Identification Systems"
-            className="w-full h-full object-cover object-[center_center]"
-            loading="eager"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(to right, rgba(10,17,14,0.88) 0%, rgba(10,17,14,0.60) 50%, rgba(10,17,14,0.22) 100%)',
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(to top, rgba(10,17,14,0.85) 0%, rgba(10,17,14,0.25) 40%, transparent 100%)',
-            }}
-          />
-        </div>
-
+      {/* ── 1. Hero Banner (Interactive Hover Spotlight + MagicUI GridPattern) ── */}
+      <InteractiveHeroBanner>
         {/* Hero Content */}
-        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-10 sm:py-12 md:py-16 w-full">
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-8 sm:py-10 md:py-12 w-full">
+          <Breadcrumb
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Products', href: '/products' },
+              { label: 'Cable Marker Tags & Identification' },
+            ]}
+          />
           {/* Eyebrow */}
-          <p className="text-[12px] sm:text-[13px] font-semibold text-[#8fd6ae] tracking-[0.14em] uppercase mb-4 sm:mb-5 drop-shadow-sm flex items-center gap-2.5">
-            <span className="inline-block w-5 h-[1.5px] bg-[#8fd6ae]" />
+          <p className="text-[12px] sm:text-[13px] font-bold text-[#004428] tracking-[0.14em] uppercase mb-3 sm:mb-4 flex items-center gap-2.5">
+            <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
             Cable Marker Tags &amp; Permanent Identification · N-LOC Series
           </p>
 
-          <h1 className="text-3xl sm:text-5xl md:text-[54px] lg:text-[58px] font-bold text-white tracking-tight leading-[1.1] mb-5 sm:mb-6 drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
+          <h1 className="text-3xl sm:text-5xl md:text-[52px] lg:text-[56px] font-bold text-slate-900 tracking-tight leading-[1.1] mb-4 sm:mb-5">
             Permanent Asset Identification. <br className="hidden sm:inline" />
-            <span className="text-[#8fd6ae]">Legible in Any Environment.</span>
+            <span className="text-[#004428]">Legible in Any Environment.</span>
           </h1>
 
-          <p className="text-sm sm:text-base md:text-[16.5px] text-white/90 font-light leading-relaxed max-w-[640px] mb-8 drop-shadow-[0_1px_12px_rgba(0,0,0,0.3)]">
+          <p className="text-sm sm:text-base md:text-[16px] text-slate-600 font-normal leading-relaxed max-w-[640px] mb-6">
             Marine-grade stainless steel carrier strips, multi-line custom laser-etched marker plates, and raised embossed alphanumeric characters engineered to resist fire, saltwater corrosion, aggressive chemicals, and extreme outdoor weather.
           </p>
 
@@ -100,17 +85,14 @@ const CableMarkerTagsPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <a
               href="#products"
-              className="font-montserrat inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white px-5 sm:px-6 py-3 rounded-xl text-[13px] sm:text-[14px] font-bold tracking-wide uppercase transition-all shadow-lg hover:shadow-emerald-950/40"
+              className="font-montserrat inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white px-5 sm:px-6 py-3 rounded-xl text-[13px] sm:text-[14px] font-bold tracking-wide uppercase transition-all shadow-md hover:shadow-lg"
             >
               <span>Explore Identification Range</span>
               <ArrowRight size={15} />
             </a>
           </div>
         </div>
-
-        {/* Bottom Accent Line (Corporate Emerald to Maroon) */}
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#004428] via-[#0d8a68] to-[#8c2442] z-20 pointer-events-none" />
-      </section>
+      </InteractiveHeroBanner>
 
       {/* ── 2. Back To Products Bar ── */}
       <BackToProducts />

@@ -14,6 +14,7 @@ import {
   Info 
 } from 'lucide-react';
 import { TrustRow } from '@/components/TrustRow';
+import { InteractiveHeroBanner } from '@/components/InteractiveHeroBanner';
 import { 
   sheetMetalProductsDetails, 
   SheetMetalProductDetail 
@@ -28,37 +29,33 @@ const SheetMetalDetailPage: React.FC = () => {
   return (
     <main className="w-full bg-[#f8fafc] text-[#111827]">
       {/* ── 1. Hero Banner ── */}
-      <section className="relative w-full bg-gradient-to-br from-[#07130e] via-[#0b2017] to-[#040806] text-white pt-24 sm:pt-28 md:pt-32 pb-14 sm:pb-20 overflow-hidden border-b border-emerald-950/40">
-        {/* Ambient Glows */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#8c2442]/15 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
+      <InteractiveHeroBanner className="pt-8 pb-10 sm:pb-12">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10 w-full">
           {/* Breadcrumb Navigation */}
-          <nav className="flex items-center gap-2 text-[12px] sm:text-[13px] text-white/60 mb-6 flex-wrap">
-            <Link href="/" className="hover:text-emerald-400 transition-colors">Home</Link>
-            <ChevronRight size={14} className="text-white/40" />
-            <Link href="/products" className="hover:text-emerald-400 transition-colors">Products</Link>
-            <ChevronRight size={14} className="text-white/40" />
-            <Link href="/products/sheet-metal-press-parts" className="hover:text-emerald-400 transition-colors">
+          <nav className="flex items-center gap-2 text-[12px] sm:text-[13px] text-slate-500 mb-5 flex-wrap">
+            <Link href="/" className="hover:text-[#004428] transition-colors">Home</Link>
+            <ChevronRight size={14} className="text-slate-400" />
+            <Link href="/products" className="hover:text-[#004428] transition-colors">Products</Link>
+            <ChevronRight size={14} className="text-slate-400" />
+            <Link href="/products/sheet-metal-press-parts" className="hover:text-[#004428] transition-colors">
               Sheet Metal Press Parts &amp; Banding
             </Link>
-            <ChevronRight size={14} className="text-white/40" />
-            <span className="text-emerald-300 font-semibold truncate">{product.title}</span>
+            <ChevronRight size={14} className="text-slate-400" />
+            <span className="text-[#004428] font-semibold truncate">{product.title}</span>
           </nav>
 
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-[800px]">
               {/* Product Badge Pill */}
-              <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] sm:text-[12px] font-bold tracking-wider uppercase mb-3.5">
+              <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#004428]/10 border border-[#004428]/20 text-[#004428] text-[11px] sm:text-[12px] font-bold tracking-wider uppercase mb-3.5">
                 <span>{product.badge}</span>
               </div>
               
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4 leading-[1.15]">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-3.5 leading-[1.15]">
                 {product.title}
               </h1>
               
-              <p className="text-base sm:text-lg text-white/85 leading-relaxed font-light">
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
                 {product.tagline}
               </p>
             </div>
@@ -66,7 +63,7 @@ const SheetMetalDetailPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/products/sheet-metal-press-parts"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-medium px-4 py-2.5 rounded-xl text-[13px] transition-all border border-white/10"
+                className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-medium px-4 py-2.5 rounded-xl text-[13px] transition-all border border-slate-200 shadow-sm"
               >
                 <ArrowLeft size={16} />
                 <span>All Press Parts Range</span>
@@ -74,7 +71,7 @@ const SheetMetalDetailPage: React.FC = () => {
 
               <Link
                 href={`/contact?subject=RFQ%20for%20${encodeURIComponent(product.title)}`}
-                className="inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white font-bold px-5 py-2.5 rounded-xl text-[13px] uppercase tracking-wide transition-all shadow-md hover:shadow-lg border border-emerald-500/30"
+                className="inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white font-bold px-5 py-2.5 rounded-xl text-[13px] uppercase tracking-wide transition-all shadow-md hover:shadow-lg"
               >
                 <span>Request RFQ</span>
                 <ArrowRight size={15} />
@@ -82,10 +79,7 @@ const SheetMetalDetailPage: React.FC = () => {
             </div>
           </div>
         </div>
-
-        {/* Corporate Emerald to Maroon Accent Line */}
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#004428] via-[#0d8a68] to-[#8c2442] z-20 pointer-events-none" />
-      </section>
+      </InteractiveHeroBanner>
 
       {/* ── 2. Visual Showcase & Specifications ── */}
       <section className="py-12 sm:py-16 md:py-20 bg-white">

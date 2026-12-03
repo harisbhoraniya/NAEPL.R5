@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { GridPattern } from '@/components/ui/grid-pattern';
+import { Breadcrumb } from '@/components/Breadcrumb';
 
 interface ValueItem {
   icon: React.ReactNode;
@@ -158,6 +159,7 @@ const AboutPage: React.FC = () => {
 
         {/* Banner Content */}
         <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-6 sm:py-8 md:py-9 w-full">
+          <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'About Us' }]} />
           {/* Eyebrow */}
           <p className="text-[12px] sm:text-[13px] font-bold text-[#004428] tracking-[0.14em] uppercase mb-4 sm:mb-5 flex items-center gap-2.5">
             <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />

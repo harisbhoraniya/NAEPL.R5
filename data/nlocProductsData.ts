@@ -488,8 +488,8 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     tagline: 'Features a spring-assisted locking mechanism for easy installation and secure fastening.',
     description: '',
     images: {
-      uncoated: '/assets/nloc/zig_zag_cable_tie_uncoated.jpg',
-      coated: '/assets/nloc/zig_zag_cable_tie_coated.jpg',
+      uncoated: '/assets/nloc/zig_zag_cable_tie_uncoated.webp',
+      coated: '/assets/nloc/zig_zag_cable_tie_coated.webp',
     },
     features: [
       'Self-locking design for fast and secure installation.',
@@ -584,8 +584,8 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     tagline: 'Combines heavy-duty construction with spring-assisted locking for reliable cable bundling.',
     description: '',
     images: {
-      uncoated: '/assets/nloc/zig_zag_hd_cable_tie_uncoated.jpg',
-      coated: '/assets/nloc/zig_zag_hd_cable_tie_coated.jpg',
+      uncoated: '/assets/nloc/zig_zag_hd_cable_tie_uncoated.webp',
+      coated: '/assets/nloc/zig_zag_hd_cable_tie_coated.webp',
     },
     features: [
       'Self-locking design for fast and secure installation under high load.',

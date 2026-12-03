@@ -1,5 +1,6 @@
 'use client';
 import React, { useState } from 'react';
+import { Breadcrumb } from '@/components/Breadcrumb';
 import {
   MapPin,
   Phone,
@@ -197,6 +198,7 @@ const ContactPage: React.FC = () => {
       {/* ── 1. Hero Section ── */}
       <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 bg-white overflow-hidden">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-10 sm:py-16">
+          <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
           {/* Eyebrow */}
           <p className="text-[12px] sm:text-[13px] font-semibold text-[#004428] tracking-[0.14em] uppercase mb-4 sm:mb-5 flex items-center gap-2.5">
             <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
