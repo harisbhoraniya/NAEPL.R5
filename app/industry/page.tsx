@@ -72,7 +72,7 @@ const IndustryPage: React.FC = () => {
   return (
     <main className="w-full bg-white text-[#1a1a1a] overflow-x-hidden">
       {/* ── 1. Hero Banner Section ── */}
-      <section className="relative w-full min-h-[390px] sm:min-h-[450px] md:min-h-[56vh] lg:min-h-[62vh] flex items-end bg-[#0c0f14] overflow-hidden">
+      <section className="relative w-full min-h-[390px] sm:min-h-[450px] md:min-h-[56vh] lg:min-h-[62vh] flex items-start bg-[#0c0f14] overflow-hidden">
         {/* Background Image with Dark Vignette Overlay */}
         <div className="absolute inset-0 pointer-events-none">
           <img
@@ -91,7 +91,7 @@ const IndustryPage: React.FC = () => {
         </div>
 
         {/* Banner Content */}
-        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-10 sm:py-12 md:py-16 w-full">
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 pt-6 sm:pt-8 md:pt-9 pb-12 sm:pb-16 w-full">
           <Breadcrumb variant="dark" items={[{ label: 'Home', href: '/' }, { label: 'Industry' }]} />
           {/* Eyebrow */}
           <p className="text-[12px] sm:text-[13px] font-semibold text-[#8fd6ae] tracking-[0.14em] uppercase mb-4 sm:mb-5 drop-shadow-sm flex items-center gap-2.5">

@@ -110,7 +110,7 @@ const ProductsPage: React.FC = () => {
         onMouseMove={handleHeroMouseMove}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="group relative w-full min-h-[300px] sm:min-h-[340px] md:min-h-[40vh] lg:min-h-[44vh] flex items-end bg-gradient-to-br from-[#eef5f0] via-[#f9fbfa] to-[#f7eff2] overflow-hidden border-b border-slate-200/80"
+        className="group relative w-full flex items-start bg-gradient-to-br from-[#eef5f0] via-[#f9fbfa] to-[#f7eff2] overflow-hidden border-b border-slate-200/80"
       >
         {/* Background GridPattern + Interactive Hover Spotlight */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -149,7 +149,7 @@ const ProductsPage: React.FC = () => {
         </div>
 
         {/* Banner Content */}
-        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-8 sm:py-10 md:py-12 w-full">
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 pt-6 sm:pt-8 md:pt-9 pb-10 sm:pb-12 w-full">
           <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Products' }]} />
           {/* Eyebrow */}
           <p className="text-[12px] sm:text-[13px] font-bold text-[#004428] tracking-[0.14em] uppercase mb-4 sm:mb-5 flex items-center gap-2.5">

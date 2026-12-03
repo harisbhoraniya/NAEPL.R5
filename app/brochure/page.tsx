@@ -251,8 +251,8 @@ const CatalogueContent: React.FC = () => {
   return (
     <main className="w-full bg-white text-[#1a1a1a] overflow-x-hidden">
       {/* ── 1. Hero Section (Clean single-instance layout, no duplicate lists) ── */}
-      <section className="relative pt-6 sm:pt-10 pb-16 sm:pb-20 bg-white overflow-hidden">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-10 sm:py-16">
+      <section className="relative bg-white overflow-hidden">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 pt-6 sm:pt-8 md:pt-9 pb-14 sm:pb-16">
           <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Catalogue' }]} />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left Column: Information & CTAs */}

@@ -196,8 +196,8 @@ const ContactPage: React.FC = () => {
   return (
     <main className="w-full bg-white text-[#1a1a1a] overflow-x-hidden">
       {/* ── 1. Hero Section ── */}
-      <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 bg-white overflow-hidden">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-10 sm:py-16">
+      <section className="relative bg-white overflow-hidden">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 pt-6 sm:pt-8 md:pt-9 pb-12 sm:pb-16">
           <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
           {/* Eyebrow */}
           <p className="text-[12px] sm:text-[13px] font-semibold text-[#004428] tracking-[0.14em] uppercase mb-4 sm:mb-5 flex items-center gap-2.5">

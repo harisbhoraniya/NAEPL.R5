@@ -117,7 +117,7 @@ const QualityCertificationsPage: React.FC = () => {
   return (
     <main className="w-full bg-[#fcfcfd] text-[#111827]">
       {/* ── 1. Hero Banner ── */}
-      <section className="relative w-full min-h-[380px] sm:min-h-[420px] md:min-h-[480px] flex items-end bg-[#0a110e] overflow-hidden">
+      <section className="relative w-full min-h-[380px] sm:min-h-[420px] md:min-h-[480px] flex items-start bg-[#0a110e] overflow-hidden">
         {/* Dark Cinematic Gradient Overlay */}
         <div
           className="absolute inset-0"
@@ -138,7 +138,7 @@ const QualityCertificationsPage: React.FC = () => {
         />
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-12 sm:py-16 md:py-20 w-full">
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 pt-6 sm:pt-8 md:pt-9 pb-12 sm:pb-16 w-full">
           <Breadcrumb variant="dark" items={[{ label: 'Home', href: '/' }, { label: 'Quality & Certifications' }]} />
           <p className="text-[12px] sm:text-[13px] font-semibold text-[#8fd6ae] tracking-[0.16em] uppercase mb-4 drop-shadow-sm flex items-center gap-2.5">
             <span className="inline-block w-5 h-[1.5px] bg-[#8fd6ae]" />
