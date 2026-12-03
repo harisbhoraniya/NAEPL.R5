@@ -41,16 +41,16 @@ const heroSlides: HeroSlide[] = [
     alt: 'High precision CNC lathe turret turning steel component with micron accuracy',
   },
   {
-    eyebrow: 'Advanced Machinery',
-    title: 'Powered by\nAdvanced Machinery',
+    eyebrow: 'Sheet Metal & Fabrication',
+    title: 'Precision Bending &\nSheet Metal Fabrication',
     description:
-      'State-of-the-art CNC and VMC machines enabling tight tolerances and complex geometries at scale.',
+      'Advanced press brake forming and fabrication for robust, tight-tolerance sheet metal components.',
     primaryBtnText: 'View Products',
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_1_cnc_milling.jpg',
-    alt: 'High-precision CNC milling and machining with coolant cutting fluid',
+    image: '/assets/hero_slides/slide_5_sheet_metal_bending.jpg',
+    alt: 'Industrial CNC hydraulic press brake bending sheet metal with high precision',
   },
   {
     eyebrow: 'Quality Assurance',
@@ -77,16 +77,16 @@ const heroSlides: HeroSlide[] = [
     alt: 'Automated rotary feeder and precision engineered components',
   },
   {
-    eyebrow: 'Sheet Metal & Fabrication',
-    title: 'Precision Bending &\nSheet Metal Fabrication',
+    eyebrow: 'Advanced Machinery',
+    title: 'Powered by\nAdvanced Machinery',
     description:
-      'Advanced press brake forming and fabrication for robust, tight-tolerance sheet metal components.',
+      'State-of-the-art CNC and VMC machines enabling tight tolerances and complex geometries at scale.',
     primaryBtnText: 'View Products',
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_5_sheet_metal_bending.jpg',
-    alt: 'Industrial CNC hydraulic press brake bending sheet metal with high precision',
+    image: '/assets/hero_slides/slide_1_cnc_milling.jpg',
+    alt: 'High-precision CNC milling and machining with coolant cutting fluid',
   },
   {
     eyebrow: 'Scaled Manufacturing',
