@@ -386,37 +386,41 @@ const QualityCertificationsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <div className="flex flex-wrap justify-center gap-6 sm:gap-7">
             {inspectionInstruments.map((inst, idx) => (
-              <TiltedCard
+              <div
                 key={idx}
-                imageSrc={inst.image}
-                altText={inst.title}
-                captionText={inst.title}
-                containerHeight="340px"
-                containerWidth="100%"
-                imageHeight="340px"
-                imageWidth="100%"
-                imageFit="contain"
-                rotateAmplitude={12}
-                scaleOnHover={1.04}
-                glare={0.25}
-                shadow={0.35}
-                radius={16}
-                showTooltip={false}
+                className="w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.25rem)]"
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
-                <TiltedCardLayer depth={30}>
-                  <div className="absolute left-5 bottom-4 right-5">
-                    <h3 className="text-lg sm:text-[19px] font-bold text-white tracking-tight leading-snug m-0 mb-1 drop-shadow-md">
-                      {inst.title}
-                    </h3>
-                    <p className="text-[12px] sm:text-[12.5px] text-white/85 leading-snug m-0 line-clamp-2 drop-shadow-sm">
-                      {inst.desc}
-                    </p>
-                  </div>
-                </TiltedCardLayer>
-              </TiltedCard>
+                <TiltedCard
+                  imageSrc={inst.image}
+                  altText={inst.title}
+                  captionText={inst.title}
+                  containerHeight="340px"
+                  containerWidth="100%"
+                  imageHeight="340px"
+                  imageWidth="100%"
+                  imageFit="contain"
+                  rotateAmplitude={12}
+                  scaleOnHover={1.04}
+                  glare={0.25}
+                  shadow={0.35}
+                  radius={16}
+                  showTooltip={false}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+                  <TiltedCardLayer depth={30}>
+                    <div className="absolute left-5 bottom-4 right-5">
+                      <h3 className="text-lg sm:text-[19px] font-bold text-white tracking-tight leading-snug m-0 mb-1 drop-shadow-md">
+                        {inst.title}
+                      </h3>
+                      <p className="text-[12px] sm:text-[12.5px] text-white/85 leading-snug m-0 line-clamp-2 drop-shadow-sm">
+                        {inst.desc}
+                      </p>
+                    </div>
+                  </TiltedCardLayer>
+                </TiltedCard>
+              </div>
             ))}
           </div>
 
