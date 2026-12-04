@@ -85,7 +85,7 @@ const heroSlides: HeroSlide[] = [
     primaryBtnLink: '/products',
     secondaryBtnText: 'Contact Us',
     secondaryBtnLink: '#contact',
-    image: '/assets/hero_slides/slide_4_quality_inspection.jpg',
+    image: '/assets/hero_slides/slide_5_quality_inspection.jpg',
     alt: 'Quality assurance engineer inspecting precision machined component with vernier caliper',
   },
   {

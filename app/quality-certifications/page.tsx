@@ -241,13 +241,13 @@ const QualityCertificationsPage: React.FC = () => {
           </p>
 
           <h1 className="text-3xl sm:text-5xl md:text-[54px] lg:text-[58px] font-bold text-slate-900 tracking-tight leading-[1.1] mb-4 sm:mb-5">
-            Certified Engineering Rigor. <br className="hidden sm:inline" />
-            <span className="text-[#004428]">Zero-Defect</span>{' '}
-            <span className="text-[#8c2442]">Commitment.</span>
+            Certified Quality. <br className="hidden sm:inline" />
+            <span className="text-[#004428]">Precision in</span>{' '}
+            <span className="text-[#8c2442]">Every Product.</span>
           </h1>
 
           <p className="text-sm sm:text-base md:text-[16.5px] text-slate-600 font-normal leading-relaxed max-w-[660px] mb-2">
-            Manufactured under certified ISO 9001:2015 quality management systems, D-U-N-S® registered credibility, and rigorous in-house metallurgical and dimensional inspection labs.
+            Manufactured under an ISO 9001:2015-certified Quality Management System, ensuring consistent quality, precision and reliability through stringent inspection and testing.
           </p>
         </div>
       </section>
@@ -311,16 +311,13 @@ const QualityCertificationsPage: React.FC = () => {
                     {/* Front: Liquid Glass Image Card */}
                     <div className="absolute inset-0 [backface-visibility:hidden] rounded-2xl border border-white/90 bg-white/75 backdrop-blur-md p-5 shadow-[0_8px_30px_rgba(15,23,42,0.06)] flex flex-col items-center justify-center overflow-hidden">
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-emerald-50/40" />
-                      <div className="relative z-10 h-32 w-full flex items-center justify-center">
+                      <div className="relative z-10 h-36 w-full flex items-center justify-center">
                         <img
                           src={card.image}
                           alt={card.title}
                           className="max-h-full max-w-full object-contain drop-shadow-sm"
                         />
                       </div>
-                      <span className="relative z-10 mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                        Hover for details
-                      </span>
                     </div>
 
                     {/* Back: Liquid Glass Description Card */}
@@ -501,10 +498,10 @@ const QualityCertificationsPage: React.FC = () => {
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-50">
               <div className="pr-4">
                 <h3 className="text-[15px] font-bold text-slate-900">
-                  Certified Quality. Precision in Every Product.
+                  BSI ISO 9001:2015 Certificate of Registration
                 </h3>
                 <p className="text-[12px] text-slate-500 mt-0.5">
-                  Manufactured under an ISO 9001:2015-certified Quality Management System, ensuring consistent quality, precision and reliability through stringent inspection and testing.
+                  Certificate No: FM 609253 · Valid till 2029-01-03
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
