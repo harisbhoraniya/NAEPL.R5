@@ -1,12 +1,15 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
+import { GridPattern } from '@/components/ui/grid-pattern';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import {
   ShieldCheck,
   CheckCircle2,
   Award,
   FileCheck,
+  FileCheck2,
   Microscope,
   Flame,
   Gauge,
@@ -20,6 +23,16 @@ import { TrustRow } from '@/components/TrustRow';
 import TiltedCard, { TiltedCardLayer } from '@/components/TiltedCard';
 
 const QualityCertificationsPage: React.FC = () => {
+  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
+  const [isHovered, setIsHovered] = useState(false);
+  const [showCertModal, setShowCertModal] = useState(false);
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setMousePos({ x, y });
+  };
   const certifications = [
     {
       id: 'iso-9001',
@@ -136,11 +149,6 @@ const QualityCertificationsPage: React.FC = () => {
       desc: 'Used to measure and compare vertical dimensions and heights during dimensional inspection.',
     },
     {
-      title: 'Digital Vernier Caliper (0–150mm)',
-      image: '/assets/quality/digital_vernier_caliper_yuzuki.jpg',
-      desc: 'Used for measuring external, internal and depth dimensions of components.',
-    },
-    {
       title: 'Digital Vernier Caliper (0–150 mm)',
       image: '/assets/quality/digital_vernier_caliper_mitutoyo.jpg',
       desc: 'Used for measuring external, internal and depth dimensions of components.',
@@ -181,167 +189,159 @@ const QualityCertificationsPage: React.FC = () => {
 
   return (
     <main className="w-full bg-[#fcfcfd] text-[#111827]">
-      {/* ── 1. Hero Banner ── */}
-      <section className="relative w-full min-h-[380px] sm:min-h-[420px] md:min-h-[480px] flex items-start bg-[#0a110e] overflow-hidden">
-        {/* Dark Cinematic Gradient Overlay */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse at 80% 20%, rgba(0,68,40,0.45) 0%, rgba(10,17,14,0.92) 70%, #0a110e 100%)',
-          }}
-        />
+      {/* ── 1. Hero Banner (Interactive Hover Spotlight + MagicUI GridPattern) ── */}
+      <section
+        onMouseMove={handleHeroMouseMove}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        className="group relative w-full flex items-center bg-gradient-to-br from-[#eef5f0] via-[#f9fbfa] to-[#f7eff2] overflow-hidden border-b border-slate-200/80"
+      >
+        {/* Background GridPattern + Interactive Hover Spotlight */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute -top-28 -right-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(0,68,40,0.10)_0%,transparent_70%)] transition-transform duration-700 group-hover:scale-110" />
+          <div className="absolute -bottom-28 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(140,36,66,0.09)_0%,transparent_70%)] transition-transform duration-700 group-hover:scale-110" />
 
-        {/* Decorative Grid Pattern */}
-        <div
-          className="absolute inset-0 opacity-15 pointer-events-none"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.4) 1px, transparent 0)',
-            backgroundSize: '28px 28px',
-          }}
-        />
+          {/* Interactive Cursor Spotlight Glow on Hover */}
+          <div
+            className="absolute inset-0 transition-opacity duration-300"
+            style={{
+              opacity: isHovered ? 1 : 0,
+              background: `radial-gradient(480px circle at ${mousePos.x}% ${mousePos.y}%, rgba(0, 102, 61, 0.14), rgba(140, 36, 66, 0.06) 45%, transparent 75%)`,
+            }}
+          />
+
+          <GridPattern
+            squares={[
+              [4, 4],
+              [5, 1],
+              [8, 2],
+              [5, 3],
+              [5, 5],
+              [10, 10],
+              [12, 15],
+              [15, 10],
+              [10, 15],
+              [14, 5],
+              [18, 8],
+              [21, 12],
+            ]}
+            className={cn(
+              '[mask-image:radial-gradient(650px_circle_at_70%_40%,white,transparent)]',
+              'inset-x-0 inset-y-[-30%] h-[200%] skew-y-12 fill-[#004428]/10 stroke-[#004428]/15 transition-all duration-500 group-hover:fill-[#004428]/15 group-hover:stroke-[#004428]/25'
+            )}
+          />
+        </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 pt-6 sm:pt-8 md:pt-9 pb-12 sm:pb-16 w-full">
-          <Breadcrumb variant="dark" items={[{ label: 'Home', href: '/' }, { label: 'Quality & Certifications' }]} />
-          <p className="text-[12px] sm:text-[13px] font-semibold text-[#8fd6ae] tracking-[0.16em] uppercase mb-4 drop-shadow-sm flex items-center gap-2.5">
-            <span className="inline-block w-5 h-[1.5px] bg-[#8fd6ae]" />
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 md:px-12 py-6 sm:py-8 md:py-9 w-full">
+          <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Quality & Certifications' }]} />
+          <p className="text-[12px] sm:text-[13px] font-bold text-[#004428] tracking-[0.16em] uppercase mb-3 sm:mb-4 flex items-center gap-2.5">
+            <span className="inline-block w-5 h-[1.5px] bg-[#004428]" />
             N GANDHI ADVANCE ENGINEERING · QUALITY MANAGEMENT SYSTEM
           </p>
 
-          <h1 className="text-3xl sm:text-5xl md:text-[54px] lg:text-[58px] font-bold text-white tracking-tight leading-[1.1] mb-5 sm:mb-6 drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
+          <h1 className="text-3xl sm:text-5xl md:text-[54px] lg:text-[58px] font-bold text-slate-900 tracking-tight leading-[1.1] mb-4 sm:mb-5">
             Certified Engineering Rigor. <br className="hidden sm:inline" />
-            <span className="text-[#8fd6ae]">Zero-Defect Commitment.</span>
+            <span className="text-[#004428]">Zero-Defect</span>{' '}
+            <span className="text-[#8c2442]">Commitment.</span>
           </h1>
 
-          <p className="text-sm sm:text-base md:text-[16.5px] text-white/90 font-light leading-relaxed max-w-[660px] mb-8 drop-shadow-[0_1px_12px_rgba(0,0,0,0.3)]">
+          <p className="text-sm sm:text-base md:text-[16.5px] text-slate-600 font-normal leading-relaxed max-w-[660px] mb-2">
             Manufactured under certified ISO 9001:2015 quality management systems, D-U-N-S® registered credibility, and rigorous in-house metallurgical and dimensional inspection labs.
           </p>
-
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <a
-              href="#certifications"
-              className="inline-flex items-center gap-2 bg-[#004428] hover:bg-[#00331e] text-white px-6 py-3.5 rounded-xl text-[13px] sm:text-[14px] font-bold tracking-wide uppercase transition-all shadow-lg hover:shadow-emerald-950/40"
-            >
-              <span>Explore Certifications</span>
-              <ArrowRight size={15} />
-            </a>
-            <Link
-              href="/contact?subject=Quality%20Documentation%20and%20Certificates"
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-3.5 rounded-xl text-[13px] sm:text-[14px] font-medium tracking-wide transition-all backdrop-blur-sm"
-            >
-              <Download size={15} />
-              <span>Request Certificates &amp; MTC</span>
-            </Link>
-          </div>
         </div>
-
-        {/* Bottom Accent Line */}
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#004428] via-[#0d8a68] to-[#8c2442] z-20 pointer-events-none" />
       </section>
 
       {/* ── 2. Quality Policy Statement ── */}
       <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="bg-gradient-to-br from-slate-50 to-emerald-50/30 border border-slate-200 rounded-2xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
-            <div className="absolute -right-10 -bottom-10 opacity-5 pointer-events-none">
-              <ShieldCheck size={280} className="text-[#004428]" />
-            </div>
-
-            <div className="max-w-[850px] relative z-10">
-              <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#004428] block mb-2">
-                CORPORATE QUALITY POLICY · N GANDHI GROUP
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                Precision Without Compromise across Every Component We Deliver
-              </h2>
-              <blockquote className="text-[15px] sm:text-[16px] text-slate-700 leading-relaxed italic border-l-4 border-[#004428] pl-5 my-5">
-                At N Gandhi Advance Engineering Private Limited (NAEPL), quality is considered throughout the manufacturing process—from material receipt and production to inspection and final dispatch. Our quality approach focuses on dimensional accuracy, consistent workmanship, reliable measurement practices and appropriate documentation.
-              </blockquote>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-200/80">
-                <div>
-                  <p className="text-[22px] sm:text-[26px] font-bold text-[#004428]">100%</p>
-                  <p className="text-[11.5px] font-semibold text-slate-600 uppercase tracking-wide">PDI Verification</p>
-                </div>
-                <div>
-                  <p className="text-[22px] sm:text-[26px] font-bold text-[#004428]">ISO</p>
-                  <p className="text-[11.5px] font-semibold text-slate-600 uppercase tracking-wide">9001:2015 QMS</p>
-                </div>
-                <div>
-                  <p className="text-[22px] sm:text-[26px] font-bold text-[#004428]">EN 10204</p>
-                  <p className="text-[11.5px] font-semibold text-slate-600 uppercase tracking-wide">3.1 MTC Traceable</p>
-                </div>
-                <div>
-                  <p className="text-[22px] sm:text-[26px] font-bold text-[#004428]">D-U-N-S®</p>
-                  <p className="text-[11.5px] font-semibold text-slate-600 uppercase tracking-wide">Registered Firm</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 3. Certifications & Credentials Showcase ── */}
-      <section className="py-14 sm:py-20 bg-[#f8fafc]" id="certifications">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="text-center max-w-[720px] mx-auto mb-12 sm:mb-16">
+          <div className="max-w-[850px]">
             <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#004428] block mb-2">
-              ACCREDITED QUALITY STANDARDS
+              CORPORATE QUALITY POLICY · N GANDHI GROUP
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-              Recognized Credentials for Global Compliance
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
+              Precision Without Compromise across Every Component We Deliver
             </h2>
-            <p className="text-[14px] sm:text-[15px] text-slate-600 mt-3 leading-relaxed">
-              Our facilities, documentation, and manufacturing protocols are independently validated to satisfy rigorous engineering standards worldwide.
+            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-relaxed border-l-2 border-[#004428] pl-4">
+              At N Gandhi Advance Engineering Private Limited (NAEPL), quality is considered throughout the manufacturing process—from material receipt and production to inspection and final dispatch. Our quality approach focuses on dimensional accuracy, consistent workmanship, reliable measurement practices and appropriate documentation.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {certifications.map((cert) => (
-              <div
-                key={cert.id}
-                className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col shadow-sm hover:shadow-md hover:border-[#004428]/40 transition-all duration-300"
-              >
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <div className="p-3 bg-emerald-50 rounded-xl text-[#004428] border border-emerald-100">
-                    <Award size={28} />
+          {/* ── Button above 4 cards on the right ── */}
+          <div className="flex justify-end mt-8 mb-4">
+            <button
+              type="button"
+              onClick={() => setShowCertModal(true)}
+              className="inline-flex items-center gap-2 rounded-lg border border-[#004428]/25 bg-[#004428] px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition-all hover:bg-[#00331e] cursor-pointer"
+            >
+              <FileCheck2 size={16} />
+              View ISO 9001:2015 Certificate
+            </button>
+          </div>
+
+          {/* ── 4 Liquid Glass 3D Flip Cards ── */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                {
+                  title: 'Make in India',
+                  desc: 'Supporting Indian Manufacturing Excellence.',
+                  image: '/assets/quality/make_in_india.jpg',
+                },
+                {
+                  title: '100% PDI',
+                  desc: 'Quality Verified Before Dispatch.',
+                  image: '/assets/quality/pdi_verified.jpg',
+                },
+                {
+                  title: 'ISO 9001:2015',
+                  desc: 'Internationally Recognised Quality Management Standard.',
+                  image: '/assets/quality/iso_9001_2015.jpg',
+                },
+                {
+                  title: 'NABL Testing',
+                  desc: 'Accredited Laboratory Testing Available on Request.',
+                  image: '/assets/quality/nabl_testing.jpg',
+                },
+              ].map((card) => (
+                <div
+                  key={card.title}
+                  className="group h-[220px] [perspective:1000px]"
+                >
+                  <div className="relative h-full w-full transition-transform duration-500 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+                    {/* Front: Liquid Glass Image Card */}
+                    <div className="absolute inset-0 [backface-visibility:hidden] rounded-2xl border border-white/90 bg-white/75 backdrop-blur-md p-5 shadow-[0_8px_30px_rgba(15,23,42,0.06)] flex flex-col items-center justify-center overflow-hidden">
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-transparent to-emerald-50/40" />
+                      <div className="relative z-10 h-32 w-full flex items-center justify-center">
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className="max-h-full max-w-full object-contain drop-shadow-sm"
+                        />
+                      </div>
+                      <span className="relative z-10 mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                        Hover for details
+                      </span>
+                    </div>
+
+                    {/* Back: Liquid Glass Description Card */}
+                    <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-[#004428] via-[#063823] to-[#022416] backdrop-blur-xl p-6 text-white shadow-[0_14px_34px_rgba(0,68,40,0.28)] flex flex-col items-center justify-center text-center overflow-hidden">
+                      <div className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
+                      <div className="pointer-events-none absolute -bottom-12 -left-12 h-32 w-32 rounded-full bg-emerald-400/15 blur-2xl" />
+                      <h3 className="relative z-10 text-[18px] font-bold tracking-tight text-white mb-2">
+                        {card.title}
+                      </h3>
+                      <div className="relative z-10 w-8 h-[2px] bg-emerald-300/70 rounded-full mb-3" />
+                      <p className="relative z-10 text-[13.5px] leading-relaxed text-emerald-50/90">
+                        {card.desc}
+                      </p>
+                    </div>
                   </div>
-                  <span className="px-3 py-1 bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wider rounded-full">
-                    {cert.badge}
-                  </span>
                 </div>
-
-                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-1">
-                  {cert.title}
-                </h3>
-                <p className="text-[12px] font-semibold text-[#8c2442] uppercase tracking-wider mb-4">
-                  {cert.authority}
-                </p>
-
-                <p className="text-[13.5px] sm:text-[14px] text-slate-600 leading-relaxed mb-6 flex-1">
-                  {cert.scope}
-                </p>
-
-                <div className="pt-5 border-t border-slate-100">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
-                    Compliance Highlights
-                  </p>
-                  <ul className="space-y-2">
-                    {cert.highlights.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-[13px] text-slate-700">
-                        <CheckCircle2 size={15} className="text-[#004428] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       </section>
+
 
       {/* ── 4. Quality Inspection Process ── */}
       <section className="py-14 sm:py-20 bg-white border-t border-slate-200">
@@ -371,6 +371,39 @@ const QualityCertificationsPage: React.FC = () => {
           </div>
         </div>
       </section>
+      {/* ── 3. Manufacturing Excellence & Continuous Improvement ── */}
+      <section className="py-14 sm:py-20 bg-[#f8fafc] border-t border-slate-200">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="mb-10 sm:mb-12">
+            <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#004428] block mb-2">
+              CONTINUAL IMPROVEMENT
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              Manufacturing Excellence &amp; Continuous Improvement
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {excellenceMethods.map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-white border border-slate-200/90 rounded-xl p-5 flex items-start gap-3.5 hover:border-emerald-500/40 hover:bg-emerald-50/20 hover:shadow-sm transition-all duration-200"
+              >
+                <div className="w-8 h-8 rounded-lg bg-emerald-100/70 border border-emerald-200 text-[#004428] flex items-center justify-center shrink-0 mt-0.5">
+                  <CheckCircle2 size={16} className="text-[#00663d]" />
+                </div>
+                <div>
+                  <h3 className="text-[15.5px] font-bold text-slate-900 tracking-tight mb-1">
+                    {item.method}
+                  </h3>
+                  <p className="text-[13px] text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       {/* ── 5. Testing & Inspection Instruments ── */}
       <section className="py-14 sm:py-20 bg-[#f8fafc] border-t border-slate-200">
@@ -423,59 +456,8 @@ const QualityCertificationsPage: React.FC = () => {
               </div>
             ))}
           </div>
-
-          {/* NABL-Accredited Testing Support */}
-          <div className="mt-10 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-[#004428] flex items-center justify-center shrink-0">
-              <FileCheck size={22} />
-            </div>
-            <div>
-              <h3 className="text-[15px] font-bold text-slate-900 mb-1">
-                NABL-Accredited Testing Support
-              </h3>
-              <p className="text-[13.5px] text-slate-600 leading-relaxed">
-                NABL-accredited testing can be arranged through recognised external laboratories wherever required by customer or project specifications.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
-
-      {/* ── 6. Manufacturing Excellence & Continuous Improvement ── */}
-      <section className="py-14 sm:py-20 bg-white border-y border-slate-200">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="mb-10 sm:mb-12">
-            <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#004428] block mb-2">
-              CONTINUAL IMPROVEMENT
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-              Manufacturing Excellence &amp; Continuous Improvement
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {excellenceMethods.map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-[#f8fafc] border border-slate-200/90 rounded-xl p-5 flex items-start gap-3.5 hover:border-emerald-500/40 hover:bg-emerald-50/20 hover:shadow-sm transition-all duration-200"
-              >
-                <div className="w-8 h-8 rounded-lg bg-emerald-100/70 border border-emerald-200 text-[#004428] flex items-center justify-center shrink-0 mt-0.5">
-                  <CheckCircle2 size={16} className="text-[#00663d]" />
-                </div>
-                <div>
-                  <h3 className="text-[15.5px] font-bold text-slate-900 tracking-tight mb-1">
-                    {item.method}
-                  </h3>
-                  <p className="text-[13px] text-slate-600 leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. Trust Row ── */}
-      <TrustRow />
 
       {/* ── 6. Closing Action Banner (Tailored for Quality Page) ── */}
       <section className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-[#004428] via-[#00331e] to-[#0a110e] text-white">
@@ -506,6 +488,54 @@ const QualityCertificationsPage: React.FC = () => {
           </div>
         </div>
       </section>
+      {/* ── ISO 9001:2015 Certificate Preview Modal ── */}
+      {showCertModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4"
+          onClick={() => setShowCertModal(false)}
+        >
+          <div
+            className="relative w-full max-w-3xl rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-50">
+              <div className="pr-4">
+                <h3 className="text-[15px] font-bold text-slate-900">
+                  Certified Quality. Precision in Every Product.
+                </h3>
+                <p className="text-[12px] text-slate-500 mt-0.5">
+                  Manufactured under an ISO 9001:2015-certified Quality Management System, ensuring consistent quality, precision and reliability through stringent inspection and testing.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href="/assets/quality/ISO-9001-2015-Certificate.pdf"
+                  download="NAEPL-ISO-9001-2015-Certificate.pdf"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#004428] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-sm hover:bg-[#00331e] transition-colors"
+                >
+                  <Download size={14} />
+                  Download PDF
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowCertModal(false)}
+                  aria-label="Close certificate preview"
+                  className="whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-2 text-[12.5px] font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 bg-slate-100 min-h-[65vh]">
+              <iframe
+                src="/assets/quality/ISO-9001-2015-Certificate.pdf"
+                title="ISO 9001:2015 Certificate Preview"
+                className="w-full h-[70vh] border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 };

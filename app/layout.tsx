@@ -6,6 +6,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
+import { WhatsAppButton } from "@/components/WhatsAppButton"
 import { cn } from "@/lib/utils"
 
 const manrope = localFont({
@@ -62,6 +63,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1 w-full overflow-x-clip">{children}</main>
           <Footer />
+          <WhatsAppButton />
         </ThemeProvider>
       </body>
     </html>
