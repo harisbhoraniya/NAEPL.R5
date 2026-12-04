@@ -106,6 +106,7 @@ export interface TiltedCardProps {
   containerWidth?: string | number;
   imageHeight?: string | number;
   imageWidth?: string | number;
+  imageFit?: 'cover' | 'contain';
   scaleOnHover?: number;
   rotateAmplitude?: number;
   showTooltip?: boolean;
@@ -144,6 +145,7 @@ const TiltedCard: React.FC<TiltedCardProps> = ({
   containerWidth = '100%',
   imageHeight = '300px',
   imageWidth = '300px',
+  imageFit = 'cover',
   scaleOnHover = 1.05,
   rotateAmplitude = 12,
   showTooltip = true,
@@ -659,7 +661,10 @@ const TiltedCard: React.FC<TiltedCardProps> = ({
         >
           {imageSrc && (
             <img
-              className="absolute block max-w-none object-cover pointer-events-none"
+              className={cn(
+                'absolute block max-w-none pointer-events-none',
+                imageFit === 'contain' ? 'object-contain p-4 pb-20 bg-white' : 'object-cover'
+              )}
               src={imageSrc}
               alt={altText}
               draggable={false}

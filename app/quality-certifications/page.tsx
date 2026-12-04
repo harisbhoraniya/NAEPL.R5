@@ -17,6 +17,7 @@ import {
   CheckSquare
 } from 'lucide-react';
 import { TrustRow } from '@/components/TrustRow';
+import TiltedCard, { TiltedCardLayer } from '@/components/TiltedCard';
 
 const QualityCertificationsPage: React.FC = () => {
   const certifications = [
@@ -75,42 +76,106 @@ const QualityCertificationsPage: React.FC = () => {
     },
   ];
 
-  const testingProcedures = [
+  const inspectionStages = [
     {
-      title: 'Loop Tensile & Yield Testing',
-      standard: 'IEC 62275 / UL 62275',
-      desc: 'Computerized Universal Testing Machines (UTM) verify tensile breaking loads from 45 kg up to 180 kg across standard and heavy-duty cable ties.',
-      icon: Gauge,
+      step: '01',
+      stage: 'Incoming Material Inspection',
+      desc: 'Verification of material grade, quantity, identification, dimensions and supplier documents, as applicable.',
     },
     {
-      title: 'Salt Spray Corrosion Testing',
-      standard: 'ASTM B117 / ISO 9227',
-      desc: 'In-house neutral salt spray chambers simulate 500h to 1000h marine environments to validate corrosion resistance of AISI 316 and coated fasteners.',
-      icon: Microscope,
+      step: '02',
+      stage: 'In-Process Inspection',
+      desc: 'Checks at defined manufacturing stages to monitor dimensions, workmanship and relevant process parameters.',
     },
     {
-      title: 'Ingress Protection (IP) Testing',
-      standard: 'IEC 60529 (IP66 / IP67 / IP68)',
-      desc: 'Continuous pressure water jet and dust test protocols ensure weatherproof seal integrity of cast aluminium, mild steel, and stainless steel enclosures.',
-      icon: ShieldCheck,
+      step: '03',
+      stage: 'Final Inspection',
+      desc: 'Dimensional and visual checks against approved drawings, specifications and inspection requirements.',
     },
     {
-      title: 'Fire Safety & Flammability',
-      standard: 'UL 94V-0 / Low Smoke Zero Halogen',
-      desc: 'Pure metallic construction and halogen-free coatings are verified for zero toxic emissions, self-extinguishing behavior, and extreme heat resistance.',
-      icon: Flame,
+      step: '04',
+      stage: 'Packing & Dispatch Verification',
+      desc: 'Verification of product identification, quantity, packing condition and required dispatch documents.',
+    },
+  ];
+
+  const inspectionInstruments = [
+    {
+      title: 'Tensile & Crushing Load Testing Machine',
+      image: '/assets/quality/tensile_load_testing_machine.jpg',
+      desc: "Used for tensile and compression/crushing load testing, subject to the machine's verified configuration and capacity.",
     },
     {
-      title: 'Dimensional & Optical Inspection',
-      standard: 'Strict Tolerance Verification',
-      desc: 'High-magnification optical profile projectors, digital verniers, and micrometers verify micron-level tolerances on CNC parts and terminal barrels.',
-      icon: Layers,
+      title: 'Digital Hardness Tester',
+      image: '/assets/quality/digital_hardness_tester.jpg',
+      desc: 'Used to assess material hardness using the applicable test method, indenter, load and scale.',
     },
     {
-      title: 'Mill Test Certification (MTC)',
-      standard: 'EN 10204 Type 3.1',
-      desc: 'Chemical composition analysis and mechanical test certificates from accredited mills accompany raw materials and final dispatch documentation.',
-      icon: FileCheck,
+      title: 'Precision Surface Plate',
+      image: '/assets/quality/precision_surface_plate.jpg',
+      desc: 'A precision reference surface for dimensional inspection, checking and measurement set-ups.',
+    },
+    {
+      title: 'Slip Gauge Set',
+      image: '/assets/quality/slip_gauge_set.jpg',
+      desc: 'Precision gauge blocks used as dimensional references and for setting or checking measuring instruments.',
+    },
+    {
+      title: 'Surface Roughness Tester',
+      image: '/assets/quality/surface_roughness_tester.jpg',
+      desc: 'Used to evaluate surface texture/roughness parameters as required by the drawing or specification.',
+    },
+    {
+      title: 'Surface Roundness Tester',
+      image: '/assets/quality/surface_roundness_tester.jpg',
+      desc: "Used to assess roundness and related form characteristics of components, subject to the instrument's measurement capability.",
+    },
+    {
+      title: 'Digital Height Gauge',
+      image: '/assets/quality/digital_height_gauge.jpg',
+      desc: 'Used to measure and compare vertical dimensions and heights during dimensional inspection.',
+    },
+    {
+      title: 'Digital Vernier Caliper (0–150mm)',
+      image: '/assets/quality/digital_vernier_caliper_yuzuki.jpg',
+      desc: 'Used for measuring external, internal and depth dimensions of components.',
+    },
+    {
+      title: 'Digital Vernier Caliper (0–150 mm)',
+      image: '/assets/quality/digital_vernier_caliper_mitutoyo.jpg',
+      desc: 'Used for measuring external, internal and depth dimensions of components.',
+    },
+    {
+      title: 'Vision Optical Measurement Machine',
+      image: '/assets/quality/vision_optical_measurement_machine.jpg',
+      desc: 'Used for non-contact dimensional measurement and optical inspection of component features.',
+    },
+  ];
+
+  const excellenceMethods = [
+    {
+      method: 'Kaizen – Continuous Improvement',
+      desc: 'Small, ongoing improvements involving employees to improve quality, safety, delivery, cost and productivity.',
+    },
+    {
+      method: '5S Workplace Organisation',
+      desc: 'Sort, Set in Order, Shine, Standardise and Sustain to maintain organised, clean and efficient work areas.',
+    },
+    {
+      method: 'PDCA – Plan, Do, Check, Act',
+      desc: 'A structured cycle for planning improvements, testing them, reviewing outcomes and standardising successful changes.',
+    },
+    {
+      method: 'RCA – Root Cause Analysis',
+      desc: 'Structured investigation of defects and process issues using tools such as 5 Why and cause-and-effect analysis.',
+    },
+    {
+      method: 'Corrective Action',
+      desc: 'Addressing non-conformities, investigating causes, implementing action and checking effectiveness.',
+    },
+    {
+      method: 'FIFO & Traceability',
+      desc: 'First-In, First-Out material movement and batch/lot identification to support stock rotation and traceability.',
     },
   ];
 
@@ -192,7 +257,7 @@ const QualityCertificationsPage: React.FC = () => {
                 Precision Without Compromise across Every Component We Deliver
               </h2>
               <blockquote className="text-[15px] sm:text-[16px] text-slate-700 leading-relaxed italic border-l-4 border-[#004428] pl-5 my-5">
-                N Gandhi Advance Engineering Private Limited is committed to manufacturing engineering components that consistently surpass customer expectations through precision tooling, strict raw material traceability, continual process refinement, and full compliance with international quality standards.
+                At N Gandhi Advance Engineering Private Limited (NAEPL), quality is considered throughout the manufacturing process—from material receipt and production to inspection and final dispatch. Our quality approach focuses on dimensional accuracy, consistent workmanship, reliable measurement practices and appropriate documentation.
               </blockquote>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-200/80">
@@ -278,46 +343,129 @@ const QualityCertificationsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 4. In-House Testing Laboratory & Verification ── */}
-      <section className="py-14 sm:py-20 bg-white border-y border-slate-200">
+      {/* ── 4. Quality Inspection Process ── */}
+      <section className="py-14 sm:py-20 bg-white border-t border-slate-200">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12 sm:mb-16">
-            <div>
-              <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#004428] block mb-2">
-                IN-HOUSE QA / QC LABORATORY
-              </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-                Rigorous Testing Protocols &amp; Equipment
-              </h2>
-            </div>
-            <p className="text-[13.5px] text-slate-500 max-w-[420px] leading-relaxed">
-              Every production lot undergoes rigorous mechanical, metallurgical, and environmental validation prior to dispatch.
-            </p>
+          <div className="mb-10 sm:mb-12">
+            <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#004428] block mb-2">
+              QUALITY INSPECTION PROCESS
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              Four-Stage Quality Verification
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testingProcedures.map((test, idx) => {
-              const Icon = test.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-6 bg-slate-50 border border-slate-200 rounded-2xl hover:bg-white hover:border-slate-300 hover:shadow-md transition-all duration-300"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-[#004428]/10 text-[#004428] flex items-center justify-center mb-4">
-                    <Icon size={24} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {inspectionStages.map((item) => (
+              <div
+                key={item.step}
+                className="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:bg-white hover:border-[#004428]/40 hover:shadow-md transition-all duration-300"
+              >
+                <div className="text-3xl font-black text-[#004428]/20 mb-3">{item.step}</div>
+                <h3 className="text-[16px] sm:text-[17px] font-bold text-slate-900 tracking-tight mb-2">
+                  {item.stage}
+                </h3>
+                <p className="text-[13.5px] text-slate-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 5. Testing & Inspection Instruments ── */}
+      <section className="py-14 sm:py-20 bg-[#f8fafc] border-t border-slate-200">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 sm:mb-12">
+            <div>
+              <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#004428] block mb-2">
+                QUALITY INSPECTION &amp; METROLOGY
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+                Testing &amp; Inspection Instruments
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            {inspectionInstruments.map((inst, idx) => (
+              <TiltedCard
+                key={idx}
+                imageSrc={inst.image}
+                altText={inst.title}
+                captionText={inst.title}
+                containerHeight="340px"
+                containerWidth="100%"
+                imageHeight="340px"
+                imageWidth="100%"
+                imageFit="contain"
+                rotateAmplitude={12}
+                scaleOnHover={1.04}
+                glare={0.25}
+                shadow={0.35}
+                radius={16}
+                showTooltip={false}
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+                <TiltedCardLayer depth={30}>
+                  <div className="absolute left-5 bottom-4 right-5">
+                    <h3 className="text-lg sm:text-[19px] font-bold text-white tracking-tight leading-snug m-0 mb-1 drop-shadow-md">
+                      {inst.title}
+                    </h3>
+                    <p className="text-[12px] sm:text-[12.5px] text-white/85 leading-snug m-0 line-clamp-2 drop-shadow-sm">
+                      {inst.desc}
+                    </p>
                   </div>
-                  <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/70 px-2.5 py-0.5 rounded-full inline-block mb-2">
-                    {test.standard}
-                  </span>
-                  <h3 className="text-[17px] font-bold text-slate-900 tracking-tight mb-2">
-                    {test.title}
-                  </h3>
-                  <p className="text-[13px] text-slate-600 leading-relaxed">
-                    {test.desc}
-                  </p>
+                </TiltedCardLayer>
+              </TiltedCard>
+            ))}
+          </div>
+
+          {/* NABL-Accredited Testing Support */}
+          <div className="mt-10 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-[#004428] flex items-center justify-center shrink-0">
+              <FileCheck size={22} />
+            </div>
+            <div>
+              <h3 className="text-[15px] font-bold text-slate-900 mb-1">
+                NABL-Accredited Testing Support
+              </h3>
+              <p className="text-[13.5px] text-slate-600 leading-relaxed">
+                NABL-accredited testing can be arranged through recognised external laboratories wherever required by customer or project specifications.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. Manufacturing Excellence & Continuous Improvement ── */}
+      <section className="py-14 sm:py-20 bg-white border-y border-slate-200">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="mb-10 sm:mb-12">
+            <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#004428] block mb-2">
+              CONTINUAL IMPROVEMENT
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              Manufacturing Excellence &amp; Continuous Improvement
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {excellenceMethods.map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-[#f8fafc] border border-slate-200/90 rounded-xl p-5 flex items-start gap-3.5 hover:border-emerald-500/40 hover:bg-emerald-50/20 hover:shadow-sm transition-all duration-200"
+              >
+                <div className="w-8 h-8 rounded-lg bg-emerald-100/70 border border-emerald-200 text-[#004428] flex items-center justify-center shrink-0 mt-0.5">
+                  <CheckCircle2 size={16} className="text-[#00663d]" />
                 </div>
-              );
-            })}
+                <div>
+                  <h3 className="text-[15.5px] font-bold text-slate-900 tracking-tight mb-1">
+                    {item.method}
+                  </h3>
+                  <p className="text-[13px] text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -338,7 +486,7 @@ const QualityCertificationsPage: React.FC = () => {
                 Need Quality Dossiers, MTCs, or Plant Audit Access?
               </h2>
               <p className="text-white/80 text-[14px] sm:text-[15px] leading-relaxed">
-                We coordinate with third-party inspection agencies (TUV, DNV, BV, Lloyds) and provide complete compliance dossiers for global EPC tenders and OEM vendor approvals.
+                Quality is not just an inspection at the end of production—it is built into every process. At NAEPL, we work towards precision, consistency and continuous improvement at every stage of manufacturing.
               </p>
             </div>
 

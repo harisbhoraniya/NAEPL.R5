@@ -31,7 +31,7 @@ const nlocProducts: ProductItem[] = [
     title: 'Roller Ball Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'SELF-LOCKING · BALL LOCK',
-    image: '/assets/nloc/roller_ball_standard_transparent.webp',
+    image: '/assets/nloc/roller_ball_uncoated_new.webp',
     desc: 'Provides secure cable bundling with a roller ball locking mechanism and durable stainless steel construction.',
     link: '/products/n-loc/roller-ball',
   },
@@ -49,7 +49,7 @@ const nlocProducts: ProductItem[] = [
     title: 'Roller Ball Heavy Duty Cable Ties',
     category: 'STAINLESS STEEL CABLE TIES',
     badge: 'HEAVY DUTY · HIGH TENSILE',
-    image: '/assets/nloc/roller_ball_hd_transparent.webp',
+    image: '/assets/nloc/roller_ball_hd_uncoated_new.webp',
     desc: 'Designed for high-strength fastening in demanding industrial applications.',
     link: '/products/n-loc/roller-ball-hd',
   },
@@ -97,14 +97,14 @@ const NLocPage: React.FC = () => {
   const getProductImages = (item: ProductItem): { uncoated: string; coated: string } => {
     if (item.id === 'roller-ball') {
       return {
-        uncoated: '/assets/nloc/roller_ball_standard_transparent.webp',
-        coated: '/assets/nloc/roller_ball_coated_black.webp',
+        uncoated: '/assets/nloc/roller_ball_uncoated_new.webp',
+        coated: '/assets/nloc/roller_ball_coated_new.webp',
       };
     }
     if (item.id === 'roller-ball-hd') {
       return {
-        uncoated: '/assets/nloc/roller_ball_hd_transparent.webp',
-        coated: '/assets/nloc/roller_ball_hd_coated.webp',
+        uncoated: '/assets/nloc/roller_ball_hd_uncoated_new.webp',
+        coated: '/assets/nloc/roller_ball_hd_coated_new.webp',
       };
     }
     if (item.id === 'releasable') {

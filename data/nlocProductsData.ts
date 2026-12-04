@@ -52,8 +52,8 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     tagline: 'Provides secure cable bundling with a roller ball locking mechanism and durable stainless steel construction.',
     description: '',
     images: {
-      uncoated: '/assets/nloc/roller_ball_standard_transparent.webp',
-      coated: '/assets/nloc/roller_ball_coated_black.webp',
+      uncoated: '/assets/nloc/roller_ball_uncoated_new.webp',
+      coated: '/assets/nloc/roller_ball_coated_new.webp',
     },
     features: [
       'Self-locking design for fast and secure installation.',
@@ -180,8 +180,8 @@ export const nlocProductsDetails: Record<string, ProductDetail> = {
     tagline: 'Designed for high-strength fastening in demanding industrial applications.',
     description: '',
     images: {
-      uncoated: '/assets/nloc/roller_ball_hd_transparent.webp',
-      coated: '/assets/nloc/roller_ball_hd_coated.webp',
+      uncoated: '/assets/nloc/roller_ball_hd_uncoated_new.webp',
+      coated: '/assets/nloc/roller_ball_hd_coated_new.webp',
     },
     features: [
       'Self-locking design for fast and secure installation under heavy loads.',
