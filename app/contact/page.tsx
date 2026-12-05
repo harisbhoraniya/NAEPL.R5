@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { Breadcrumb } from '@/components/Breadcrumb';
+import { CountryPhoneInput } from '@/components/CountryPhoneInput';
 import {
   MapPin,
   Phone,
@@ -25,39 +26,33 @@ const requirementOptions: Record<
   { label: string; subcategories: string[] }
 > = {
   'cable-ties': {
-    label: 'Stainless Steel Cable Ties (N-LOC)',
+    label: 'Stainless Steel Cable Ties',
     subcategories: [
       'Roller Ball Cable Ties',
-      'Heavy Duty Cable Ties',
+      'Roller Ball Spring Type Cable Ties',
+      'Roller Ball Heavy Duty Cable Ties',
+      'Roller Ball Spring Type Heavy Duty',
       'Releasable Cable Ties',
       'Ladder Cable Ties',
-      'Ball Lock Spring Type',
-      'Ball Lock Spring Type Heavy Duty',
-      'Cable Marker Tags & Plates',
+    ],
+  },
+  'cable-marker-tags': {
+    label: 'Cable Marker Tags & Identification',
+    subcategories: [
+      'Carrier Strips (Coated & Uncoated)',
+      'Marker Plates & Custom Tags',
       'Alphanumeric Characters',
-      'General / Custom SS Ties',
     ],
   },
   'cable-cleat': {
-    label: 'Cable Cleats',
+    label: 'Cable Cleats & Accessories',
     subcategories: [
-      'Trefoil Cable Cleats (IEC 61914 Certified)',
+      'Trefoil Cable Cleats',
       'Single Cable Cleats',
-      'Aluminium / Polymer Cleats',
-      'Custom Engineered Cleats',
-    ],
-  },
-  'link-box': {
-    label: 'Weatherproof Junction Boxes & Enclosures (LINKBOX)',
-    subcategories: [
-      'Aluminium Die-Cast Enclosures (IP66/IP68)',
-      'Stainless Steel Terminal Enclosures',
-      'Mild Steel Powder-Coated Boxes',
-      'Custom CNC Machined Enclosures',
     ],
   },
   'lugx': {
-    label: 'Electrical Termination Lugs & Connectors (LUGX)',
+    label: 'Electrical Lugs & Terminals (LUGX)',
     subcategories: [
       'Copper Cable Lugs & Terminals',
       'Aluminium Crimping Terminals',
@@ -65,31 +60,31 @@ const requirementOptions: Record<
       'Pin, Ring & Fork Terminals',
     ],
   },
+  'link-box': {
+    label: 'Electrical Enclosures & Junction Boxes',
+    subcategories: [
+      'Aluminium Die Cast Enclosures',
+      'Stainless Steel Enclosures',
+      'Mild Steel Junction Boxes',
+      'SS Push Button Panels',
+    ],
+  },
   'cnc-components': {
     label: 'CNC Machined Components',
     subcategories: [
-      'Precision Copper Busbars & Turnings',
-      'Stainless Steel Turned Components',
-      'Aluminium CNC Milled Enclosures & Parts',
-      'Chrome Steel & EN-Series Precision Spindles',
+      'Copper Machined Components',
+      'Stainless Steel CNC Components',
+      'Aluminium Machined Components',
+      'Chrome Steel & Alloy Parts',
     ],
   },
   'press-parts': {
-    label: 'Sheet Metal Press Parts',
+    label: 'Sheet Metal Press Parts & Banding',
     subcategories: [
-      'Progressive Die Stamped Components',
-      'Stainless Steel Banding Straps',
-      'Banding Buckles & Wing Seals',
-      'Sign Mounting Brackets & Clamps',
-    ],
-  },
-  custom: {
-    label: 'Custom Engineering Solution',
-    subcategories: [
-      'OEM Contract Manufacturing',
-      'Tooling & Rapid Prototyping',
-      'Short-Circuit & Ingress Testing Qualification',
-      'General Technical Inquiry',
+      'Press Parts',
+      'Stainless Steel Banding',
+      'Pre-Cut Straps & Buckles',
+      'Sign Mounting Brackets',
     ],
   },
 };
@@ -105,6 +100,7 @@ const ContactPage: React.FC = () => {
     message: '',
   });
 
+  const [countryCode, setCountryCode] = useState('+91');
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -168,7 +164,7 @@ const ContactPage: React.FC = () => {
           name: formData.name,
           company: formData.company || 'Not specified',
           email: formData.email,
-          phone: formData.phone.trim(),
+          phone: `${countryCode} ${formData.phone.trim()}`,
           requirement: combinedRequirement,
           message: formData.message || 'No additional message entered',
         }),
@@ -259,8 +255,8 @@ const ContactPage: React.FC = () => {
                   {
                     icon: Globe,
                     label: 'Website',
-                    value: 'naepl.r5advertising.com',
-                    href: 'https://naepl.r5advertising.com/',
+                    value: 'naepl.in',
+                    href: 'https://naepl.in/',
                   },
                 ].map((item) => {
                   const IconComp = item.icon;
@@ -446,14 +442,13 @@ const ContactPage: React.FC = () => {
                         <label className="block text-[11px] font-semibold text-[#6b6b6b] tracking-[0.08em] uppercase mb-2">
                           Phone *
                         </label>
-                        <input
-                          type="tel"
-                          name="phone"
-                          value={formData.phone}
-                          onChange={handleChange}
+                        <CountryPhoneInput
+                          countryCode={countryCode}
+                          onCountryCodeChange={setCountryCode}
+                          phone={formData.phone}
+                          onPhoneChange={handleChange}
                           required
-                          placeholder="+91 00000 00000"
-                          className="w-full px-4 py-3 text-[14px] font-light text-[#1a1a1a] bg-white border border-[#e8e8e8] rounded outline-none transition-all duration-200 focus:border-[#004428] focus:ring-2 focus:ring-[#004428]/10"
+                          placeholder="00000 00000"
                         />
                       </div>
                     </div>
@@ -461,7 +456,8 @@ const ContactPage: React.FC = () => {
                     {/* Row 3: Requirement Category & Dependent Subcategories */}
                     <div
                       className={`grid gap-5 ${
-                        formData.requirement
+                        formData.requirement &&
+                        (requirementOptions[formData.requirement]?.subcategories.length ?? 0) > 0
                           ? 'grid-cols-1 sm:grid-cols-2'
                           : 'grid-cols-1'
                       }`}

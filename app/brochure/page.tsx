@@ -2,6 +2,14 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Breadcrumb } from '@/components/Breadcrumb';
+import { CountryPhoneInput } from '@/components/CountryPhoneInput';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import {
   Download,
   X,
@@ -96,6 +104,7 @@ const CatalogueContent: React.FC = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [countryCode, setCountryCode] = useState('+91');
   const [isSuccess, setIsSuccess] = useState(false);
 
   useEffect(() => {
@@ -222,7 +231,7 @@ const CatalogueContent: React.FC = () => {
           name: formData.name,
           company: formData.company,
           email: formData.email,
-          phone: formData.phone.trim(),
+          phone: `${countryCode} ${formData.phone.trim()}`,
           catalogue: selectedItem.title,
         }),
       });
@@ -243,9 +252,6 @@ const CatalogueContent: React.FC = () => {
 
     setIsSubmitting(false);
     setIsSuccess(true);
-
-    // Auto-trigger the PDF download
-    triggerDownload(selectedItem.filename, selectedItem.title);
   };
 
   return (
@@ -470,24 +476,8 @@ const CatalogueContent: React.FC = () => {
                   <p className="text-sm text-slate-600 max-w-sm mx-auto mb-6 leading-relaxed">
                     You have requested{' '}
                     <strong className="text-slate-800">{selectedItem.title}</strong>.
-                    If your download did not start automatically, please click below:
+                    Our engineering team will reach out to you shortly.
                   </p>
-
-                  <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/70 mb-6 text-xs text-slate-600 flex items-center justify-between">
-                    <span className="flex items-center gap-2 truncate">
-                      <FileText size={15} className="text-[#004428] shrink-0" />
-                      <span className="font-medium truncate">{selectedItem.filename}</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        triggerDownload(selectedItem.filename, selectedItem.title)
-                      }
-                      className="text-[#004428] font-bold hover:underline shrink-0 pl-2 bg-transparent border-none cursor-pointer"
-                    >
-                      Click to Re-Download
-                    </button>
-                  </div>
 
                   <button
                     type="button"
@@ -505,22 +495,43 @@ const CatalogueContent: React.FC = () => {
                     <label className="block text-[12px] font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                       Selected Document
                     </label>
-                    <div className="relative">
-                      <select
-                        value={selectedItem.id}
-                        onChange={(e) => {
-                          const found = catalogues.find((b) => b.id === e.target.value);
-                          if (found) setSelectedItem(found);
-                        }}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:bg-white focus:border-[#004428] focus:ring-2 focus:ring-[#004428]/15 outline-none transition-all cursor-pointer font-medium"
-                      >
-                        {catalogues.map((b) => (
-                          <option key={b.id} value={b.id}>
-                            {b.title} ({b.series})
-                          </option>
+                    <Select
+                      value={
+                        [
+                          'Stainless Steel Cable Ties',
+                          'Cable Marker Tags & Identification',
+                          'Cable Cleats & Accessories',
+                          'Electrical Lugs & Terminals (LUGX)',
+                          'Electrical Enclosures & Junction Boxes',
+                          'CNC Machined Components',
+                          'Sheet Metal Press Parts & Banding',
+                        ].includes(selectedItem.title)
+                          ? selectedItem.title
+                          : 'Stainless Steel Cable Ties'
+                      }
+                      onValueChange={(val) => {
+                        setSelectedItem((prev) => ({ ...prev, title: val }));
+                      }}
+                    >
+                      <SelectTrigger className="w-full h-11 rounded-xl border-slate-200 bg-slate-50 text-slate-800 font-medium focus:bg-white focus:border-[#004428] focus:ring-2 focus:ring-[#004428]/15">
+                        <SelectValue placeholder="Select product category" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {[
+                          'Stainless Steel Cable Ties',
+                          'Cable Marker Tags & Identification',
+                          'Cable Cleats & Accessories',
+                          'Electrical Lugs & Terminals (LUGX)',
+                          'Electrical Enclosures & Junction Boxes',
+                          'CNC Machined Components',
+                          'Sheet Metal Press Parts & Banding',
+                        ].map((label) => (
+                          <SelectItem key={label} value={label}>
+                            {label}
+                          </SelectItem>
                         ))}
-                      </select>
-                    </div>
+                      </SelectContent>
+                    </Select>
                   </div>
 
                   {/* Full Name */}
@@ -609,23 +620,17 @@ const CatalogueContent: React.FC = () => {
                     <label className="block text-[12px] font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                       Phone Number <span className="text-red-500">*</span>
                     </label>
-                    <div className="relative flex items-center">
-                      <Phone size={16} className="absolute left-3.5 text-slate-400 pointer-events-none" />
-                      <input
-                        type="tel"
-                        placeholder="+91 98765 43210"
-                        value={formData.phone}
-                        onChange={(e) => {
-                          setFormData({ ...formData, phone: e.target.value });
-                          if (errors.phone) setErrors({ ...errors, phone: '' });
-                        }}
-                        className={`w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border bg-slate-50/60 focus:bg-white outline-none transition-all ${
-                          errors.phone
-                            ? 'border-red-400 focus:ring-2 focus:ring-red-400/20'
-                            : 'border-slate-200 focus:border-[#004428] focus:ring-2 focus:ring-[#004428]/15'
-                        }`}
-                      />
-                    </div>
+                    <CountryPhoneInput
+                      countryCode={countryCode}
+                      onCountryCodeChange={setCountryCode}
+                      phone={formData.phone}
+                      onPhoneChange={(e) => {
+                        setFormData({ ...formData, phone: e.target.value });
+                        if (errors.phone) setErrors({ ...errors, phone: '' });
+                      }}
+                      required
+                      placeholder="98765 43210"
+                    />
                     {errors.phone && (
                       <p className="text-xs text-red-600 mt-1 pl-1 m-0">{errors.phone}</p>
                     )}

@@ -102,8 +102,8 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-center gap-2.5">
                 <Globe size={14} className="text-emerald-700 shrink-0" />
-                <a href="https://naepl.r5advertising.com/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-700 transition-colors">
-                  naepl.r5advertising.com
+                <a href="https://naepl.in/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-700 transition-colors">
+                  naepl.in
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
