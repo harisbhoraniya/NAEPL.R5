@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
 import { WhatsAppButton } from "@/components/WhatsAppButton"
+import { AccessibilityWidget } from "@/components/AccessibilityWidget"
 import { cn } from "@/lib/utils"
 
 const manrope = localFont({
@@ -60,10 +61,17 @@ export default function RootLayout({
         className="w-full min-h-screen flex flex-col bg-white text-slate-800 font-sans selection:bg-emerald-100 selection:text-emerald-900 overflow-x-clip"
       >
         <ThemeProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#004428] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
           <Navbar />
-          <main className="flex-1 w-full overflow-x-clip">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 w-full overflow-x-clip focus:outline-none">{children}</main>
           <Footer />
           <WhatsAppButton />
+          <AccessibilityWidget />
         </ThemeProvider>
       </body>
     </html>
