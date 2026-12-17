@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { DnbSealFloating } from '@/components/DnbSealFloating';
 import {
   ShieldCheck,
   Clock,
@@ -756,6 +757,7 @@ const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+      <DnbSealFloating />
     </main>
   );
 };

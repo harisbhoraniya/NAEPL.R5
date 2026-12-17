@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { CountryPhoneInput } from '@/components/CountryPhoneInput';
+import { DnbSealFloating } from '@/components/DnbSealFloating';
 import {
   MapPin,
   Phone,
@@ -566,6 +567,7 @@ const ContactPage: React.FC = () => {
           </div>
         </div>
       </section>
+      <DnbSealFloating />
     </main>
   );
 };

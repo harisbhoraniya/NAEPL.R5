@@ -1,6 +1,7 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useCallback, useRef } from "react"
+import { usePathname } from "next/navigation"
 import {
   Accessibility,
   X,
@@ -17,12 +18,17 @@ import {
   PauseCircle,
   MousePointer2,
   Volume2,
-  ImageOff,
+  Pause,
+  Play,
+  Square,
   ScanLine,
 } from "lucide-react"
 
+type ColorTheme = "default" | "yellow-black" | "dark" | "blue" | "green"
+
 interface A11ySettings {
   fontScale: number // -1 to 3 (0 = 100%)
+  colorTheme: ColorTheme
   highContrast: boolean
   darkMode: boolean
   grayscale: boolean
@@ -32,12 +38,12 @@ interface A11ySettings {
   lineHeight: boolean
   pauseAnimations: boolean
   bigCursor: boolean
-  hideImages: boolean
   readingGuide: boolean
 }
 
 const DEFAULT_SETTINGS: A11ySettings = {
   fontScale: 0,
+  colorTheme: "default",
   highContrast: false,
   darkMode: false,
   grayscale: false,
@@ -47,17 +53,21 @@ const DEFAULT_SETTINGS: A11ySettings = {
   lineHeight: false,
   pauseAnimations: false,
   bigCursor: false,
-  hideImages: false,
   readingGuide: false,
 }
 
 const STORAGE_KEY = "naepl_a11y_settings_v2"
 
 export function AccessibilityWidget() {
+  const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [settings, setSettings] = useState<A11ySettings>(DEFAULT_SETTINGS)
   const [guideY, setGuideY] = useState<number>(200)
+  const [ttsEnabled, setTtsEnabled] = useState(false)
   const [isSpeaking, setIsSpeaking] = useState(false)
+  const [isPaused, setIsPaused] = useState(false)
+  const [speechRate, setSpeechRate] = useState<number>(1)
+  const widgetRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     try {
@@ -77,6 +87,10 @@ export function AccessibilityWidget() {
     root.style.fontSize =
       settings.fontScale === 0 ? "" : `${100 + settings.fontScale * 10}%`
 
+    root.classList.toggle("a11y-theme-yellow-black", settings.colorTheme === "yellow-black")
+    root.classList.toggle("a11y-theme-dark", settings.colorTheme === "dark")
+    root.classList.toggle("a11y-theme-blue", settings.colorTheme === "blue")
+    root.classList.toggle("a11y-theme-green", settings.colorTheme === "green")
     root.classList.toggle("a11y-high-contrast", settings.highContrast)
     root.classList.toggle("a11y-dark-mode", settings.darkMode)
     root.classList.toggle("a11y-grayscale", settings.grayscale)
@@ -86,7 +100,7 @@ export function AccessibilityWidget() {
     root.classList.toggle("a11y-line-height", settings.lineHeight)
     root.classList.toggle("a11y-pause-animations", settings.pauseAnimations)
     root.classList.toggle("a11y-big-cursor", settings.bigCursor)
-    root.classList.toggle("a11y-hide-images", settings.hideImages)
+    root.classList.remove("a11y-hide-images")
 
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
@@ -102,41 +116,130 @@ export function AccessibilityWidget() {
     return () => window.removeEventListener("mousemove", handleMouseMove)
   }, [settings.readingGuide])
 
+  const speakText = useCallback(
+    (text: string) => {
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) return
+      const clean = text.trim()
+      if (!clean) return
+
+      window.speechSynthesis.cancel()
+      const utterance = new SpeechSynthesisUtterance(clean)
+      utterance.rate = speechRate
+      utterance.onend = () => {
+        setIsSpeaking(false)
+        setIsPaused(false)
+      }
+      utterance.onerror = () => {
+        setIsSpeaking(false)
+        setIsPaused(false)
+      }
+      setIsSpeaking(true)
+      setIsPaused(false)
+      window.speechSynthesis.speak(utterance)
+    },
+    [speechRate]
+  )
+
   const toggleSpeech = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return
 
-    if (isSpeaking) {
+    if (ttsEnabled) {
       window.speechSynthesis.cancel()
+      setTtsEnabled(false)
       setIsSpeaking(false)
+      setIsPaused(false)
       return
     }
 
+    setTtsEnabled(true)
     const selectedText = window.getSelection()?.toString().trim()
     const mainEl = document.getElementById("main-content")
     const textToRead =
-      selectedText || mainEl?.innerText?.slice(0, 3000) || document.body.innerText.slice(0, 3000)
+      selectedText ||
+      mainEl?.innerText?.slice(0, 3000) ||
+      document.body.innerText.slice(0, 3000)
 
-    if (!textToRead) return
-
-    window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(textToRead)
-    utterance.rate = 0.95
-    utterance.onend = () => setIsSpeaking(false)
-    utterance.onerror = () => setIsSpeaking(false)
-    setIsSpeaking(true)
-    window.speechSynthesis.speak(utterance)
+    if (textToRead) speakText(textToRead)
   }
+
+  const togglePauseResume = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return
+    if (!isSpeaking) return
+    if (isPaused) {
+      window.speechSynthesis.resume()
+      setIsPaused(false)
+    } else {
+      window.speechSynthesis.pause()
+      setIsPaused(true)
+    }
+  }
+
+  // Click-to-read when TTS is enabled
+  useEffect(() => {
+    if (!ttsEnabled) return
+    const handleClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null
+      if (!target) return
+      if (widgetRef.current?.contains(target)) return
+      const selector =
+        "p, h1, h2, h3, h4, h5, h6, li, a, button, td, th, label, blockquote"
+      const readable = target.closest(selector) as HTMLElement | null
+      if (!readable) return
+
+      const container = document.getElementById("main-content") || document.body
+      const allReadable = Array.from(
+        container.querySelectorAll<HTMLElement>(selector)
+      ).filter((el) => !widgetRef.current?.contains(el))
+
+      const startIdx = allReadable.indexOf(readable)
+      const text =
+        startIdx !== -1
+          ? allReadable
+              .slice(startIdx)
+              .map((el) => el.innerText?.trim())
+              .filter(Boolean)
+              .join(". ")
+              .slice(0, 4000)
+          : readable.innerText?.trim()
+
+      if (text) {
+        speakText(text)
+      }
+    }
+    document.addEventListener("click", handleClick, true)
+    return () => document.removeEventListener("click", handleClick, true)
+  }, [ttsEnabled, speakText])
+
+  // Auto-read new page when navigating to another route while TTS is ON
+  useEffect(() => {
+    if (!ttsEnabled) return
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel()
+    }
+    const timer = setTimeout(() => {
+      const mainEl = document.getElementById("main-content")
+      const textToRead =
+        mainEl?.innerText?.slice(0, 3000) ||
+        document.body.innerText.slice(0, 3000)
+      if (textToRead) speakText(textToRead)
+    }, 250)
+    return () => clearTimeout(timer)
+  }, [pathname, ttsEnabled, speakText])
 
   const resetAll = () => {
     setSettings(DEFAULT_SETTINGS)
+    setTtsEnabled(false)
+    setSpeechRate(1)
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel()
       setIsSpeaking(false)
+      setIsPaused(false)
     }
   }
 
   const hasActive =
     settings.fontScale !== 0 ||
+    settings.colorTheme !== "default" ||
     settings.highContrast ||
     settings.darkMode ||
     settings.grayscale ||
@@ -146,12 +249,11 @@ export function AccessibilityWidget() {
     settings.lineHeight ||
     settings.pauseAnimations ||
     settings.bigCursor ||
-    settings.hideImages ||
     settings.readingGuide ||
     isSpeaking
 
   const toggleItems: {
-    key: keyof Omit<A11ySettings, "fontScale">
+    key: keyof Omit<A11ySettings, "fontScale" | "colorTheme">
     label: string
     icon: React.ComponentType<{ className?: string }>
   }[] = [
@@ -164,13 +266,62 @@ export function AccessibilityWidget() {
     { key: "lineHeight", label: "Line Height", icon: MoveVertical },
     { key: "pauseAnimations", label: "Pause Animations", icon: PauseCircle },
     { key: "bigCursor", label: "Big Cursor", icon: MousePointer2 },
-    { key: "hideImages", label: "Hide Images", icon: ImageOff },
     { key: "readingGuide", label: "Reading Guide", icon: ScanLine },
   ]
 
   return (
     <>
       <style jsx global>{`
+        html.a11y-theme-yellow-black,
+        html.a11y-theme-yellow-black body,
+        html.a11y-theme-yellow-black main,
+        html.a11y-theme-yellow-black section,
+        html.a11y-theme-yellow-black header,
+        html.a11y-theme-yellow-black footer {
+          background-color: #000000 !important;
+          color: #ffff00 !important;
+        }
+        html.a11y-theme-yellow-black * {
+          border-color: #ffff00 !important;
+        }
+        html.a11y-theme-yellow-black a,
+        html.a11y-theme-yellow-black h1,
+        html.a11y-theme-yellow-black h2,
+        html.a11y-theme-yellow-black h3,
+        html.a11y-theme-yellow-black p,
+        html.a11y-theme-yellow-black span {
+          color: #ffff00 !important;
+        }
+        html.a11y-theme-dark,
+        html.a11y-theme-dark body {
+          background-color: #0f172a !important;
+          color: #f8fafc !important;
+        }
+        html.a11y-theme-dark body *:not(img):not(video):not(svg):not(path) {
+          background-color: #0f172a !important;
+          color: #f8fafc !important;
+          border-color: #334155 !important;
+        }
+        html.a11y-theme-blue,
+        html.a11y-theme-blue body {
+          background-color: #0b2545 !important;
+          color: #e0f2fe !important;
+        }
+        html.a11y-theme-blue body *:not(img):not(video):not(svg):not(path) {
+          background-color: #0b2545 !important;
+          color: #e0f2fe !important;
+          border-color: #1d4ed8 !important;
+        }
+        html.a11y-theme-green,
+        html.a11y-theme-green body {
+          background-color: #022c22 !important;
+          color: #d1fae5 !important;
+        }
+        html.a11y-theme-green body *:not(img):not(video):not(svg):not(path) {
+          background-color: #022c22 !important;
+          color: #d1fae5 !important;
+          border-color: #047857 !important;
+        }
         html.a11y-high-contrast {
           filter: contrast(1.25);
         }
@@ -234,7 +385,8 @@ export function AccessibilityWidget() {
         />
       )}
 
-      {/* Floating Accessibility Trigger Button (above WhatsApp) */}
+      {/* Floating Accessibility Trigger Button */}
+      <div ref={widgetRef}>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -274,6 +426,41 @@ export function AccessibilityWidget() {
           </div>
 
           <div className="p-3.5 space-y-2.5 max-h-[65vh] overflow-y-auto text-[12px]">
+            {/* Color Contrast Themes */}
+            <div className="rounded-xl border border-slate-200 p-2.5">
+              <span className="block font-semibold text-slate-700 mb-2">
+                Color Contrast
+              </span>
+              <div className="grid grid-cols-5 gap-1.5">
+                {(
+                  [
+                    { id: "default", label: "A", bg: "bg-white", text: "text-slate-900", title: "Default" },
+                    { id: "yellow-black", label: "A", bg: "bg-black", text: "text-yellow-300", title: "Yellow on Black" },
+                    { id: "dark", label: "A", bg: "bg-slate-900", text: "text-white", title: "Dark" },
+                    { id: "blue", label: "A", bg: "bg-[#0b2545]", text: "text-sky-100", title: "Blue" },
+                    { id: "green", label: "A", bg: "bg-[#022c22]", text: "text-emerald-100", title: "Green" },
+                  ] as const
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    title={t.title}
+                    aria-label={t.title}
+                    onClick={() =>
+                      setSettings((s) => ({ ...s, colorTheme: t.id }))
+                    }
+                    className={`h-8 rounded-lg border text-[13px] font-bold transition-all cursor-pointer ${t.bg} ${t.text} ${
+                      settings.colorTheme === t.id
+                        ? "ring-2 ring-[#004428] ring-offset-1 border-[#004428]"
+                        : "border-slate-300 hover:opacity-90"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Increase / Decrease Text Size */}
             <div className="rounded-xl border border-slate-200 p-2.5 flex items-center justify-between">
               <span className="font-semibold text-slate-700">
@@ -339,19 +526,74 @@ export function AccessibilityWidget() {
               <button
                 type="button"
                 onClick={toggleSpeech}
-                aria-pressed={isSpeaking}
+                aria-pressed={ttsEnabled}
                 className={`flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border text-center transition-colors cursor-pointer ${
-                  isSpeaking
+                  ttsEnabled
                     ? "border-[#004428] bg-[#004428] text-white font-semibold"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
                 <Volume2 className="h-4 w-4" aria-hidden="true" />
                 <span className="leading-tight">
-                  {isSpeaking ? "Stop Speech" : "Text to Speech"}
+                  {ttsEnabled ? "TTS: ON" : "Text to Speech"}
                 </span>
               </button>
             </div>
+
+            {/* TTS Controls (Pause/Resume, Stop & Speed) */}
+            {ttsEnabled && (
+              <div className="rounded-xl border border-[#004428]/25 bg-emerald-50/50 p-2.5 space-y-2">
+                <div className="flex items-center justify-between gap-1.5">
+                  <button
+                    type="button"
+                    onClick={togglePauseResume}
+                    disabled={!isSpeaking}
+                    className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[#004428] text-white text-[11.5px] font-semibold disabled:opacity-40 cursor-pointer"
+                  >
+                    {isPaused ? (
+                      <>
+                        <Play className="h-3.5 w-3.5" /> Resume
+                      </>
+                    ) : (
+                      <>
+                        <Pause className="h-3.5 w-3.5" /> Pause
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleSpeech}
+                    className="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-800 hover:bg-slate-300 text-[11.5px] font-semibold cursor-pointer"
+                  >
+                    <Square className="h-3 w-3" /> Stop
+                  </button>
+                </div>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[11px] font-semibold text-slate-600">
+                    Speed:
+                  </span>
+                  <div className="flex items-center gap-1">
+                    {[0.75, 1, 1.25].map((r) => (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => setSpeechRate(r)}
+                        className={`px-2 py-0.5 rounded text-[11px] font-semibold cursor-pointer ${
+                          speechRate === r
+                            ? "bg-[#004428] text-white"
+                            : "bg-white border border-slate-200 text-slate-700"
+                        }`}
+                      >
+                        {r}x
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <p className="text-[10.5px] text-slate-500 leading-tight">
+                  Tip: Click any text on the page to hear it.
+                </p>
+              </div>
+            )}
 
             {/* Reset */}
             <button
@@ -365,6 +607,7 @@ export function AccessibilityWidget() {
           </div>
         </div>
       )}
+      </div>
     </>
   )
 }
